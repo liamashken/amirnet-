@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213d">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>אמירנט – שינון מילים</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Newsreader:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b6b82;--line:#d3dce8;--ok:#0f766e;--bad:#b45309;--acc:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#17263d;--ink:#eaf0f8;--mute:#9db0c8;--line:#2b3e5a;--ok:#2dd4bf;--bad:#fbbf24;--acc:#7aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a2b;--card:#17263d;--ink:#eaf0f8;--mute:#9db0c8;--line:#2b3e5a;--ok:#2dd4bf;--bad:#fbbf24;--acc:#7aa2ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Heebo,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 14px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 22px;min-height:250px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.w{font:500 44px/1.15 Newsreader,Georgia,serif;direction:ltr}
+.he{font-size:26px;font-weight:700;color:var(--ok)}
+.ex{direction:ltr;font:italic 400 18px/1.5 Newsreader,Georgia,serif;color:var(--mute)}
+.hint{color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1;padding:14px}
+.know{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dont{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .know,:root:not([data-theme="light"]) .dont{color:#0f1a2b}}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{text-align:right;font-size:18px}
+.opts .right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts .wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.speak{align-self:center;padding:6px 12px;font-size:14px;color:var(--mute)}
+.done{font-size:20px;font-weight:700}
+.wrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 4px;border-top:1px solid var(--line)}.wen{direction:ltr;font:500 20px Newsreader,Georgia,serif}#wl{margin-top:16px}#wl .hint{padding:0 2px 6px}button:disabled{opacity:.5;cursor:default}
+.pbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.pbar select,.pbar input{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pbar input{flex:1;min-width:120px}.pbar .sub{margin:0}
+.tabs{gap:6px}.tabs button{padding:10px 2px;font-size:14px}.dayrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}.dayrow input{width:20px;height:20px}.dayrow .hint{margin-inline-start:auto}.dayrow.off{opacity:.5;cursor:default}
+#pet{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));width:var(--pw,84px);z-index:3;pointer-events:none;text-align:center}
+#pet svg{display:block;width:100%;height:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.plab{margin-top:2px;font-size:11px;line-height:1.25;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 6px;color:var(--ink)}
+.pbar2{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:3px}.pbar2 i{display:block;height:100%;background:var(--ok);transition:width .4s}
+#pb{position:absolute;bottom:calc(100% + 4px);right:0;width:max-content;max-width:180px;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:12px;opacity:0;transform:scale(.8);transition:.25s}
+#pb.show{opacity:1;transform:scale(1)}
+.ptype{display:block;font-size:10px;color:var(--mute)}.pxp{font-size:10px;color:var(--mute);margin-top:1px}.sil{display:inline-block;width:18px;height:18px;vertical-align:middle}.sil svg{width:100%;height:100%;filter:brightness(0);opacity:.55;animation:none}
+#evo{position:fixed;inset:0;z-index:40;background:rgba(10,15,30,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.evbox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;max-width:340px;width:100%}
+.evt{font-size:20px;font-weight:700;margin-bottom:6px}.evt2{font-size:17px;color:var(--mute)}
+.evimg{position:relative;width:200px;height:200px;margin:6px auto}.evimg>div{position:absolute;inset:0}.evimg svg{width:100%;height:100%;animation:none}
+.evimg .a{animation:evA 2s ease forwards}.evimg .b{opacity:0;animation:evB 2s ease 1.2s forwards}
+@keyframes evA{0%,45%{opacity:1;filter:brightness(1)}75%{opacity:1;filter:brightness(8)}100%{opacity:0;filter:brightness(8)}}
+@keyframes evB{0%{opacity:0;filter:brightness(8);transform:scale(.7)}60%{opacity:1;filter:brightness(2);transform:scale(1.1)}100%{opacity:1;filter:brightness(1);transform:scale(1)}}
+#evok{margin-top:12px}
+.pgain{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;animation:gainUp 1.2s ease forwards}
+@keyframes gainUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-28px)}}
+@media (prefers-reduced-motion:reduce){.evimg .a{display:none}.evimg .b{opacity:1;animation:none}}
+#pet.evo svg{animation:evo 1.3s ease}
+@keyframes evo{0%{filter:brightness(1)}40%{filter:brightness(5) drop-shadow(0 0 12px #fff);transform:scale(1.18)}100%{filter:brightness(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (min-width:900px){#pet{bottom:auto;top:40%;right:max(24px,calc((100vw - 560px)/2 - 160px))}}
+@media (prefers-reduced-motion:reduce){#pet svg,#pet.evo svg{animation:none}#pb{transition:none}}
+main{padding-bottom:120px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%}
+.bk{margin-top:14px;font-size:14px;color:var(--mute)}.bk summary{cursor:pointer}.bk .hint{margin:8px 0}
+#sim{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--ink);overflow:auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px))}
+#sim .in{max-width:640px;margin:0 auto;padding-bottom:40px}
+.xtop{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.xtm{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px}.xtm.warn{color:var(--bad)}
+.xq p{margin:6px 0 10px;font-size:18px;line-height:1.55}.xq .qn{color:var(--mute);font-size:14px}
+.xp p{margin:0 0 12px;font-size:17px;line-height:1.7}.xp p:last-child{margin:0}
+.xo label{display:block;margin:6px 0;cursor:pointer}.xo input{position:absolute;opacity:0}
+.xo span{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.xo input:checked+span{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.xo input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.xo .right span{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.xo .wrong span{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent)}
+#sim .exp{background:var(--card);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+#sim .big{font-size:44px;font-weight:700;line-height:1.1}
+.tip{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:16px}
+.tip button{margin-top:8px;font-size:13px;padding:5px 10px}
+.notel{display:block;margin:16px 2px 6px;font-size:14px;color:var(--mute)}
+.note{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+.note:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.foot{margin-top:22px;color:var(--mute);font-size:14px;text-align:center}
+.foot button{font-size:13px;padding:6px 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>אמירנט – שינון מילים</h1>
+<p class="sub" id="sub"></p>
+<div class="pbar"><label for="pf" class="sub">חשבון:</label><select id="pf"><option>ראשי</option></select><input id="pn" placeholder="שם לחשבון חדש" dir="auto"><button id="pc">צור</button></div>
+<div class="tabs"><button id="t1" class="on">כרטיסיות</button><button id="t2">חידון</button><button id="t3">מחסן</button><button id="t4">ימים</button><button id="t5">סימולציות</button></div>
+<div id="app"></div>
+<div class="foot"><span id="cl">מתחבר לשמירה…</span> <button id="reset">איפוס</button></div>
+<details class="bk"><summary>גיבוי ושחזור (למעבר בין מכשירים וחשבונות)</summary>
+<p class="hint">ייצוא יוצר קוד שמכיל את כל החשבונות, ההערות וההתקדמות. כדי לעבור למכשיר או לחשבון אחר, ייצא כאן, ובמקום החדש הדבק את הקוד בשדה השחזור.</p>
+<div class="row"><button id="bex">ייצוא גיבוי</button><button id="bcp" style="display:none">העתק</button></div>
+<textarea id="bx" readonly rows="4" dir="ltr" class="note" style="display:none"></textarea>
+<textarea id="bi" rows="3" dir="ltr" class="note" placeholder="הדבק כאן קוד גיבוי" style="margin-top:8px"></textarea>
+<div class="row"><button id="bim">שחזר מהקוד</button></div><div class="hint" id="bmsg"></div></details>
+</main>
+<div id="pet" role="img" aria-label="ג׳ינו"></div>
+<script>
+const RAW=`ubiquitous|נמצא בכל מקום|Smartphones have become ubiquitous in modern life.
+ephemeral|חולף, קצר מועד|Fame can be ephemeral.
+meticulous|קפדן, דקדקני|She kept meticulous records of every expense.
+ambiguous|דו-משמעי|The contract's wording was ambiguous.
+exacerbate|להחמיר|Stress can exacerbate the symptoms.
+mitigate|להקל, למתן|Trees help mitigate the effects of pollution.
+scrutinize|לבחון בקפדנות|Auditors scrutinize every transaction.
+pragmatic|מעשי, פרגמטי|He took a pragmatic approach to the problem.
+reluctant|מסויג, לא שש|She was reluctant to admit her mistake.
+substantiate|לבסס, לאמת|You must substantiate your claims with data.
+fluctuate|לנוע בתנודות|Prices fluctuate throughout the year.
+inevitable|בלתי נמנע|Change is inevitable.
+ostensibly|לכאורה|He left early, ostensibly to visit a doctor.
+candid|גלוי לב, כן|I appreciate your candid feedback.
+cumbersome|מסורבל|The old software was slow and cumbersome.
+detrimental|מזיק|Lack of sleep is detrimental to health.
+elusive|חמקמק|Success remained elusive.
+frugal|חסכן|They lived a frugal life.
+gregarious|חברותי|He is a gregarious, outgoing man.
+hinder|להפריע, לעכב|Bad weather hindered the rescue.
+impartial|חסר פניות|A judge must remain impartial.
+inherent|טבוע, מובנה|Risk is inherent in any investment.
+juxtapose|להציב זה לצד זה|The film juxtaposes wealth and poverty.
+lucid|צלול, ברור|She gave a lucid explanation.
+mundane|שגרתי, ארצי|He escaped his mundane routine.
+obsolete|מיושן, שיצא משימוש|Typewriters are now obsolete.
+perpetual|מתמשך, תמידי|They lived in perpetual fear.
+quandary|דילמה, מצב מביך|He was in a quandary over which offer to accept.
+resilient|עמיד, גמיש|Children are often remarkably resilient.
+scarce|נדיר, במחסור|Water is scarce in the desert.
+tedious|מייגע|The work was long and tedious.
+unprecedented|חסר תקדים|The storm caused unprecedented damage.
+volatile|תנודתי, נפיץ|The market remains volatile.
+whimsical|גחמני, שובב|The garden had a whimsical charm.
+alleviate|להקל (על כאב/בעיה)|This medicine will alleviate the pain.
+arbitrary|שרירותי|The rules seemed arbitrary and unfair.
+benevolent|נדיב, אדיב|A benevolent donor funded the school.
+dwindle|להצטמצם, לדעוך|Supplies began to dwindle.
+eloquent|רהוט|An eloquent speaker moved the crowd.
+feasible|בר ביצוע|The plan is feasible but expensive.
+gullible|פתי|Gullible people fall for scams.
+indigenous|ילידי, מקומי|Indigenous peoples protected the land.
+lenient|סלחני, מקל|The teacher was lenient about deadlines.
+meager|דל, זעום|He lived on a meager income.
+notorious|ידוע לשמצה|The area is notorious for crime.
+oblivious|לא מודע|She was oblivious to the danger.
+prudent|זהיר, נבון|It is prudent to save some money.
+rigorous|קפדני, מחמיר|They underwent rigorous training.
+skeptical|ספקן|Scientists are skeptical of the claim.
+trivial|שולי, חסר חשיבות|Don't argue over trivial matters.
+unanimous|פה אחד|The decision was unanimous.
+vigilant|ערני, עירני|Stay vigilant at all times.
+adverse|שלילי, מזיק|The drug had adverse side effects.
+conspicuous|בולט לעין|He felt conspicuous in the bright jacket.
+diminish|לפחות, להקטין|Interest in the show began to diminish.
+formidable|אדיר, מרתיע|They faced a formidable opponent.
+opulent|מפואר, עשיר|The hotel’s opulent lobby was covered in marble.
+perfunctory|שטחי, למראית עין|He gave the report a perfunctory glance.
+tentative|זמני, מהוסס|They reached a tentative agreement.
+incongruous|לא מתאים, סותר|A modern lamp looked incongruous in the old castle.
+convoluted|מסובך, מפותל|The plot of the film was too convoluted.
+fastidious|קפדן, נוקדן|She is fastidious about hygiene.
+deplore|לגנות, להצטער מאוד|Leaders deplore the use of violence.
+precarious|רעוע, מסוכן|He sat in a precarious position on the ledge.
+reclusive|מתבודד|The reclusive author rarely gave interviews.
+austere|פשוט, מחמיר|The monks lived an austere life.
+equivocal|עמום, דו-משמעי|The witness gave an equivocal answer.
+cavalier|מזלזל, קל דעת|He had a cavalier attitude toward safety.
+loquacious|דברן|A loquacious guest dominated the dinner.
+affable|אדיב, נעים הליכות|The manager is an affable man.
+cogent|משכנע, חזק|She made a cogent argument.
+lucrative|רווחי|He left for a more lucrative job.
+bleak|קודר, עגום|The outlook for the company is bleak.
+burgeon|לפרוח, לגדול במהירות|The city’s tech industry began to burgeon.
+wither|לקמול, לדעוך|Without water the plants began to wither.
+proliferate|להתרבות במהירות|Fake news can proliferate online.
+dilapidated|רעוע, הרוס למחצה|They lived in a dilapidated house.
+irrefutable|שאין להפריכו|The fingerprints were irrefutable proof.
+relish|ליהנות מאוד|She relished the challenge.
+laud|לשבח|Critics lauded the novel.
+euphoric|אופורי, מאושר מאוד|Fans were euphoric after the win.
+abate|לשכוך|The storm began to abate.
+acquiesce|להסכים בהכנעה|He finally acquiesced to their demands.
+adamant|עיקש, נחוש|She was adamant that she was right.
+admonish|לנזוף|The teacher admonished the class.
+aggravate|להחמיר, להרגיז|Scratching will aggravate the rash.
+ambivalent|מתלבט, בעל רגשות מעורבים|He felt ambivalent about moving abroad.
+ameliorate|לשפר|The reforms did little to ameliorate poverty.
+anomaly|חריגה|The result was a statistical anomaly.
+apathy|אדישות|Voter apathy was high.
+appease|לפייס|The concession failed to appease the critics.
+ardent|נלהב|She is an ardent supporter of the team.
+articulate|רהוט, בעל יכולת ביטוי|An articulate speaker explained the plan.
+astute|ממולח, חד תפיסה|An astute investor spotted the trend.
+audacious|נועז|It was an audacious plan to cross the desert.
+augment|להגדיל, להוסיף|He took a job to augment his income.
+belittle|להקטין, לזלזל|Don’t belittle her achievements.
+bolster|לחזק, לתמוך|New evidence bolstered his case.
+brevity|קיצור, תמציתיות|Brevity is the soul of wit.
+candor|גילוי לב|She spoke with disarming candor.
+capricious|גחמני, בלתי צפוי|The capricious weather ruined the picnic.
+censure|לבקר בחריפות|The senator was censured for his remarks.
+circumspect|זהיר, שוקל צעדיו|Be circumspect when signing contracts.
+coerce|לכפות, ללחוץ|They were coerced into signing.
+compelling|משכנע, מרתק|He gave a compelling reason to stay.
+complacent|שאנן, מרוצה מעצמו|Success made the team complacent.
+concede|להודות, לוותר|He conceded that he was wrong.
+condone|לסלוח, להתיר|We cannot condone cheating.
+contentious|שנוי במחלוקת|It was a contentious issue in parliament.
+contrite|מתחרט|He looked contrite after the argument.
+corroborate|לאשש, לחזק|Witnesses corroborated her story.
+credulous|פתי, מאמין בקלות|Credulous buyers believed the ad.
+cursory|חפוז, שטחי|She took a cursory glance at the text.
+daunting|מרתיע|A daunting task lay ahead.
+debilitate|להחליש|The illness debilitated him for weeks.
+deference|כבוד, התחשבות|He spoke with deference to his elders.
+deter|להרתיע|Harsh penalties deter crime.
+diligent|חרוץ, שקדן|She is a diligent student.
+discern|להבחין, לזהות|It was hard to discern the difference.
+disparity|פער, אי-שוויון|There is a growing disparity between rich and poor.
+dogmatic|דוגמטי, נוקשה בדעותיו|He took a dogmatic approach to teaching.
+elicit|לעורר, להפיק|The joke failed to elicit a laugh.
+empirical|אמפירי, מבוסס ניסיון|Empirical data support the theory.
+enigma|חידה|The origin of the sign remains an enigma.
+erratic|לא יציב, בלתי צפוי|His erratic behavior worried his friends.
+exemplary|למופת|She has an exemplary record of service.
+exhaustive|ממצה, יסודי|An exhaustive search found nothing.
+exonerate|לזכות מאשמה|DNA evidence exonerated him.
+flagrant|בוטה, ברור לעין|It was a flagrant violation of the rules.
+frivolous|קל דעת, חסר חשיבות|The court dismissed a frivolous lawsuit.
+futile|חסר תוחלת|All efforts proved futile.
+hamper|להפריע, לעכב|Rain hampered the rescue effort.
+hypocrisy|צביעות|Accusations of hypocrisy damaged him.
+impede|לעכב, למנוע|Fallen trees impeded traffic.
+impetuous|פזיז, אימפולסיבי|It was an impetuous decision.
+impervious|חסין, אטום|The coat is impervious to rain.
+indifferent|אדיש|He seemed indifferent to the outcome.
+indispensable|הכרחי, חיוני|A guide was indispensable.
+ingenious|גאוני, מתוחכם|They found an ingenious solution.
+innocuous|בלתי מזיק|An innocuous remark caused a fight.
+insatiable|שאינו יודע שובע|She has an insatiable curiosity.
+intricate|מורכב, מפורט|The rug had an intricate pattern.
+inundate|להציף|We were inundated with emails.
+jeopardize|לסכן|Delays could jeopardize the project.
+lament|להתאבל, להתלונן|She lamented the loss of her home.
+lavish|מפואר, נדיב|They threw a lavish party.
+mediocre|בינוני|It was a mediocre performance.
+mollify|להרגיע, לפייס|He tried to mollify the angry customer.
+negligible|זניח|The risk is negligible.
+nuance|ניואנס, גוון דק|He missed the nuance of her remark.
+obscure|לא ברור, מעורפל|The meaning remains obscure.
+ominous|מבשר רעות|Ominous clouds gathered over the hills.
+pivotal|מכריע, מרכזי|It was a pivotal moment in history.
+plausible|סביר, מתקבל על הדעת|That is a plausible explanation.
+prolific|פורה|He was a prolific writer.
+provocative|פרובוקטיבי, מעורר|She gave a provocative speech.
+radical|מהפכני, קיצוני|The plan called for a radical change.
+refute|להפריך|Scientists refuted the claim.
+reticent|מסויג, שתקן|She was reticent about her past.
+scrupulous|קפדן, ישר דרך|He is a scrupulous accountant.
+stringent|מחמיר, קפדני|The factory follows stringent safety rules.
+superficial|שטחי|He has only a superficial understanding.
+tenacious|עקשן, אחוז בדעתו|The team had a tenacious defender.
+thwart|לסכל|Police thwarted the plot.
+trepidation|חרדה, חשש|She entered the room with trepidation.
+vindicate|להצדיק, לזכות|The results vindicated her theory.`;
+const D=RAW.split('\n').map(l=>{const[w,h,e]=l.split('|');return{w,h,e}});
+const TRAW=`ubiquitous|“יו-ביקוויטוס” – “יו, זה בכל מקום!” (ubi = איפה? בכל מקום)
+ephemeral|דמיין פרפר שחי יום אחד בלבד – חולף במהירות
+meticulous|דמיין שען עם זכוכית מגדלת שבודק כל בורג קטן
+ambiguous|amb = שני צדדים (כמו ambidextrous): שתי משמעויות אפשריות
+exacerbate|ex = החוצה + acerb = חריף: מוציא את החריפות החוצה = מחמיר
+mitigate|“מיטיגייט” ≈ “מיטיב”: עושה את המצב טוב וקל יותר
+scrutinize|“סקרן + טיני”: סקרן שבוחן כל פרט זעיר
+pragmatic|כמעט זהה לעברית: “פרגמטי” = מעשי
+reluctant|re = נגד + lucta = להיאבק: נאבק נגד לעשות משהו
+substantiate|substance = חומר: נותן לטענה “חומר” בצורת ראיות
+fluctuate|קשור ל-fluid / flow: זורם למעלה ולמטה כמו נוזל
+inevitable|in + evitable (אפשר להימנע): אי אפשר להימנע ממנו
+ostensibly|דומה ל-ostentatious (מראית עין): כך זה נראה על פני השטח
+candid|Candid Camera: תופסת אנשים כפי שהם באמת, בלי הצגות
+cumbersome|דמיין מישהו שמנסה לקום (“קם”) עם ארון על הגב: מסורבל
+detrimental|“דטרימנטל” ≈ “דה, זה מנטלית הורס”: מזיק
+elusive|illusion: חמקמק כמו אשליה
+frugal|“פרוגל” ≈ “פרוטה”: חוסך כל פרוטה
+gregarious|grex = עדר: “גרגר” שאוהב להיות בעדר עם חברים
+hinder|“הינדר” ≈ behind: מי שמעכב אותך משאיר אותך מאחור
+impartial|im = לא + partial = מוטה: לא לוקח צד
+inherent|in + here: כבר נמצא “כאן”, בפנים
+juxtapose|“ג׳אקס” = ליד + pose: שני אנשים מצטלמים זה לצד זה
+lucid|lux = אור: צלול כמו אור
+mundane|mundo = עולם: של העולם הארצי והיומיומי
+obsolete|דמיין טלפון עם חוגה: “אוף, כבר לא בשימוש”
+perpetual|perpetuum mobile: מכונה שנעה לנצח
+quandary|“קוואן-דרך”: “איזו דרך לבחור?” – לא ברור
+resilient|re + salire (לקפוץ): קופץ חזרה כמו קפיץ
+scarce|“סקארס” ≈ scared: מפחדים שייגמר כי חסר
+tedious|“טידיאס” ≈ “טוב די כבר!”: משעמם ומתמשך
+unprecedented|un + precedent (תקדים): ללא תקדים
+volatile|volcano: מתפרץ או מתנדף בלי התראה
+whimsical|whim = גחמה: פועל לפי גחמה
+alleviate|levis = קל: “אלווייט” ≈ “הללויה, הכאב הוקל!”
+arbitrary|arbiter = שופט: שופט שמחליט לפי גחמה
+benevolent|bene = טוב (“בן טוב”): רצון טוב
+dwindle|“דווינדל” ≈ “דל”: נעשה דל וקטן
+eloquent|eloquor = לדבר: מדבר בשטף וביופי
+feasible|“פיזיבל” ≈ פיזי: אפשר לעשות במציאות
+gullible|gull = לרמות: קל לרמות אותו
+hostile|hostis = אויב: מארח (host) שמתנהג כאויב
+indigenous|indi + gen (גֵן): נולד במקום, בגנים שלו
+lenient|“ליניינט” ≈ “לי נעים”: מורה סלחן שנעים איתו
+meager|“מי גר שם?” – בית דל וריק
+notorious|“נוטוריוס” ≈ “נודע לרעה”
+oblivious|oblivion = שכחה: שכח לגמרי מה קורה סביבו
+prudent|pro + vident: רואה מראש, ולכן זהיר
+rigorous|rigid: נוקשה וקפדני
+skeptical|כמעט זהה לעברית: “סקפטי” = ספקן
+trivial|כמעט זהה לעברית: “טריוויאלי” = שולי
+unanimous|uni = אחד + animus = נפש: כולם בנפש אחת
+vigilant|vigil = משמרת לילה: שומר ער
+adverse|adversary = יריב: משהו שפועל נגדך
+conspicuous|spec = לראות (inspect): בולט לעין
+diminish|mini = קטן: הופך למיני
+formidable|דמיין את הפירמידות: אדירות ומרתיעות
+opulent|ops = עושר בלטינית. תחשוב על אופרה מפוארת בארמון: הכול opulent
+perfunctory|per + function: מבצע את ה”פונקציה” רק כדי לצאת ידי חובה, בלי השקעה
+tentative|אותו שורש כמו attempt (ניסיון): כל עוד זה רק ניסיון, זה זמני ולא סופי
+incongruous|in (לא) + congruent (חופף, מתיישב): לא חופף ולא מתאים לשאר
+convoluted|כמו revolve (להתגלגל): משהו מגולגל ומפותל שקשה לעקוב אחריו
+fastidious|fastidium = סלידה: נגעל מכל פגם קטן, ולכן בודק הכול בקפדנות
+deplore|de + plorare (לבכות): בוכה על המעשה, ולכן מגנה אותו
+precarious|אותו שורש כמו pray (להתפלל): מה שתלוי בחסדי אחרים, כמו תפילה, ולכן רעוע
+reclusive|אותו שורש כמו close: אדם שסגר את עצמו בבית
+austere|קשור ל-austerity (צנע): חדר חשוף וריק, ההפך מ-opulent
+equivocal|equi (שווה) + voc (קול): שני “קולות” שווים במשקל, אז לא ברור מה הכוונה
+cavalier|אותו שורש כמו cavalry (פרשים): אביר רכוב שמסתכל מלמעלה ולא לוקח ברצינות
+loquacious|loqu = לדבר, כמו ב-eloquent: מדבר בלי הפסקה
+affable|ad + fari (לדבר): קל לדבר איתו, ולכן נעים הליכות
+cogent|co + agere (להניע): טיעון שמניע אותך להסכים. agere גם ב-agent
+lucrative|lucrum = רווח בלטינית: עבודה lucrative מניבה רווח
+bleak|אותו שורש כמו bleach (הלבנה): חיוור וחשוף, נוף אפור בלי תקווה
+burgeon|burjon = ניצן בצרפתית עתיקה: ניצן שמתחיל לפרוח במהירות
+wither|קשור ל-weather: צמח שנחשף יותר מדי לשמש ולרוח ונובל
+proliferate|proles (צאצא) + ferre (לשאת): נושא הרבה צאצאים, ולכן מתרבה במהירות
+dilapidated|di + lapis (אבן): בית שהאבנים שלו נושרות
+irrefutable|ir (לא) + refute (להפריך): אי אפשר להפריך
+relish|גם רוטב שמוסיף טעם: ליהנות מאוד מהטעם של משהו
+laud|קשור ל-laudable (ראוי לשבח). laus = שבח בלטינית
+euphoric|eu (טוב, כמו ב-euphemism) + pher (לשאת): נושא תחושה טובה
+abate|קשור ל-beat: מכים את העוצמה כלפי מטה עד שהיא נחלשת
+acquiesce|quies = שקט, כמו ב-quiet: מסכים בשקט ובלי להתנגד
+adamant|אותו שורש כמו diamond: קשה כמו יהלום ולא מתפשר
+admonish|monere = להזהיר, כמו ב-monitor: מישהו שמזהיר ונוזף
+aggravate|gravis = כבד, כמו ב-gravity: מוסיף משקל לבעיה ומחמיר אותה
+ambivalent|ambi (שני, כמו ב-ambidextrous) + valent (חזק): שתי רגשות חזקים בו-זמנית
+ameliorate|melior = טוב יותר בלטינית: להפוך את המצב לטוב יותר
+anomaly|an (לא) + homalos (אחיד): לא אחיד עם השאר, ולכן חריג
+apathy|a (בלי) + pathos (רגש, כמו ב-empathy): בלי רגש, אדישות
+appease|pais = שלום (כמו pax): עושה שלום עם מי שכועס
+ardent|ardere = לבעור, כמו ב-arson (הצתה): בוער מהתלהבות
+articulate|article = חלק: מדבר בחלקים ברורים ומסודרים
+astute|אסוציאציה ל-strategy: מי ששולט באסטרטגיה, חד תפיסה
+audacious|audere = להעז. קשור ל-audacity (חוצפה)
+augment|augere = להגדיל, כמו ב-auction: המחיר “מוגדל” בכל הצעה
+belittle|be + little: להפוך את מישהו ל“קטן” בעיני אחרים
+bolster|bolster = כרית: מניחים כרית מתחת כדי לתמוך
+brevity|קשור ל-brief ול-abbreviation: קצר
+candor|candere = להאיר ולהלבין, כמו ב-candle: שקוף ומואר, בלי הסתרות
+capricious|capriccio באיטלקית = קפיצה פתאומית: מצב רוח שקופץ לכל כיוון
+censure|קשור ל-censor (מצנזר): מי שמבקר ושופט
+circumspect|circum (סביב) + spect (להביט): מביט לכל הכיוונים לפני שפועל
+coerce|co + arcere (להגביל): מגביל את הבחירות עד שאין ברירה
+compelling|com + pellere (לדחוף, כמו ב-propel): טיעון שדוחף אותך להסכים
+complacent|com + placere (לרצות, כמו ב-please): מרוצה מעצמו יותר מדי
+concede|con + cedere (לפנות): מפנה מקום לטענה של האחר
+condone|con + donare (לתת): “נותן” למעשה רע אישור שבשתיקה
+contentious|קשור ל-contend ול-contest: נושא שכולם מתחרים עליו
+contrite|conterere = לכתוש: לב שנכתש מחרטה
+corroborate|robur = חוזק, כמו ב-robust: מחזק טענה
+credulous|credere = להאמין, כמו ב-credit: מאמין לכל דבר
+cursory|currere = לרוץ, כמו ב-cursor: רץ על הטקסט בלי לעצור
+daunting|אסוציאציה ל-down: משימה שמורידה לך את המורל
+debilitate|debilis = חלש בלטינית: הופך מישהו לחלש
+deference|קשור ל-defer (להיכנע לדעת אחר): כבוד לדעה של אחר
+deter|terrere = להפחיד, כמו ב-terror: מפחיד כדי להרתיע
+diligent|diligere = לאהוב: אוהב את מה שהוא עושה ולכן חרוץ
+discern|cernere = להפריד, כמו ב-secret: מפריד בין הדברים ומבחין
+disparity|dis (לא) + par (שווה): לא שווה, ולכן פער
+dogmatic|dogma = דוגמה: נצמד לדוגמה ולא מוכן לשנות
+elicit|e (החוצה) + lacere (למשוך): מושך תגובה החוצה
+empirical|דומה ל-experiment: מבוסס על ניסיון ותצפית
+enigma|מכונת Enigma של מלחמת העולם: חידה שכולם ניסו לפצח
+erratic|קשור ל-error: סוטה ממסלול וחסר יציבות
+exemplary|exemplum = דוגמה, כמו ב-example: ראוי להיות דוגמה לאחרים
+exhaustive|exhaust: מרוקן את כל האפשרויות עד שלא נשאר דבר
+exonerate|onus = נטל, כמו ב-onerous: מוריד את נטל האשמה
+flagrant|flagrare = לבעור, כמו ב-flame: מעשה שבוער וניכר לעין
+frivolous|דמיין קצף קל משקל: משהו שלא ראוי להתייחס אליו ברצינות
+futile|futilis = דולף: כמו לשפוך מים לכלי מחורר, בלי תוחלת
+hamper|דמיין שאתה סוחב סל כביסה (hamper) כבד: זה מעכב אותך
+hypocrisy|hypocrite = שחקן בתיאטרון היווני: מי שמציג מסכה
+impede|im + pes (רגל, כמו ב-pedal): שם לך רגל ומעכב
+impetuous|petere = לשאוף ולהסתער: מסתער מיד בלי לחשוב
+impervious|im + per via (דרך): שום דבר לא עובר דרכו, כמו מעיל אטום
+indifferent|in + different: לא מבדיל בין האפשרויות, ולכן אדיש
+indispensable|dis + pensare (לשקול): אי אפשר לוותר עליו
+ingenious|קשור ל-genius ול-engine: פתרון גאוני
+innocuous|nocere = להזיק, כמו ב-noxious: לא מזיק
+insatiable|in (לא) + satiate (לספק): אי אפשר לספק אותו
+intricate|קשור ל-trick ול-extricate (להיחלץ): מלא תפניות ופרטים
+inundate|unda = גל, כמו ב-undulate: מציף בגלים
+jeopardize|jeu parti = משחק לא מוכרע: כל מהלך יכול להכשיל, ולכן מסכן
+lament|קשור ל-lamentations (איכה): מקונן ומתאבל
+lavish|lavasse = גשם שוטף בצרפתית עתיקה: שפע שוטף
+mediocre|medi = אמצע, כמו ב-medium: באמצע הדרך, לא ברמה גבוהה
+mollify|mollis = רך, כמו ב-mollusc (רכיכה): הופך כעס לרך
+negligible|קשור ל-neglect: אפשר להזניח אותו כי הוא זניח
+nuance|nubes = ענן: הבדל דק בגוון, כמו גווני ענן
+obscure|ob + scurus (מכוסה): מכוסה בחושך, ולכן לא ברור
+ominous|omen = אות: סימן רע לעתיד
+pivotal|pivot = ציר: נקודה שהכול מסתובב סביבה
+plausible|plaudere = למחוא כפיים, כמו ב-applaud: טיעון שראוי למחיאות כפיים כי הוא נשמע הגיוני
+prolific|proles (צאצא) + facere (ליצור): יוצר המון, פורה
+provocative|pro + vocare (לקרוא, כמו ב-vocal): קורא תגר ומעורר תגובה
+radical|radix = שורש, כמו ב-radish (צנון): משנה מהשורש
+refute|re (נגד) + futare (להכות): מכה בטענה עד שהיא נופלת
+reticent|tacere = לשתוק, כמו ב-tacit: מסויג ושותק
+scrupulous|scrupulus = אבן קטנה בנעל: מפריעה לך ולכן אתה בודק כל פרט
+stringent|קשור ל-strict ול-strain: מהדק ומחמיר
+superficial|super (מעל) + facies (פנים): רק על פני השטח
+tenacious|tenere = להחזיק, כמו ב-tenant: מחזיק חזק ולא מרפה
+thwart|thwart = לחצות: חוסם את דרכך ומסכל
+trepidation|trepidus = רועד בלטינית: רעד של חשש
+vindicate|vindicare = לתבוע חזרה: מחזיר לאדם את שמו הטוב`;
+const T={};TRAW.split('\n').forEach(l=>{const i=l.indexOf('|');T[l.slice(0,i)]=l.slice(i+1)});
+const GAP=[0,1,3,7,14];
+const today=Math.floor(Date.now()/864e5);
+var PID='state';
+const lk=()=>PID==='state'?['amir1','amir1n']:['amir1_'+PID,'amir1n_'+PID];
+function loadLocal(){let s={},n={};try{s=JSON.parse(localStorage.getItem(lk()[0])||'{}')}catch(e){}try{n=JSON.parse(localStorage.getItem(lk()[1])||'{}')}catch(e){}return[s,n]}
+let S={},N={};[S,N]=loadLocal();
+const save=()=>{try{localStorage.setItem(lk()[0],JSON.stringify(S))}catch(e){}sync()};
+const saveN=()=>{try{localStorage.setItem(lk()[1],JSON.stringify(N))}catch(e){}sync()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='cards',queue=[],total=0,shown=false,src='new',msg='',q={n:0,ok:0,done:false,cur:null,pool:[]};
+const byW=w=>D.find(d=>d.w===w);
+function meta(){if(!S._m)S._m={};const m=S._m;if(!m.batch||!m.batch.length)m.batch=D.filter(d=>!S[d.w]).slice(0,10).map(d=>d.w);return m}
+const warehouse=()=>D.filter(d=>S[d.w]&&S[d.w].b>=1);
+const whDue=()=>warehouse().filter(d=>S[d.w].d<=today);
+function build(all){
+  const m=meta();src='new';
+  let list;
+  if(all)list=m.batch.map(byW);
+  else{const ids=new Set(m.batch);list=D.filter(d=>ids.has(d.w)?(!S[d.w]||S[d.w].b===0):(S[d.w]&&S[d.w].b===0&&S[d.w].d<=today))}
+  queue=shuffle(list);total=queue.length;shown=false;
+}
+const PAL=[['#7fe3d4','#3fb5a5','#e8fff9','#ff6ad5'],['#7fd0f0','#3a9fc9','#e6f7ff','#ffd24a'],['#6aa8f5','#3a6fc4','#e6f0ff','#ff8a4a'],['#7b86f0','#4a50c4','#ecedff','#6bffd8'],['#9b7bf0','#6a45c4','#f1eaff','#ffd24a'],['#c06be0','#8a3fa8','#f8eaff','#6bffd8'],['#f06ba8','#b83a76','#ffeaf4','#7dffea'],['#f0646b','#b83a40','#ffecec','#ffe066'],['#f5894a','#c4561f','#fff0e4','#7dffea'],['#f5b84a','#c48a1f','#fff6dc','#ff6ad5'],['#9be04a','#5fa81f','#f2ffdc','#ff6ad5'],['#4ad88a','#1fa860','#dcffee','#ffd24a'],['#2fc4c4','#1a8a8a','#dcffff','#ff8ad8'],['#3a5fd0','#1f3a94','#e4ebff','#ffe066'],['#6a3fc4','#3f1f94','#e9defc','#6bffd8'],['#2b2f45','#12142a','#d9dcf0','#ffd24a'],['#ffd24a','#c28a00','#fff7d6','#ff6ad5']];
+const NMS=['ג׳ינו','ג׳ינולו','ג׳ינוקס','ג׳ינודרקס','ג׳ינו-מגה'];
+const stg=L=>L>=16?4:Math.floor(L/4);
+const formName=L=>NMS[stg(L)];
+const star=(x,y,r)=>`M${x} ${y-r} L${x+r*.28} ${y-r*.28} L${x+r} ${y} L${x+r*.28} ${y+r*.28} L${x} ${y+r} L${x-r*.28} ${y+r*.28} L${x-r} ${y} L${x-r*.28} ${y-r*.28}Z`;
+function petA(L){
+  L=Math.max(0,Math.min(L,16));
+  const P=PAL[L],K={b:P[0],d:P[1],l:P[2],g:P[3]},hr=26+L*.5;
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`,ey=L>=15?K.l:'#1c2540';
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>';
+  s+=`<radialGradient id="ag"><stop offset="0" stop-color="${K.g}" stop-opacity=".6"/><stop offset="1" stop-color="${K.g}" stop-opacity="0"/></radialGradient>`;
+  if(L>=16)s+='<radialGradient id="rg"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#ff6ad5" stop-opacity=".4"/><stop offset=".85" stop-color="#6bffd8" stop-opacity=".4"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>';
+  s+='</defs>';
+  if(L>=10)s+=`<circle cx="60" cy="62" r="${L>=16?60:50+(L-10)*1.5}" fill="url(#${L>=16?'rg':'ag'})"/>`;
+  if(L>=15)s+=`<circle cx="60" cy="62" r="56" fill="none" stroke="${K.g}" stroke-width="2" stroke-dasharray="4 5" opacity=".8"/>`;
+  if(L>=16)s+='<path d="M30 70 Q60 124 90 70 L100 114 Q60 104 20 114Z" fill="#d0294a" stroke="#7a1028" stroke-width="2"/>';
+  if(L>=4){const w=L>=10?1.5:1;s+=`<path d="M34 70 L${14-8*w} ${44-8*w} L${12-6*w} 70 L${22-4*w} 84Z M86 70 L${106+8*w} ${44-8*w} L${108+6*w} 70 L${98+4*w} 84Z" fill="${K.g}" opacity=".85" stroke="${K.d}" stroke-width="1.5" stroke-linejoin="round"/>`}
+  const tl=Math.min(L,10)*.5,offs=[0,-16,16].slice(0,1+(L>=8?1:0)+(L>=12?1:0));
+  offs.forEach(o=>{s+=`<path d="M78 100 Q${112+tl} ${100+o} ${106+tl} ${64+o/2} Q100 ${82+o/3} 84 88Z" fill="${K.b}" ${st}/><path d="M${106+tl} ${64+o/2} l-5 -11 l11 5Z" fill="${K.g}" ${st}/>`});
+  if(L>=9)s+=`<path d="M24 58 L4 46 L26 74Z M96 58 L116 46 L94 74Z" fill="${K.g}" ${st}/>`;
+  const el=10+Math.min(L,8)*2.4,tx=30-Math.min(L,8)*1.2,ty=36-el;
+  s+=`<path d="M36 42 L${tx} ${ty} L54 32Z M84 42 L${120-tx} ${ty} L66 32Z" fill="${K.b}" ${st}/>`;
+  if(L>=1)s+=`<path d="M${tx} ${ty} l4 11 l-9 -2Z M${120-tx} ${ty} l-4 11 l9 -2Z" fill="${K.g}"/>`;
+  else s+=`<path d="M37 36 L34 22 L46 31Z M83 36 L86 22 L74 31Z" fill="${K.l}"/>`;
+  s+=`<ellipse cx="60" cy="94" rx="${18+L*.7}" ry="${13+L*.45}" fill="${K.b}" ${st}/><ellipse cx="60" cy="98" rx="${11+L*.4}" ry="${8+L*.3}" fill="${K.l}"/>`;
+  s+=`<ellipse cx="46" cy="109" rx="9" ry="5" fill="${K.b}" ${st}/><ellipse cx="74" cy="109" rx="9" ry="5" fill="${K.b}" ${st}/>`;
+  s+=`<ellipse cx="${38-L*.4}" cy="92" rx="5" ry="8" fill="${K.b}" ${st}/><ellipse cx="${82+L*.4}" cy="92" rx="5" ry="8" fill="${K.b}" ${st}/>`;
+  if(L>=3)s+=`<path d="M50 90 l10 6 l10 -6" stroke="${K.d}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(L>=14)s+='<path d="M46 84 Q60 94 74 84 L70 104 Q60 110 50 104Z" fill="#ffd24a" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="94" r="3.5" fill="#ff4d8d"/>';
+  if(L>=2)s+=`<path d="M34 78 Q60 98 86 78 L80 92 Q60 102 40 92Z" fill="${K.l}" ${st}/>`;
+  if(L>=7)s+=`<path d="M30 80 l-5 -13 l11 7Z M90 80 l5 -13 l-11 7Z" fill="${K.g}" ${st}/>`;
+  s+=`<circle cx="60" cy="58" r="${hr}" fill="${K.b}" ${st}/><ellipse cx="60" cy="68" rx="16" ry="11" fill="${K.l}"/>`;
+  if(L>=3)s+=`<path d="M48 40 L52 48 M72 40 L68 48" stroke="${K.d}" stroke-width="3" stroke-linecap="round"/>`;
+  if(L<12){const ry=L<6?8:7;s+=`<ellipse cx="48" cy="58" rx="6" ry="${ry}" fill="${ey}"/><ellipse cx="72" cy="58" rx="6" ry="${ry}" fill="${ey}"/><circle cx="50" cy="55" r="2.4" fill="#fff"/><circle cx="74" cy="55" r="2.4" fill="#fff"/>`;
+    if(L>=6)s+=`<path d="M40 48 L54 51 M80 48 L66 51" stroke="${ey}" stroke-width="2.5" stroke-linecap="round"/>`}
+  else s+=`<path d="M40 60 Q48 50 56 58 Q48 66 40 60Z M64 58 Q72 50 80 60 Q72 66 64 58Z" fill="${K.g}" stroke="${ey}" stroke-width="1.5"/><ellipse cx="48" cy="58" rx="2.2" ry="5" fill="#111"/><ellipse cx="72" cy="58" rx="2.2" ry="5" fill="#111"/>`;
+  s+=`<circle cx="36" cy="70" r="${L>=12?3:4}" fill="${K.g}" opacity=".8"/><circle cx="84" cy="70" r="${L>=12?3:4}" fill="${K.g}" opacity=".8"/><ellipse cx="60" cy="66" rx="2.5" ry="1.8" fill="${ey}"/>`;
+  s+=L<6?`<path d="M54 72 Q57 76 60 72 Q63 76 66 72" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<path d="M52 72 Q60 80 68 72" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M55 76 l2 4 l2 -4Z M61 76 l2 4 l2 -4Z" fill="#fff"/>`;
+  if(L>=5){const h=14+Math.min(L-5,11)*1.8;s+=`<path d="M54 40 L60 ${38-h} L66 40Z" fill="${K.g}" ${st}/>`}
+  else{const k=1+L*.25;s+=`<path d="M60 ${38-6*k} l${4*k} ${6*k} l${-4*k} ${6*k} l${-4*k} ${-6*k}Z" fill="${K.g}" ${st}/>`}
+  if(L>=11)s+=`<path d="M42 ${58-hr+6} l5 -12 l5 12Z M68 ${58-hr+6} l5 -12 l5 12Z" fill="${K.d}"/>`;
+  if(L>=13)s+=`<path d="M10 40 l4 6 -4 6 -4 -6Z M110 44 l4 6 -4 6 -4 -6Z" fill="${K.g}" ${st}/>`;
+  [[14,24],[106,26],[8,76],[112,84],[24,104]].slice(0,Math.min(Math.floor(L/2),5)).forEach(p=>{s+=`<path d="${star(p[0],p[1],5)}" fill="#fff" stroke="${K.g}"/>`});
+  return s+'</svg>';
+}
+const M=p=>`<g>${p}</g><g transform="translate(120 0) scale(-1 1)">${p}</g>`;
+const PB=[['#5aa0f0','#2f64c0','#e3efff','#ffd24a'],['#4f8ff0','#2a58b8','#e0ecff','#ff8a4a'],['#6a7ff0','#3a44b8','#e6e9ff','#6bffd8'],['#8a6af0','#5238b8','#ece6ff','#ffd24a']];
+const PC=[['#e0507a','#9c2450','#ffe5ee','#7dffea'],['#d9449a','#8f1f66','#ffe5f4','#ffe066'],['#c040c8','#7c1f8c','#f9e5ff','#7dffea'],['#a040e0','#661fa8','#f3e5ff','#ffd24a']];
+const PD=[['#2c4fa0','#16296a','#dbe6ff','#ffd24a'],['#1f6fa8','#0f3d6a','#d8efff','#ffe066'],['#1f8f9f','#0f5560','#d6fbff','#ff8ad8'],['#2a2f45','#10122a','#d9dcf0','#ffd24a']];
+const PE=['#ffd24a','#b87800','#fff7d6','#ff6ad5'];
+const sparkles=(n,K)=>[[12,22],[108,24],[6,78],[114,82],[22,106]].slice(0,n).map(p=>`<path d="${star(p[0],p[1],5)}" fill="#fff" stroke="${K.g}"/>`).join('');
+const claws=(x,y,k,c)=>`<path d="M${x} ${y} l2 6 l3 -6Z M${x+7*k} ${y+1} l2 6 l3 -6Z M${x+14*k} ${y} l2 6 l3 -6Z" fill="${c}"/>`;
+function petB(L){
+  const sub=L-4,P=PB[sub],K={b:P[0],d:P[1],l:P[2],g:P[3]},ey='#1c2540';
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`;
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">';
+  s+=`<path d="M74 98 Q104 104 108 78 Q110 64 100 56 Q104 76 92 86 Q84 92 76 90Z" fill="${K.b}" ${st}/><path d="M101 58 l-6 -16 l14 10Z" fill="${K.g}" ${st}/>`;
+  if(sub>=1)s+=M(sub>=3?`<path d="M46 64 L18 34 L30 52 L24 64 L36 72Z" fill="${K.g}" opacity=".9" ${st}/>`:`<path d="M46 66 L28 46 L34 70Z" fill="${K.g}" opacity=".9" ${st}/>`);
+  s+=M(`<ellipse cx="46" cy="104" rx="10" ry="7" fill="${K.b}" ${st}/><path d="M38 108 l2 7 l3 -6Z M45 110 l2 6 l3 -6Z M52 108 l2 7 l3 -6Z" fill="#fff"/>`);
+  s+=`<ellipse cx="60" cy="82" rx="20" ry="22" fill="${K.b}" ${st}/><ellipse cx="60" cy="86" rx="11" ry="16" fill="${K.l}"/><path d="M50 76 Q60 80 70 76 M49 84 Q60 88 71 84 M50 92 Q60 96 70 92" stroke="${K.d}" stroke-width="1.5" fill="none"/>`;
+  s+=M(`<ellipse cx="37" cy="82" rx="6" ry="13" transform="rotate(18 37 82)" fill="${K.b}" ${st}/><path d="M28 92 l-1 7 l5 -5Z M33 95 l0 7 l5 -6Z" fill="#fff"/>`);
+  if(sub>=2)s+=M(`<path d="M34 68 l-8 -14 l14 6Z" fill="${K.d}"/>`);
+  if(sub>=3)s+=`<path d="M60 74 l5 7 -5 9 -5 -9Z" fill="${K.g}" ${st}/>`;
+  s+=`<ellipse cx="60" cy="46" rx="22" ry="20" fill="${K.b}" ${st}/>`;
+  s+=M(`<path d="M46 34 Q38 22 40 ${sub>=3?4:10} Q48 20 54 30Z" fill="#fff6d6" ${st}/>`);
+  s+=`<ellipse cx="60" cy="56" rx="13" ry="9" fill="${K.l}"/><circle cx="55" cy="55" r="1.4" fill="${K.d}"/><circle cx="65" cy="55" r="1.4" fill="${K.d}"/><path d="M50 61 Q60 67 70 61" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(sub>=1)s+=`<path d="M54 63 l2 4 l2 -4Z M62 63 l2 4 l2 -4Z" fill="#fff"/>`;
+  s+=M(`<ellipse cx="50" cy="45" rx="4.5" ry="5.5" fill="${ey}"/><circle cx="51.5" cy="43" r="1.6" fill="#fff"/><path d="M42 39 L56 43" stroke="${ey}" stroke-width="2.5" stroke-linecap="round"/><circle cx="43" cy="54" r="3" fill="${K.g}" opacity=".7"/>`);
+  s+=`<path d="M60 27 l3 5 -3 5 -3 -5Z" fill="${K.g}" ${st}/>`;
+  return s+sparkles(sub+1,K)+'</svg>';
+}
+function petC(L){
+  const sub=L-8,P=PC[sub],K={b:P[0],d:P[1],l:P[2],g:P[3]},ey='#1c2540';
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`;
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>';
+  s+=`<radialGradient id="ag"><stop offset="0" stop-color="${K.g}" stop-opacity=".55"/><stop offset="1" stop-color="${K.g}" stop-opacity="0"/></radialGradient></defs>`;
+  if(sub>=2)s+=`<circle cx="60" cy="62" r="${54+sub*2}" fill="url(#ag)"/>`;
+  const ws=.8+sub*.08;
+  s+=`<g transform="translate(60 64) scale(${ws}) translate(-60 -64)">`+M(`<path d="M46 60 L4 10 Q2 26 8 40 Q14 36 20 50 Q26 46 32 58 Q40 55 46 60Z" fill="${K.d}" opacity=".92" ${st}/><path d="M46 60 L4 10 M46 60 L8 40 M46 60 L20 50" stroke="${K.g}" stroke-width="2" fill="none" stroke-linecap="round"/>`)+'</g>';
+  s+=`<path d="M76 98 Q108 108 112 80 Q114 62 102 50 Q106 74 92 84 Q84 90 78 90Z" fill="${K.b}" ${st}/><path d="M102 52 l-6 -18 l16 12Z" fill="${K.g}" ${st}/>`;
+  s+=M(`<ellipse cx="44" cy="104" rx="11" ry="8" fill="${K.b}" ${st}/><path d="M35 109 l2 7 l3 -6Z M43 111 l2 6 l3 -6Z M51 109 l2 7 l3 -6Z" fill="#fff"/>`);
+  s+=`<ellipse cx="60" cy="80" rx="24" ry="24" fill="${K.b}" ${st}/><ellipse cx="60" cy="85" rx="14" ry="17" fill="${K.l}"/><path d="M48 78 Q60 83 72 78 M47 86 Q60 91 73 86 M48 94 Q60 99 72 94" stroke="${K.d}" stroke-width="1.5" fill="none"/><path d="M60 70 l6 8 -6 10 -6 -10Z" fill="${K.g}" ${st}/>`;
+  s+=M(`<ellipse cx="34" cy="80" rx="7" ry="14" transform="rotate(16 34 80)" fill="${K.b}" ${st}/><path d="M24 92 l-2 8 l6 -5Z M30 95 l-1 8 l7 -6Z" fill="#fff"/>`);
+  if(sub>=1)s+=M(`<path d="M32 62 l-9 -15 l15 5Z" fill="${K.d}"/>`);
+  s+=`<ellipse cx="60" cy="44" rx="24" ry="21" fill="${K.b}" ${st}/>`;
+  s+=M(`<path d="M44 32 Q30 20 26 2 Q42 10 52 28Z" fill="#fff6d6" ${st}/><path d="M38 44 L20 40 L34 53Z" fill="${K.d}"/>`);
+  s+=`<ellipse cx="60" cy="56" rx="15" ry="10" fill="${K.l}"/><circle cx="54" cy="55" r="1.5" fill="${K.d}"/><circle cx="66" cy="55" r="1.5" fill="${K.d}"/><path d="M48 62 Q60 69 72 62" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M52 64 l2 5 l2 -5Z M64 64 l2 5 l2 -5Z" fill="#fff"/>`;
+  s+=M(`<path d="M43 42 Q50 37 57 45 Q50 50 43 42Z" fill="${sub>=2?K.g:'#fff'}" stroke="${ey}" stroke-width="1.5"/><circle cx="50" cy="43.5" r="2.6" fill="${ey}"/><path d="M40 36 L56 41" stroke="${ey}" stroke-width="2.5" stroke-linecap="round"/>`);
+  s+=`<path d="M60 26 l4 7 -4 7 -4 -7Z" fill="${K.g}" ${st}/>`;
+  if(sub>=3)s+=`<path d="M46 25 l4 -15 l4 14Z M56 23 l4 -19 l4 19Z M66 25 l4 -15 l4 14Z" fill="${K.g}" ${st}/>`;
+  return s+sparkles(sub+2,K)+'</svg>';
+}
+function petD(L){
+  const E=L>=16,sub=E?3:L-12,P=E?PE:PD[sub],K={b:P[0],d:P[1],l:P[2],g:P[3]},ey=sub===3&&!E?K_l(P):'#111';
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`;
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>';
+  s+=E?'<radialGradient id="ag"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#ff6ad5" stop-opacity=".4"/><stop offset=".85" stop-color="#6bffd8" stop-opacity=".4"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>':`<radialGradient id="ag"><stop offset="0" stop-color="${K.g}" stop-opacity=".5"/><stop offset="1" stop-color="${K.g}" stop-opacity="0"/></radialGradient>`;
+  s+='</defs>';
+  s+=`<circle cx="60" cy="62" r="${E?60:52+sub*2}" fill="url(#ag)"/>`;
+  if(sub>=3||E)s+=`<circle cx="60" cy="62" r="57" fill="none" stroke="${K.g}" stroke-width="2" stroke-dasharray="4 5" opacity=".85"/>`;
+  if(E)s+='<path d="M30 70 Q60 124 90 70 L100 114 Q60 104 20 114Z" fill="#d0294a" stroke="#7a1028" stroke-width="2"/>';
+  s+=M(`<path d="M46 58 L2 2 Q0 22 6 36 Q12 30 18 44 Q24 40 30 52 Q38 50 46 58Z" fill="${K.d}" opacity=".88" ${st}/><path d="M46 70 L4 62 Q4 74 10 80 Q16 76 22 84 Q30 80 36 86 Q42 82 46 82Z" fill="${K.d}" opacity=".78" ${st}/><path d="M46 58 L2 2 M46 58 L6 36 M46 58 L18 44 M46 70 L4 62 M46 70 L10 80" stroke="${K.g}" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  s+=`<path d="M76 100 Q112 108 114 80 Q116 60 106 44 Q108 70 94 84 Q86 92 78 92Z" fill="${K.b}" ${st}/><path d="M106 46 l-9 -10 l13 -6 l5 12Z" fill="${K.g}" ${st}/>`;
+  s+=M(`<ellipse cx="46" cy="106" rx="10" ry="7" fill="${K.b}" ${st}/><path d="M38 110 l2 7 l3 -6Z M45 112 l2 6 l3 -6Z M52 110 l2 7 l3 -6Z" fill="#fff"/>`);
+  s+=`<ellipse cx="60" cy="82" rx="19" ry="26" fill="${K.b}" ${st}/><ellipse cx="60" cy="86" rx="10" ry="19" fill="${K.l}"/><path d="M52 72 Q60 76 68 72 M51 80 Q60 84 69 80 M51 88 Q60 92 69 88 M52 96 Q60 100 68 96" stroke="${K.d}" stroke-width="1.5" fill="none"/>`;
+  if(sub>=2||E)s+='<path d="M46 72 Q60 82 74 72 L70 98 Q60 104 50 98Z" fill="#ffd24a" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="84" r="4" fill="#ff4d8d"/>';
+  s+=M(`<ellipse cx="38" cy="78" rx="5" ry="13" transform="rotate(16 38 78)" fill="${K.b}" ${st}/><path d="M30 89 l-1 7 l5 -5Z M35 92 l0 7 l5 -6Z" fill="#fff"/>`);
+  s+=`<path d="M50 64 Q47 50 51 40 L69 40 Q73 50 70 64Z" fill="${K.b}" ${st}/><path d="M60 50 l-4 8 8 0Z M60 60 l-4 8 8 0Z" fill="${K.g}"/>`;
+  s+=`<ellipse cx="60" cy="34" rx="18" ry="15" fill="${K.b}" ${st}/>`;
+  s+=M(`<path d="M48 24 Q40 12 42 0 Q50 8 54 22Z" fill="${K.l}" ${st}/><path d="M44 14 Q34 12 30 6 Q38 6 44 10Z" fill="${K.g}" ${st}/><path d="M42 34 L24 30 L40 42Z" fill="${K.d}"/>`);
+  s+=`<ellipse cx="60" cy="42" rx="11" ry="8" fill="${K.l}"/><circle cx="56" cy="41" r="1.2" fill="${K.d}"/><circle cx="64" cy="41" r="1.2" fill="${K.d}"/><path d="M52 47 Q60 52 68 47" stroke="#1c2540" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M55 49 l2 4 l2 -4Z M61 49 l2 4 l2 -4Z" fill="#fff"/>`;
+  s+=M(`<path d="M46 31 Q52 27 56 33 Q51 37 46 31Z" fill="${K.g}"/><ellipse cx="51" cy="32" rx="1.6" ry="3.4" fill="#111"/>`);
+  s+=`<path d="M60 14 l3 6 -3 6 -3 -6Z" fill="${K.g}" ${st}/>`;
+  if(E)s+='<path d="M46 16 l4 -12 4 10 6 -14 6 14 4 -10 4 12Z" fill="#ffd24a" stroke="#b8860b" stroke-width="1.5"/>';
+  if(sub>=1||E)s+=`<path d="M8 38 l4 6 -4 6 -4 -6Z M112 44 l4 6 -4 6 -4 -6Z" fill="${K.g}" ${st}/>`;
+  return s+sparkles(sub+2,K)+'</svg>';
+}
+const K_l=P=>P[2];
+function petSVG(L){L=Math.max(0,Math.min(L,16));return L<4?petA(L):L<8?petB(L):L<12?petC(L):petD(L)}
+var petSig='',petReady=false,sess={n:0,done:false};
+const CAP=60;
+function flash(t){const p=$('pet');if(!p)return;const d=document.createElement('div');d.className='pgain';d.textContent=t;p.appendChild(d);setTimeout(()=>d.remove(),1300)}
+function gainXP(n,bonus){
+  const m=meta();
+  if(m.rd!==today){m.rd=today;m.rt=0}
+  let g=n;
+  if(!bonus){g=Math.max(0,Math.min(n,CAP-(m.rt||0)));m.rt=(m.rt||0)+g}
+  if(g>0){m.rx=(m.rx||0)+g;save()}
+  updatePet();
+  flash(g>0?'+'+g+' XP':'מקסימום חזרות להיום');
+}
+function ready(){petReady=true;petSig='';updatePet()}
+function evoScene(oldL,L,kind){
+  const nm=formName(L),ov=document.createElement('div');
+  ov.id='evo';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','התפתחות');
+  const title=kind===3?(L===0?'הכירו את ג׳ינו!':'ג׳ינו קיבל עיצוב חדש!'):(stg(L)>stg(oldL)?'מה? '+formName(oldL)+' מתפתח!':'שדרוג! '+nm+' התחזק');
+  ov.innerHTML='<div class="evbox"><div class="evt">'+title+'</div><div class="evimg"><div class="a">'+petSVG(kind===3?L:oldL)+'</div><div class="b">'+petSVG(L)+'</div></div><div class="evt2">'+nm+' · Lv.'+L+'</div><button id="evok" class="pri">מעולה!</button></div>';
+  document.body.appendChild(ov);
+  const esc=e=>{if(e.key==='Escape')close()},close=()=>{ov.remove();document.removeEventListener('keydown',esc)};
+  document.addEventListener('keydown',esc);
+  $('evok').onclick=close;$('evok').focus();
+}
+function updatePet(){
+  const m=meta(),k=warehouse().length;
+  if(k>(m.hi||0)){m.hi=k;save()}
+  const hi=m.hi||0,tx=hi*10+(m.rx||0),L=Math.floor(tx/100),rem=tx%100,pet=$('pet');
+  let up=0,old=L;
+  if(petReady){
+    if(m.pv!==3){m.pv=3;m.lv=L;save();up=3}
+    else if(m.lv===undefined){m.lv=L;save()}
+    else if(L>m.lv){old=m.lv;m.lv=L;save();up=1}
+  }
+  const sig=PID+'|'+L+'|'+rem;
+  if(sig!==petSig){
+    petSig=sig;
+    const nm=formName(L);
+    pet.style.setProperty('--pw',(78+stg(L)*10+(L%4)*2)+'px');
+    pet.setAttribute('aria-label',nm+', רמה '+L+', '+rem+' מתוך 100 נקודות ניסיון לרמה הבאה');
+    pet.innerHTML=petSVG(L)+'<div class="plab">'+nm+' · Lv.'+L+'<span class="ptype">💎 קריסטל</span></div><div class="pbar2"><i style="width:'+rem+'%"></i></div><div class="pxp">XP '+rem+'/100'+(L<16?'<br>הבא: <span class="sil">'+petSVG(L+1)+'</span>':'')+'</div>';
+  }
+  if(up)evoScene(old,L,up);
+}
+function stats(){$('sub').textContent=`${D.length} מילים · ${warehouse().length} במחסן שלך`;updatePet()}
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function startWh(){queue=shuffle(whDue());total=queue.length;src='wh';shown=false;sess={n:0,done:false};setMode('cards')}
+function cards(){
+  const m=meta(),el=$('app');
+  if(src==='pr'&&!queue.length){
+    const bn=!sess.done&&sess.n>=5;sess.done=true;if(bn)gainXP(10,true);
+    el.innerHTML=`<div class="card"><div class="done">סיימת את החזרה 🎉</div><div class="hint">אפשר לבחור ימים נוספים או לחזור על אותם ימים שוב.${bn?'<br>בונוס סיום: +10 XP לג׳ינו 🎉':''}</div></div><div class="row"><button id="prb">לבחירת ימים</button><button class="know" id="pra">שוב על אותם ימים</button></div>`;
+    $('prb').onclick=()=>setMode('days');$('pra').onclick=()=>{if(startPr())cards()};return}
+  if(src==='wh'&&!queue.length){const bn=!sess.done&&sess.n>=5;sess.done=true;if(bn)gainXP(10,true);m.wd=today;save();src='new';msg='סיימת את חזרת המחסן ✓ '+(bn?'בונוס 10 XP לג׳ינו! ':'')+'ממשיכים למילים של היום';build()}
+  if(src==='new'&&m.wd!==today&&whDue().length){
+    el.innerHTML=`<div class="card"><div class="done">לפני שמתחילים: חזרה על המחסן</div><div class="hint">${whDue().length} מילים שזכרת מחכות לחזרה היום</div></div><div class="row"><button id="wsk">דלג להיום</button><button class="know" id="wgo">התחל חזרה</button></div>`;
+    $('wgo').onclick=startWh;$('wsk').onclick=()=>{m.wd=today;save();cards()};return}
+  if(!queue.length){
+    if(!m.batch.length){el.innerHTML=`<div class="card"><div class="done">עברת על כל המילים ברשימה 🎉</div><div class="hint">אפשר להמשיך לחזור עליהן דרך המחסן והחידון.</div></div>`;return}
+    if(!m.cd){m.cd=true;save()}
+    el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="card"><div class="done">סיימת את הכרטיסיות של ${m.batch.length} המילים 🎉</div><div class="hint">עכשיו אפשר לעשות חידון על אותן מילים.</div></div><div class="row"><button class="know" id="gq">לחידון</button></div>`;
+    msg='';$('gq').onclick=()=>setMode('quiz');return}
+  const d=queue[0],pct=total?Math.round((total-queue.length)/total*100):0,wh=src==='wh'||src==='pr';
+  const lab=src==='pr'?'חזרה על ימים קודמים':wh?'חזרה מהמחסן':(S[d.w]?'חזרה':'מילה חדשה');
+  el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>נותרו ${queue.length}</span><span>${lab}</span></div>
+  <div class="card"><div class="w">${d.w}</div><button class="speak" id="sp">השמע הגייה</button>
+  ${shown?`<div class="he">${d.h}</div><div class="ex">${d.e}</div>`:`<div class="hint">נסה להיזכר במשמעות, ואז הפוך את הכרטיס</div>`}</div>
+  <div class="row">${shown?`<button class="dont" id="no">${wh?'שכחתי':'לא ידעתי'}</button><button class="know" id="yes">${wh?'עדיין זוכר':'ידעתי'}</button>`:`<button id="flip">הצג משמעות</button>`}</div>
+  ${shown&&T[d.w]?`<div class="tip">💡 <b>טיפ לזכירה:</b> ${T[d.w]}<br><button id="ct">הוסף להערה שלי</button></div>`:''}
+  <label class="notel" for="nt">הערה אישית: איך אזכור את המילה?</label><textarea id="nt" class="note" rows="3" dir="auto" placeholder="אסוציאציה, משפט משלך, מילה דומה בעברית...">${esc(N[d.w]||'')}</textarea>`;
+  msg='';
+  $('sp').onclick=()=>say(d.w);
+  $('nt').oninput=e=>{const v=e.target.value;if(v.trim())N[d.w]=v;else delete N[d.w];saveN()};
+  if($('ct'))$('ct').onclick=()=>{const t=$('nt'),v=t.value.trim();if(v.indexOf(T[d.w])<0){t.value=(v?v+'\n':'')+T[d.w];N[d.w]=t.value;saveN()}};
+  if(shown){$('yes').onclick=()=>grade(true);$('no').onclick=()=>grade(false)}
+  else $('flip').onclick=()=>{shown=true;cards()};
+}
+function grade(ok){
+  if(src==='pr'){const x=queue.shift();if(!ok)queue.push(x);shown=false;sess.n++;gainXP(ok?2:1);cards();return}
+  const d=queue.shift(),s=S[d.w]||{b:0,d:today};
+  if(ok){s.b=Math.min(s.b+1,4);s.d=today+GAP[s.b]}else{s.b=0;s.d=today;if(src!=='wh')queue.push(d)}
+  S[d.w]=s;save();shown=false;stats();if(src==='wh'){sess.n++;gainXP(ok?2:1)}cards();
+}
+function quiz(){
+  const m=meta(),el=$('app');
+  if(!m.batch.length&&!q.custom){el.innerHTML=`<div class="card"><div class="hint">אין כרגע מילים לחידון.</div></div>`;return}
+  if(!q.pool.length)q.pool=shuffle(m.batch.map(byW));
+  const tot=q.pool.length;
+  if(q.done&&q.custom){
+    el.innerHTML=`<div class="card"><div class="done">${q.ok} מתוך ${q.n}</div><div class="hint">אפשר לבחור ימים נוספים או לעשות עוד חידון על אותם ימים.</div></div><div class="row"><button id="qb">לבחירת ימים</button><button class="know" id="qa">חידון נוסף</button></div>`;
+    $('qb').onclick=()=>{q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('days')};
+    $('qa').onclick=()=>{if(startQuizDays())quiz()};return}
+  if(q.done){
+    el.innerHTML=`<div class="card"><div class="done">${q.ok} מתוך ${q.n}</div><div class="hint">${m.cd?'להתקדם ל-10 המילים הבאות, או להמשיך לשנן את אותן מילים?':'כדאי לסיים קודם את הכרטיסיות של המילים הנוכחיות.'}</div></div>`+(m.cd?`<div class="row"><button id="keep">להמשיך לשנן את אותן מילים</button><button class="know" id="next">להתקדם למילים הבאות</button></div>`:`<div class="row"><button id="again">עוד סבב חידון</button></div>`);
+    const reset=()=>{q={n:0,ok:0,done:false,cur:null,pool:[]}};
+    if(m.cd){
+      $('keep').onclick=()=>{reset();build(true);setMode('cards')};
+      $('next').onclick=()=>{const nb=D.filter(d=>!S[d.w]&&m.batch.indexOf(d.w)<0).slice(0,10).map(d=>d.w);
+        if(!nb.length){msg='אין עוד מילים חדשות ברשימה, אפשר להמשיך לשנן';reset();build(true);setMode('cards');return}
+        m.batch=nb;m.cd=false;save();reset();build();setMode('cards')};
+    }else $('again').onclick=()=>{reset();quiz()};
+    return}
+  if(!q.cur){const d=q.pool[q.n];q.cur={d,o:shuffle([d].concat(shuffle(D.filter(x=>x!==d)).slice(0,3)))}}
+  const{d,o}=q.cur;
+  el.innerHTML=`<div class="meta"><span>שאלה ${q.n+1} מתוך ${tot}</span><span>נכון: ${q.ok}</span></div><div class="card"><div class="w">${d.w}</div><div class="hint">מה המשמעות?</div></div><div class="opts">${o.map((x,i)=>`<button data-i="${i}">${x.h}</button>`).join('')}</div><div class="row" id="nx"></div>`;
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const pick=o[b.dataset.i];
+    document.querySelectorAll('.opts button').forEach((x,i)=>{x.disabled=true;if(o[i]===d)x.classList.add('right')});
+    if(pick===d)q.ok++;else b.classList.add('wrong');gainXP(pick===d?2:1);
+    if(T[d.w])$('nx').insertAdjacentHTML('beforebegin','<div class="tip">💡 '+T[d.w]+'</div>');if(N[d.w])$('nx').insertAdjacentHTML('beforebegin','<div class="hint">📝 '+esc(N[d.w])+'</div>');q.n++;$('nx').innerHTML=`<button id="go">${q.n>=tot?'לתוצאה':'הבאה'}</button>`;
+    $('go').onclick=()=>{q.cur=null;if(q.n>=tot)q.done=true;quiz()};
+  });
+}
+function wh(){
+  const list=warehouse(),due=whDue().length,el=$('app');
+  el.innerHTML=`<div class="card"><div class="w" style="font-size:40px">${list.length}</div><div class="hint">מילים במחסן שלך</div><div>${due?due+' מחכות לחזרה היום':'אין מילים לחזרה היום'}</div><div class="hint">כל חזרה מוסיפה XP לג׳ינו</div></div><div class="row"><button class="know" id="wgo"${due?'':' disabled'}>חזרה על המחסן</button></div><div id="wl">${list.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>${N[d.w]?'<div class="hint">📝 '+esc(N[d.w])+'</div>':''}`).join('')}</div>`;
+  if(due)$('wgo').onclick=startWh;
+}
+var selDays=[];
+const DAYN=Math.ceil(D.length/10);
+const dayWords=n=>D.slice((n-1)*10,n*10);
+const daySeen=n=>dayWords(n).filter(d=>S[d.w]);
+const pickedWords=()=>[].concat.apply([],selDays.map(daySeen));
+function startPr(){const w=pickedWords();if(!w.length)return false;queue=shuffle(w);total=queue.length;src='pr';shown=false;sess={n:0,done:false};return true}
+function startQuizDays(){const w=pickedWords();if(!w.length)return false;q={n:0,ok:0,done:false,cur:null,pool:shuffle(w).slice(0,15),custom:true};return true}
+function days(){
+  const el=$('app');
+  let h=`<div class="card" style="min-height:0"><div class="done">חזרה לפי יום</div><div class="hint">יום הוא חבילת 10 המילים לפי סדר הלימוד שלך. בחר יום אחד או יותר ותרגל אותם מתי שתרצה. התרגול כאן לא משנה את לוח החזרות הרגיל. כל חזרה מוסיפה XP לג׳ינו (עד 60 ביום).</div></div><div>`;
+  for(let n=1;n<=DAYN;n++){
+    const sn=daySeen(n).length,tt=dayWords(n).length,on=sn&&selDays.indexOf(n)>=0;
+    h+=`<label class="dayrow${sn?'':' off'}"><input type="checkbox" data-n="${n}"${sn?'':' disabled'}${on?' checked':''}><span>יום ${n}</span><span class="hint">${sn} מתוך ${tt} מילים</span></label>`;
+  }
+  h+=`</div><div class="row"><button id="dall">בחר הכול</button><button id="dnone">נקה בחירה</button></div><div class="row"><button class="know" id="dcards">כרטיסיות</button><button class="know" id="dquiz">חידון</button></div><div class="hint" id="dmsg" style="text-align:center;margin-top:8px"></div>`;
+  el.innerHTML=h;
+  const boxes=()=>Array.prototype.slice.call(document.querySelectorAll('.dayrow input'));
+  const read=()=>{selDays=boxes().filter(b=>b.checked).map(b=>+b.dataset.n)};
+  boxes().forEach(b=>b.onchange=read);
+  $('dall').onclick=()=>{boxes().forEach(b=>{if(!b.disabled)b.checked=true});read()};
+  $('dnone').onclick=()=>{boxes().forEach(b=>b.checked=false);read()};
+  $('dcards').onclick=()=>{read();if(startPr())setMode('cards');else $('dmsg').textContent='בחר לפחות יום אחד'};
+  $('dquiz').onclick=()=>{read();if(startQuizDays())setMode('quiz');else $('dmsg').textContent='בחר לפחות יום אחד'};
+}
+function setMode(m){mode=m;['t1','t2','t3','t4','t5'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():wh()}
+$('t1').onclick=()=>{if(src==='pr')build();setMode('cards')};
+$('t2').onclick=()=>{if(q.custom)q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('quiz')};
+$('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');$('t5').onclick=()=>setMode('sims');
+$('reset').onclick=()=>{if($('reset').dataset.s){S={};save();build();stats();setMode('cards');$('reset').textContent='איפוס';delete $('reset').dataset.s}else{$('reset').dataset.s=1;$('reset').textContent='לחץ שוב לאישור'}};
+var ref=null,tm=null,DB=null,UID=null,pref=null,PROF={list:[{id:'state',name:'ראשי'}],cur:'state'};
+function setCloud(t){$('cl').textContent=t}
+const pname=()=>(PROF.list.find(p=>p.id===PID)||{}).name||'';
+function sync(){
+  if(!ref)return;clearTimeout(tm);const r=ref;
+  tm=setTimeout(()=>{r.set({s:JSON.stringify(S),n:JSON.stringify(N)}).then(()=>setCloud('נשמר בחשבון “'+pname()+'” ✓ ('+Object.keys(N).length+' הערות)')).catch(()=>setCloud('השמירה בחשבון נכשלה, נשמר רק במכשיר'))},700)}
+function drawP(){$('pf').innerHTML=PROF.list.map(p=>`<option value="${esc(p.id)}"${p.id===PID?' selected':''}>${esc(p.name)}</option>`).join('')}
+function savePROF(){
+  try{localStorage.setItem('amirProf',JSON.stringify({list:PROF.list,cur:PID}))}catch(e){}
+  if(pref)pref.set({list:JSON.stringify(PROF.list),cur:PID}).catch(()=>{})}
+async function openProfile(id,first){
+  try{
+    if(DB&&!first&&ref){clearTimeout(tm);await ref.set({s:JSON.stringify(S),n:JSON.stringify(N)})}
+    PID=id;[S,N]=loadLocal();
+    if(DB){
+      ref=DB.doc('data/users/'+UID+'/'+(id==='state'?'state':'prof_'+id));
+      const snap=await ref.get();
+      if(snap.exists){
+        const d=snap.data()||{};
+        try{S=Object.assign({},S,JSON.parse(d.s||'{}'));N=Object.assign({},N,JSON.parse(d.n||'{}'))}catch(e){}
+        try{localStorage.setItem(lk()[0],JSON.stringify(S));localStorage.setItem(lk()[1],JSON.stringify(N))}catch(e){}
+      }
+    }
+    q={n:0,ok:0,done:false,cur:null,pool:[]};
+    build();stats();setMode(mode);drawP();savePROF();
+    setCloud(DB?'חשבון “'+pname()+'”: נטענו '+Object.keys(N).length+' הערות ✓ (נשמר בחשבון Claude)':'חשבון “'+pname()+'”: נשמר במכשיר הזה ✓ ('+Object.keys(N).length+' הערות)');
+    if(DB)sync();
+    ready();
+  }catch(e){setCloud('שגיאה בטעינת החשבון, נשמר רק במכשיר');ready()}
+}
+(async()=>{
+  try{
+    if(typeof claude!=='undefined'){
+      const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+      if(db&&user){
+        DB=db;UID=await user.id();
+        pref=DB.doc('data/users/'+UID+'/profiles');
+        const ps=await pref.get();
+        if(ps.exists){const d=ps.data()||{};try{PROF.list=JSON.parse(d.list)}catch(e){}PROF.cur=d.cur||'state'}
+      }
+    }
+  }catch(e){DB=null;pref=null}
+  if(!DB){try{const lp=JSON.parse(localStorage.getItem('amirProf')||'null');if(lp&&lp.list&&lp.list.length){PROF.list=lp.list;PROF.cur=lp.cur||lp.list[0].id}}catch(e){}}
+  if(!PROF.list.some(p=>p.id===PROF.cur))PROF.cur=PROF.list[0].id;
+  drawP();
+  await openProfile(PROF.cur,true);
+})();
+$('pf').onchange=e=>openProfile(e.target.value);
+$('pc').onclick=async()=>{
+  const name=$('pn').value.trim();
+  if(!name)return;
+  if(PROF.list.some(p=>p.name===name)){setCloud('כבר יש חשבון בשם הזה');return}
+  const id='p'+Date.now();PROF.list.push({id,name});$('pn').value='';
+  await openProfile(id);
+};
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const dec=t=>{const s=atob(t.replace(/\s+/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
+const lkOf=id=>id==='state'?['amir1','amir1n']:['amir1_'+id,'amir1n_'+id];
+async function collectAll(){
+  const out={v:1,cur:PID,profiles:PROF.list,data:{}};
+  for(const p of PROF.list){
+    if(p.id===PID){out.data[p.id]={s:S,n:N};continue}
+    let s={},n={};
+    try{s=JSON.parse(localStorage.getItem(lkOf(p.id)[0])||'{}');n=JSON.parse(localStorage.getItem(lkOf(p.id)[1])||'{}')}catch(e){}
+    if(DB){try{const sn=await DB.doc('data/users/'+UID+'/'+(p.id==='state'?'state':'prof_'+p.id)).get();if(sn.exists){const d=sn.data()||{};s=Object.assign({},s,JSON.parse(d.s||'{}'));n=Object.assign({},n,JSON.parse(d.n||'{}'))}}catch(e){}}
+    out.data[p.id]={s,n};
+  }
+  return out;
+}
+$('bex').onclick=async()=>{
+  $('bx').value=enc(await collectAll());$('bx').style.display='block';$('bcp').style.display='inline-block';
+  $('bmsg').textContent='הקוד כולל את כל החשבונות, ההערות וההתקדמות. שמור אותו במקום בטוח, למשל בהערות בטלפון או במייל לעצמך.';
+};
+$('bcp').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('bx').value);$('bmsg').textContent='הועתק ✓'}catch(e){$('bx').select();$('bmsg').textContent='סמן את הקוד והעתק ידנית'}
+};
+$('bim').onclick=async()=>{
+  const b=$('bim');
+  if(!b.dataset.s){b.dataset.s=1;b.textContent='לחץ שוב לאישור: הנתונים בקוד ידרסו חשבונות עם אותו מזהה';return}
+  delete b.dataset.s;b.textContent='שחזר מהקוד';
+  try{
+    const o=dec($('bi').value);
+    if(!o||o.v!==1||!o.data||!Array.isArray(o.profiles))throw new Error('bad');
+    for(const p of o.profiles){
+      const d=o.data[p.id]||{s:{},n:{}};
+      const ex=PROF.list.find(x=>x.id===p.id);
+      if(ex)ex.name=p.name;else PROF.list.push({id:p.id,name:p.name});
+      try{localStorage.setItem(lkOf(p.id)[0],JSON.stringify(d.s||{}));localStorage.setItem(lkOf(p.id)[1],JSON.stringify(d.n||{}))}catch(e){}
+      if(DB)await DB.doc('data/users/'+UID+'/'+(p.id==='state'?'state':'prof_'+p.id)).set({s:JSON.stringify(d.s||{}),n:JSON.stringify(d.n||{})});
+    }
+    const target=PROF.list.some(p=>p.id===o.cur)?o.cur:PID;
+    await openProfile(target,true);
+    $('bi').value='';$('bmsg').textContent='השחזור הושלם ✓ ('+o.profiles.length+' חשבונות)';
+  }catch(e){$('bmsg').textContent='הקוד לא תקין. ודא שהעתקת אותו במלואו.'}
+};
+const SIMS={"s1": {"title": "סימולציה 1 – רמה קשה", "desc": "5 פרקים · 25 שאלות · 5 דקות לפרק (שלושה פרקי השלמת משפטים ושניים של ניסוח מחדש)", "ch": [{"t": "Sentence Completion", "h": "השלמת משפטים", "d": "Choose the word or phrase that best completes the sentence.", "q": [["Although the CEO’s speech was ostensibly intended to reassure investors, its vague phrasing only served to ______ their anxiety.", ["alleviate", "exacerbate", "substantiate", "mitigate"], 1, "“only served to” מצביע על תוצאה הפוכה לכוונה: הדיבור הלא ברור החמיר (exacerbate) את החרדה."], ["The professor’s lecture was so ______ that even students with no background in physics could follow every step of the argument.", ["convoluted", "tedious", "ambiguous", "lucid"], 3, "סטודנטים ללא רקע הצליחו לעקוב, ולכן ההרצאה צלולה וברורה (lucid)."], ["Because the region’s water supplies are ______, farmers have been forced to adopt irrigation methods that waste as little as possible.", ["abundant", "superfluous", "scarce", "inherent"], 2, "הצורך לחסוך במים מרמז שהמים במחסור (scarce)."], ["Far from being a ______ figure who shunned publicity, the senator relished every opportunity to appear before the cameras.", ["reclusive", "notorious", "eloquent", "gregarious"], 0, "“Far from” מציג ניגוד: מי שנמנע מפרסום הוא מתבודד (reclusive)."], ["The committee’s decision, though ______ by several members, was ultimately adopted because no alternative proposal could muster enough support.", ["championed", "deplored", "ratified", "substantiated"], 1, "“though” + אימוץ בגלל חוסר ברירה: חלק מהחברים התנגדו בבוז (deplored)."]], "time": 5}, {"t": "Sentence Completion", "h": "השלמת משפטים", "d": "Choose the word or phrase that best completes the sentence.", "q": [["Scientists remain ______ about the new treatment, insisting that more rigorous trials are needed before any claims can be made.", ["credulous", "complacent", "skeptical", "jubilant"], 2, "הדרישה לניסויים נוספים מעידה על ספקנות (skeptical). credulous הוא ההפך."], ["The author’s prose is deceptively ______: beneath its apparent simplicity lies a dense network of allusions that reward repeated reading.", ["unadorned", "erudite", "prolix", "bombastic"], 0, "“apparent simplicity” = פשוט למראה, לכן unadorned (בלי קישוטים). erudite ו-bombastic סותרים את הפשטות."], ["The ______ of the old regime’s finances became apparent only after the new government opened the books and discovered years of concealed debt.", ["frugality", "precariousness", "transparency", "prosperity"], 1, "חובות מוסתרים מעידים על מצב כלכלי רעוע (precariousness)."], ["Rather than attempting to ______ the dispute through compromise, both leaders chose to escalate it, each hoping the other would blink first.", ["perpetuate", "provoke", "chronicle", "defuse"], 3, "“Rather than … compromise” מנוגד להסלמה: ניסיון להרגיע (defuse) את המחלוקת."], ["Her ______ attention to detail meant that not a single error escaped her notice, even in documents hundreds of pages long.", ["perfunctory", "capricious", "indolent", "fastidious"], 3, "שום טעות לא חמקה: תשומת לב קפדנית עד כדי נוקדנות (fastidious). perfunctory = שטחי."]], "time": 5}, {"t": "Sentence Completion", "h": "השלמת משפטים", "d": "Choose the word or phrase that best completes the sentence.", "q": [["The exhibit juxtaposes the ______ of the royal court with the grinding poverty of the peasants who funded it.", ["austerity", "obscurity", "opulence", "serenity"], 2, "juxtapose = הצבה זו ליד זו של ניגודים: עוני מנוגד ל-opulence (פאר ושפע)."], ["Unlike his ______ brother, who accepted every claim at face value, Daniel investigated everything before forming an opinion.", ["astute", "gullible", "vigilant", "prudent"], 1, "“accepted every claim at face value” = פתי (gullible)."], ["The treaty’s provisions were so ______ that each party was able to interpret them in a manner favorable to its own position.", ["explicit", "stringent", "coherent", "ambiguous"], 3, "אפשר לפרש בכמה דרכים = דו-משמעי (ambiguous)."], ["Although the company’s profits ______ wildly from quarter to quarter, its long-term trajectory has been steadily upward.", ["stagnate", "dwindle", "fluctuate", "plummet"], 2, "“wildly from quarter to quarter” + מגמה עולה: תנודות (fluctuate)."], ["Critics argued that the law was ______, imposing penalties that bore no relation to the severity of the offense.", ["arbitrary", "lenient", "feasible", "impartial"], 0, "עונשים שלא קשורים לחומרת העבירה = שרירותיים (arbitrary)."]], "time": 5}, {"t": "Restatements", "h": "ניסוח מחדש", "d": "Choose the sentence that is closest in meaning to the original sentence.", "q": [["Had the board anticipated the scale of the losses, it would have intervened much earlier.", ["The board intervened early because it had anticipated the scale of the losses.", "The board failed to anticipate the scale of the losses and therefore did not intervene early.", "The board anticipated the losses but chose not to intervene.", "The board will intervene earlier if it anticipates large losses."], 1, "תנאי מסוג 3 (Had + Pp): מתאר מצב דמיוני בעבר. בפועל הדירקטוריון לא חזה את ההפסדים ולכן לא התערב מוקדם."], ["Not until the results were published did the researchers realize that their sample had been biased.", ["The researchers noticed the bias before the results were published.", "The researchers became aware of the bias only after the results were published.", "The researchers published the results because they had noticed the bias.", "The bias in the sample did not affect the published results."], 1, "Not until + היפוך = רק אחרי ש… . ההבנה הגיעה רק אחרי הפרסום."], ["Few of the proposals submitted were as innovative as the one that eventually won the contract.", ["Most of the proposals were as innovative as the winning one.", "The winning proposal was less innovative than a few of the others.", "The winning proposal was more innovative than most of the others.", "Only a few proposals were submitted, and the winner was innovative."], 2, "“Few … as innovative as” = מעטות היו חדשניות כמו ההצעה הזוכה, כלומר הזוכה חדשנית יותר מרוב ההצעות."], ["The manager would not have approved the budget unless she had been convinced of the project’s long-term benefits.", ["The manager approved the budget despite doubting the project’s long-term benefits.", "The manager was convinced of the benefits, so she rejected the budget.", "The manager approved the budget only because she was convinced of the long-term benefits.", "The manager refused the budget even after she was convinced."], 2, "would not have … unless = רק בגלל ש… . היא אישרה את התקציב רק משום שהשתכנעה."], ["Rarely does a debut novel attract as much critical acclaim as this one has.", ["Debut novels usually attract a great deal of critical acclaim.", "This debut novel has attracted unusually high critical acclaim.", "This debut novel has attracted little critical acclaim.", "Critics rarely review debut novels."], 1, "Rarely + היפוך: מעט רומנים ראשונים זוכים לשבחים כאלה, כלומר הרומן הזה זכה לשבחים חריגים."]], "time": 5}, {"t": "Restatements", "h": "ניסוח מחדש", "d": "Choose the sentence that is closest in meaning to the original sentence.", "q": [["Were it not for the donor’s generosity, the museum would have closed years ago.", ["The museum closed years ago despite the donor’s generosity.", "The donor was generous because the museum was about to close.", "The museum stayed open thanks to the donor’s generosity.", "The museum would have stayed open even without the donor."], 2, "Were it not for = לולא. לולא הנדיבות המוזיאון היה נסגר, ולכן הוא נשאר פתוח הודות לה."], ["No sooner had the negotiations begun than the two delegations started to disagree.", ["The delegations disagreed before the negotiations began.", "The delegations began to disagree almost immediately after the negotiations started.", "The negotiations ended soon after the delegations disagreed.", "The delegations agreed soon after the negotiations began."], 1, "No sooner … than = ברגע ש… . המחלוקת החלה כמעט מיד עם תחילת המשא ומתן."], ["Only by cutting costs drastically could the firm have avoided bankruptcy.", ["The firm avoided bankruptcy by cutting costs drastically.", "The firm went bankrupt even though it cut costs.", "The firm cut costs drastically only after it went bankrupt.", "Drastic cost-cutting was the sole way the firm could have avoided bankruptcy."], 3, "Only by … could … have = זו הייתה הדרך היחידה. התשובה לא קובעת אם החברה אכן קיצצה או פשטה רגל, ולכן A ו-B קובעות יותר מדי."], ["She is by no means indifferent to the criticism, although she seldom lets it show.", ["She is completely indifferent to the criticism.", "She rarely displays her indifference to the criticism.", "She is affected by the criticism, although she seldom shows it.", "She often shows how much the criticism bothers her."], 2, "by no means indifferent = בשום אופן לא אדישה. היא מושפעת, אבל כמעט לא מראה."], ["The CEO’s resignation, far from calming investors, sent the share price tumbling.", ["Investors calmed down once the CEO resigned.", "The CEO resigned in response to the falling share price.", "The share price rose after the CEO’s resignation.", "The resignation unsettled investors rather than reassuring them, and the share price fell sharply."], 3, "far from calming = בניגוד גמור להרגעה. ההתפטרות הדאיגה את המשקיעים והמניה צנחה."]], "time": 5}]}, "s2": {"title": "סימולציה 2 – רמה קשה, דגש על הנקודות החלשות", "desc": "5 פרקים · 25 שאלות · 5 דקות לפרק (שלושה פרקי השלמת משפטים ושניים של ניסוח מחדש)", "ch": [{"t": "Sentence Completion", "h": "השלמת משפטים", "d": "Choose the word or phrase that best completes the sentence.", "q": [["The explanation was so ______ that even the engineers who had written the manual struggled to follow its tangled logic.", ["lucid", "convoluted", "concise", "cogent"], 1, "“so … that even the engineers struggled” + “tangled logic” = קשה להבנה, כלומר מסובך (convoluted)."], ["Though the firm’s finances had once seemed secure, they were now ______, one bad quarter away from collapse.", ["robust", "frugal", "precarious", "lucrative"], 2, "“one bad quarter away from collapse” מתאר מצב רעוע (precarious). “Though” מסמן ניגוד למצב הבטוח של פעם."], ["Far from being ______ about the new policy, the staff welcomed it with open enthusiasm.", ["reluctant", "euphoric", "jubilant", "enthusiastic"], 0, "“Far from” הופך את הכיוון: התלהבות היא ההפך מהיסוס, לכן reluctant. שאר התשובות חיוביות ולא יוצרות ניגוד."], ["The auditor’s ______ review, which skimmed the ledgers in an afternoon, failed to detect the fraud.", ["meticulous", "exhaustive", "rigorous", "perfunctory"], 3, "הגדרה בתוך המשפט: “skimmed … in an afternoon” = בדיקה שטחית (perfunctory). שלוש האחרות מתארות יסודיות."], ["While critics ______ the film’s violence, audiences flocked to it, making it the year’s biggest hit.", ["lauded", "deplored", "relished", "endorsed"], 1, "“While” מסמן ניגוד לקהל שנהר לסרט, לכן המבקרים גינו (deplored) את האלימות."]], "time": 5}, {"t": "Sentence Completion", "h": "השלמת משפטים", "d": "Choose the word or phrase that best completes the sentence.", "q": [["In contrast to his ______ predecessor, who avoided journalists, the new minister gives interviews daily.", ["gregarious", "reclusive", "loquacious", "affable"], 1, "“In contrast to” + “avoided journalists” = קודמו נמנע מאנשים: מתבודד (reclusive)."], ["The palace’s ______ interiors, with their gold leaf and marble, stood in stark contrast to the village’s mud huts.", ["austere", "functional", "dilapidated", "opulent"], 3, "זהב ושיש מול בקתות בוץ: פאר ושפע (opulent). austere הוא ההפך."], ["Because the study’s sample was tiny, its conclusions, though intriguing, remain ______ until larger trials are conducted.", ["conclusive", "irrefutable", "tentative", "unanimous"], 2, "מדגם קטן + “until larger trials” = מסקנות זמניות ובלתי סופיות (tentative)."], ["Her ______ approach to editing meant she corrected every misplaced comma, even in casual emails.", ["fastidious", "cavalier", "lenient", "arbitrary"], 0, "תיקון כל פסיק, גם במיילים לא רשמיים = נוקדנות (fastidious). cavalier הוא ההפך, יחס מזלזל."], ["The minister’s remarks were intentionally ______, allowing each faction to believe he supported its position.", ["emphatic", "candid", "equivocal", "explicit"], 2, "כל סיעה חשבה שהוא תומך בה, ולכן דבריו היו עמומים במכוון (equivocal)."]], "time": 5}, {"t": "Sentence Completion", "h": "השלמת משפטים", "d": "Choose the word or phrase that best completes the sentence.", "q": [["Unlike the optimistic forecast issued in March, the revised report painted a ______ picture of the economy’s prospects.", ["rosy", "bleak", "buoyant", "lucid"], 1, "“Unlike the optimistic forecast” = ניגוד לאופטימיות: תמונה קודרת (bleak)."], ["The mayor’s promise to reduce traffic seemed ______ given that she had just approved three new highways.", ["credible", "feasible", "prudent", "incongruous"], 3, "הבטחה מול אישור כבישים חדשים = סתירה, כלומר לא מתיישב (incongruous)."], ["Rather than ______ the evidence, the defense lawyer chose to ignore it entirely.", ["scrutinize", "disregard", "dismiss", "overlook"], 0, "“Rather than” מציג את ההפך מהתעלמות: בחינה מדוקדקת (scrutinize). שלוש האחרות פירושן התעלמות."], ["The town’s economy, once thriving, began to ______ as the factories closed one by one.", ["burgeon", "flourish", "proliferate", "wither"], 3, "סגירת מפעלים אחרי תקופת שגשוג: הכלכלה נובלת (wither)."], ["Despite her ______ generosity, she refused to contribute a single dollar to the fund.", ["meager", "legendary", "feigned", "dubious"], 1, "“Despite” + סירוב לתרום: ניגוד לנדיבות מפורסמת (legendary)."]], "time": 5}, {"t": "Restatements", "h": "ניסוח מחדש", "d": "Choose the sentence that is closest in meaning to the original sentence.", "q": [["The negotiators would not have reached an agreement unless both sides had made significant concessions.", ["The negotiators reached an agreement without either side making concessions.", "Although both sides made concessions, no agreement was reached.", "An agreement was reached only because both sides made significant concessions.", "Both sides refused to make concessions, but an agreement was reached anyway."], 2, "would not have … unless = רק בגלל ש… . ויתורים משני הצדדים היו תנאי הכרחי להסכם, וההסכם הושג."], ["Unless the company restructures its debt, it will be unable to continue operating.", ["The company will keep operating even if it does not restructure its debt.", "If the company does not restructure its debt, it will be unable to continue operating.", "The company restructured its debt and will continue to operate.", "Restructuring its debt will make it impossible for the company to operate."], 1, "unless = if … not. בלי ארגון מחדש של החוב החברה לא תוכל להמשיך. D הופכת את הכיוון."], ["Only after the inspectors had left did the factory owner admit that the safety equipment was faulty.", ["The owner admitted the fault only once the inspectors were gone.", "The owner admitted the fault before the inspectors left.", "The owner never admitted that the equipment was faulty.", "The inspectors left because the owner admitted the fault."], 0, "Only after + היפוך = רק אחרי ש… . ההודאה באה אחרי עזיבת המפקחים."], ["Hardly had the lecture begun when the projector broke down.", ["The projector broke down before the lecture was scheduled to begin.", "The projector broke down just after the lecture started.", "The lecture continued normally despite the broken projector.", "The lecture began only after the projector was repaired."], 1, "Hardly … when = ברגע ש… . התקלה קרתה זמן קצר מאוד אחרי תחילת ההרצאה."], ["Not only did the new policy fail to reduce costs, but it also lowered employee morale.", ["The policy reduced costs but lowered employee morale.", "The policy had no effect on either costs or morale.", "The policy lowered morale because it reduced costs.", "The policy failed to cut costs and, in addition, hurt morale."], 3, "Not only … but also = לא רק … אלא גם. המדיניות לא חסכה כסף וגם פגעה במורל."]], "time": 5}, {"t": "Restatements", "h": "ניסוח מחדש", "d": "Choose the sentence that is closest in meaning to the original sentence.", "q": [["Only by investing heavily in research did the company manage to stay ahead of its competitors.", ["The company stayed ahead of its competitors even though it invested little in research.", "The company stayed ahead of its competitors solely as a result of heavy research investment.", "The company invested heavily in research but fell behind its competitors.", "The company’s competitors invested more in research than it did."], 1, "Only by … did = זו הייתה הדרך היחידה, והיא אכן קרתה. ההשקעה היא התנאי היחיד להישארות בראש."], ["The project would have succeeded had the funding not been withdrawn.", ["The project succeeded because the funding was withdrawn.", "The funding was withdrawn after the project succeeded.", "The project failed even though the funding was available.", "The project failed because the funding was withdrawn."], 3, "Had … not = תנאי מסוג 3. בפועל המימון נמשך והפרויקט נכשל. כלומר הכישלון נבע מהפסקת המימון."], ["Provided that the weather remains fair, the match will go ahead as scheduled.", ["The match will be played as scheduled on condition that the weather stays fair.", "The match will go ahead regardless of the weather.", "The match has been postponed because of fair weather.", "The weather will remain fair because the match is scheduled."], 0, "Provided that = בתנאי ש… . המשחק יתקיים בתנאי שמזג האוויר יישאר טוב."], ["She could not have been more delighted with the results.", ["She was somewhat disappointed with the results.", "She was unable to see the results.", "She was extremely delighted with the results.", "She was delighted that the results could not be changed."], 2, "could not have been more = אי אפשר היה להיות יותר. כלומר היא הייתה מרוצה עד מאוד."], ["No matter how carefully the plan was drawn up, it was bound to encounter unforeseen obstacles.", ["The plan was drawn up carelessly and therefore encountered obstacles.", "The plan would inevitably meet unexpected problems, however carefully it was prepared.", "The plan encountered no obstacles because it was drawn up carefully.", "Careful planning prevented the unforeseen obstacles."], 1, "No matter how = לא משנה כמה. bound to = בלתי נמנע. הקשיים היו בלתי נמנעים, גם בתכנון קפדני."]], "time": 5}]}, "s3": {"title": "סימולציה 3 – מבנה רשמי", "desc": "6 פרקים · 23 שאלות · כולל הבנת הנקרא · 4, 4, 15, 6, 6, 4 דקות", "ch": [{"t": "Sentence Completion", "h": "השלמת משפטים", "time": 4, "d": "Choose the word or phrase that best completes the sentence.", "q": [["Although the new employee was initially ______ about speaking in meetings, she soon became one of the most vocal members of the team.", ["enthusiastic", "belligerent", "reticent", "complacent"], 2, "“Although … soon became one of the most vocal” מרמז שבהתחלה היא הייתה מסויגת ושתקנית (reticent)."], ["The author’s ______ style, with its tangled clauses and endless digressions, left many readers unable to follow his argument.", ["convoluted", "lucid", "laconic", "cogent"], 0, "“tangled clauses” ו-“endless digressions” מתארים סגנון מסובך ומפותל (convoluted). lucid ו-cogent הם ההפך."], ["Far from being ______ to criticism, the director actively sought it out, believing that honest feedback was essential to improving his films.", ["responsive", "vulnerable", "amenable", "impervious"], 3, "“Far from” הופך את הכיוון: מי שמחפש ביקורת באופן פעיל הוא ההפך מחסין לה (impervious). שלוש האחרות נוטות לכיוון הרצוי ולכן אינן יוצרות ניגוד."], ["The committee’s report was so ______ that it neither condemned nor endorsed the proposal, leaving both camps free to claim vindication.", ["emphatic", "equivocal", "scathing", "exhaustive"], 1, "דוח שלא מגנה ולא מאשר, וכל צד יכול לטעון שצדק, הוא דוח עמום (equivocal)."]]}, {"t": "Sentence Completion", "h": "השלמת משפטים", "time": 4, "d": "Choose the word or phrase that best completes the sentence.", "q": [["The ______ of the palace stood in stark contrast to the squalor of the surrounding slums.", ["austerity", "obscurity", "brevity", "opulence"], 3, "“stark contrast to the squalor” מצביע על ניגוד לעוני: פאר ושפע (opulence)."], ["Because the preliminary results were merely ______, the researchers refused to publish them until the experiment had been repeated.", ["irrefutable", "tentative", "conclusive", "exemplary"], 1, "סירוב לפרסם עד לחזרה על הניסוי מעיד על תוצאות זמניות ובלתי סופיות (tentative)."], ["The senator’s promise to cut taxes while expanding public services seemed ______, since the two goals could hardly be pursued simultaneously.", ["incongruous", "prudent", "pragmatic", "feasible"], 0, "שתי מטרות שקשה להשיג יחד יוצרות סתירה: ההבטחה נראית לא מתיישבת (incongruous)."], ["Her ______ review of the contract, in which she glanced at only the first page, allowed several serious errors to go unnoticed.", ["meticulous", "exhaustive", "perfunctory", "scrupulous"], 2, "“glanced at only the first page” מתאר בדיקה שטחית (perfunctory). שלוש האחרות מתארות יסודיות."]]}, {"t": "Reading Comprehension", "h": "הבנת הנקרא", "time": 15, "d": "Read the passage and answer the questions that follow.", "p": ["(1) For decades, economists puzzled over a striking anomaly: despite massive corporate investment in computers throughout the 1970s and 1980s, measured productivity growth in advanced economies barely budged. One prominent observer remarked wryly that the computer age could be seen everywhere except in the productivity statistics.", "(2) Several explanations were proposed. Some argued that the problem lay in measurement: official statistics, designed for an economy of factories and farms, struggled to capture improvements in quality, convenience, and variety, which are benefits that new technologies delivered but that rarely registered as higher output per hour. Others contended that the gains were real but delayed. Historical precedent supported this view. When factories first replaced steam engines with electric motors, productivity barely improved for decades, because owners simply swapped one power source for another without redesigning the layout of the workplace. Only when they rethought the entire production process did the benefits materialize.", "(3) The delayed-benefit argument received indirect support in the 1990s, when productivity growth finally accelerated. Yet skeptics note that the surge proved short-lived, and they caution against assuming that every technological advance will eventually repay its cost. What seems beyond dispute is that technology alone is rarely sufficient; its value depends on the organizational changes that accompany it."], "q": [["According to the first paragraph, economists were puzzled because", ["computers were too expensive for most corporations", "productivity in advanced economies fell sharply", "heavy investment in computers was not matched by faster productivity growth", "corporations stopped buying computers in the 1980s"], 2, "הפסקה הראשונה אומרת שלמרות השקעה עצומה במחשבים, צמיחת הפריון כמעט לא השתנתה."], ["According to the passage, electric motors initially failed to boost productivity because", ["owners replaced the power source without redesigning the workplace", "workers refused to use them", "they were less efficient than steam engines", "official statistics failed to record their benefits"], 0, "הטקסט אומר שהבעלים רק החליפו מקור כוח בלי לתכנן מחדש את סביבת העבודה. סירוב העובדים ויעילות נמוכה יותר של המנועים לא הוזכרו, והמדידה היא הסבר אחר."], ["The word “materialize” in paragraph (2) is closest in meaning to", ["disappear", "be imagined", "be postponed", "become evident"], 3, "“Only when they rethought … did the benefits materialize” = רק אז התועלות התממשו והתבהרו (become evident)."], ["It can be inferred from the passage that the productivity surge of the 1990s", ["proved that the delayed-benefit argument was entirely correct", "lent some support to the delayed-benefit argument, but its brevity leaves the matter open", "was caused by changes in the way statistics were gathered", "occurred because companies stopped investing in computers"], 1, "הטקסט אומר שהזינוק נתן תמיכה עקיפה לטענת התועלת המאוחרת, אבל ספקנים מציינים שהוא היה קצר. לכן הוא לא הוכחה סופית הטענה שהזינוק הוכיח את התועלת המאוחרת במלואה קיצונית מדי.."], ["Which of the following best expresses the main point of the passage?", ["The economic value of technology depends largely on how organizations adapt to it, although the evidence is not conclusive.", "Economists have conclusively explained why computers failed to raise productivity.", "Official statistics have been deliberately manipulated to hide the benefits of technology.", "Electric motors contributed more to productivity than computers ever did."], 0, "הרעיון המרכזי: ערך הטכנולוגיה תלוי בשינויים ארגוניים (“technology alone is rarely sufficient”), אך הראיות לא מכריעות. הטענות שהכול הוסבר סופית, שהנתונים זויפו ושמנועים חשמליים חשובים יותר מהמחשבים לא נאמרו בטקסט."]]}, {"t": "Restatements", "h": "ניסוח מחדש", "time": 6, "d": "Choose the sentence that is closest in meaning to the original sentence.", "q": [["Unless the committee revises its recommendations, the board will not approve the merger.", ["The board has approved the merger even though the committee revised its recommendations.", "The committee will revise its recommendations because the board approved the merger.", "If the board approves the merger, the committee will not revise its recommendations.", "The board will approve the merger only if the committee revises its recommendations."], 3, "unless = if … not. “Y will not unless X” = Y רק אם X. הדירקטוריון יאשר רק אם הוועדה תתקן."], ["Rarely has a company recovered from such a severe scandal as swiftly as this one did.", ["Most companies recover swiftly from severe scandals.", "This company recovered unusually quickly from a severe scandal.", "This company failed to recover from its scandal.", "Companies rarely suffer from severe scandals."], 1, "Rarely + היפוך: מעט חברות התאוששו כך מהר, כלומר החברה הזו התאוששה מהר באופן חריג."], ["Had the experiment been conducted under stricter controls, its findings would not have been so easily challenged.", ["The experiment was conducted under strict controls, so its findings were not challenged.", "The findings were challenged although the experiment was strictly controlled.", "Because the experiment lacked strict controls, its findings were easily challenged.", "The findings will be challenged unless stricter controls are introduced."], 2, "Had + Pp = תנאי מסוג 3. בפועל לא היו בקרות מחמירות, ולכן אפשר היה לערער בקלות על הממצאים."]]}, {"t": "Restatements", "h": "ניסוח מחדש", "time": 6, "d": "Choose the sentence that is closest in meaning to the original sentence.", "q": [["It was not until the mid-twentieth century that the disease was recognized as a distinct condition.", ["The disease was recognized as a distinct condition before the mid-twentieth century.", "The disease disappeared in the mid-twentieth century.", "The disease was first recognized as a distinct condition in the mid-twentieth century.", "The disease became more common in the mid-twentieth century."], 2, "It was not until … that = רק ב… . רק באמצע המאה העשרים הוכרה המחלה כמצב נפרד."], ["The more the firm cut its prices, the less profit it earned.", ["The firm’s profit fell as its price cuts deepened.", "Cutting prices increased the firm’s profit.", "The firm cut prices because its profit had fallen.", "The firm earned no profit because it never cut prices."], 0, "The more … the less = ככל ש… כך פחות. ככל שהחברה הורידה מחירים, הרווח ירד."], ["Few would deny that the reforms, however well intentioned, did more harm than good.", ["Most people believe the reforms did more good than harm.", "The reforms were harmful because they were badly intentioned.", "Few people have denied that the reforms were well intentioned.", "Hardly anyone would dispute that the reforms did more harm than good, whatever the intentions behind them."], 3, "Few would deny = כמעט אף אחד לא יכחיש, כלומר כמעט כולם מסכימים שהרפורמות הזיקו, למרות הכוונות הטובות (however well intentioned)."]]}, {"t": "Sentence Completion", "h": "השלמת משפטים", "time": 4, "d": "Choose the word or phrase that best completes the sentence.", "q": [["Critics who had once ______ the novelist’s early work now hailed her latest book as a masterpiece, an abrupt reversal that struck many readers as opportunistic.", ["lauded", "disparaged", "commissioned", "imitated"], 1, "“abrupt reversal” + “now hailed” = בעבר הם זלזלו ביצירות המוקדמות (disparaged)."], ["The mayor, determined not to ______ the voters who had elected him, abandoned a plan that had proved wildly unpopular.", ["appease", "placate", "alienate", "mollify"], 2, "ויתור על תוכנית לא פופולרית נועד שלא לנכר את הבוחרים (alienate). appease, placate ו-mollify פירושן לפייס, וזה ההפך."], ["Although the defendant’s alibi appeared ______ at first glance, closer inspection revealed several glaring inconsistencies.", ["plausible", "flimsy", "absurd", "transparent"], 0, "“Although … at first glance … closer inspection revealed inconsistencies” = בהתחלה נראה סביר (plausible)."], ["The treaty’s architects hoped that its stringent provisions would ______ future aggression, but the pact’s enforcement mechanisms proved too weak to fulfill that aim.", ["provoke", "condone", "precipitate", "deter"], 3, "הוראות מחמירות נועדו להרתיע (deter) תוקפנות עתידית. provoke ו-precipitate פירושן לעורר ולזרז."]]}]}};
+const XL='ABCD';
+var X={id:null,ci:0,ans:[],left:0,tm:null,exit:false};
+const xfmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function xEl(){let e=$('sim');if(!e){e=document.createElement('div');e.id='sim';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','סימולציה');document.body.appendChild(e);document.body.style.overflow='hidden'}return e}
+function xClose(){clearInterval(X.tm);const e=$('sim');if(e)e.remove();document.body.style.overflow='';if(mode==='sims')sims()}
+const xScore=(id,ans)=>{let t=0,n=0;const per=SIMS[id].ch.map((c,k)=>{const s=c.q.filter((x,i)=>ans[k][i]===x[2]).length;t+=s;n+=c.q.length;return s});return{score:t,total:n,per}};
+function sims(){
+  const H=meta().sims||{};
+  $('app').innerHTML='<div class="card" style="min-height:0"><div class="done">סימולציות אמירנט</div><div class="hint">כל סימולציה פועלת בתנאי מבחן עם טיימר לכל פרק. בסיום מתקבלים ציון, סקירה עם הסברים ו-XP לג׳ינו.</div></div>'+
+  Object.keys(SIMS).map(id=>{
+    const s=SIMS[id],h=H[id]||[];
+    const rows=h.slice(-5).map((a,i)=>'<div class="row" style="padding:3px 0"><span>ניסיון '+(h.length-Math.min(h.length,5)+i+1)+' · '+new Date(a.at).toLocaleDateString('he-IL')+'</span><b>'+a.score+' מתוך '+a.total+' ('+Math.round(a.score/a.total*100)+'%)</b></div>').join('');
+    return '<div class="card" style="min-height:0;text-align:right"><b>'+s.title+'</b><div class="hint">'+s.desc+'</div>'+(rows?'<div style="margin-top:8px">'+rows+'</div>':'')+'<div class="row"><button class="know" data-a="go" data-s="'+id+'">'+(h.length?'פתור שוב':'התחל')+'</button>'+(h.length?'<button data-a="rev" data-s="'+id+'">סקירה אחרונה</button>':'')+'</div></div>'}).join('');
+  document.querySelectorAll('#app [data-a]').forEach(b=>b.onclick=()=>{b.dataset.a==='go'?xIntro(b.dataset.s):xResults(b.dataset.s,(H[b.dataset.s]||[]).slice(-1)[0],true)});
+}
+function xIntro(id){
+  const s=SIMS[id];X={id,ci:0,ans:s.ch.map(c=>c.q.map(()=>-1)),left:0,tm:null,exit:false};
+  xEl().innerHTML='<div class="in"><h1 style="font-size:22px;margin:4px 0 6px">'+s.title+'</h1><p class="hint">'+s.desc+'. אי אפשר לחזור לפרק שהסתיים. הטיימר של כל פרק מתחיל כשתלחץ.</p><div class="card" style="min-height:0;text-align:right"><b>קצב ואסטרטגיה</b><p class="hint" style="margin:6px 0 0">השלמת משפטים: כדקה לשאלה. סמן מילת רמז, נסח לעצמך מה המילה החסרה צריכה להביע, ובדוק אחרי הבחירה שכיוון המשמעות תואם. ניסוח מחדש: הפוך unless ו-only למשפט פשוט ובדוק שהתשובה לא מוסיפה עובדה. הבנת הנקרא: קרא קודם את השאלות, ופסול תשובות קיצוניות שלא נאמרו בטקסט.</p></div><button class="pri" id="xgo">התחל פרק 1</button><button id="xq" style="width:100%;margin-top:8px">חזרה</button></div>';
+  $('xgo').onclick=xChapter;$('xq').onclick=xClose;
+}
+function xChapter(){
+  const s=SIMS[X.id],c=s.ch[X.ci];X.left=c.time*60;clearInterval(X.tm);X.exit=false;
+  const q=c.q.map((x,i)=>'<div class="card xq" style="min-height:0;text-align:left"><div class="qn">שאלה '+(i+1)+'</div><p dir="ltr">'+esc(x[0])+'</p><div class="xo" dir="ltr">'+x[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"><span>('+XL[j]+') '+esc(o)+'</span></label>').join('')+'</div></div>').join('');
+  xEl().innerHTML='<div class="in"><div class="xtop"><div><b>פרק '+(X.ci+1)+' מתוך '+s.ch.length+'</b> · '+c.h+'</div><div class="xtm" id="xtm">'+xfmt(X.left)+'</div></div><p class="hint">'+c.q.length+' שאלות · '+c.time+' דקות</p><p class="hint" dir="ltr" style="text-align:left">'+c.d+'</p>'+(c.p?'<div class="card xp" dir="ltr" style="min-height:0">'+c.p.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+q+'<button class="pri" id="xfin">סיום פרק '+(X.ci+1)+'</button><button id="xex" style="width:100%;margin-top:8px">יציאה בלי לשמור</button></div>';
+  $('xfin').onclick=()=>xFinish(false);
+  $('xex').onclick=()=>{if(!X.exit){X.exit=true;$('xex').textContent='לחץ שוב לאישור: הניסיון לא יישמר'}else xClose()};
+  X.tm=setInterval(()=>{X.left--;const t=$('xtm');if(t){t.textContent=xfmt(Math.max(X.left,0));if(X.left<=60)t.classList.add('warn')}if(X.left<=0)xFinish(true)},1000);
+  $('sim').scrollTop=0;
+}
+function xFinish(auto){
+  clearInterval(X.tm);const s=SIMS[X.id];
+  s.ch[X.ci].q.forEach((x,i)=>{const r=document.querySelector('#sim input[name="q'+i+'"]:checked');X.ans[X.ci][i]=r?+r.value:-1});
+  X.ci++;
+  if(X.ci>=s.ch.length){
+    const r=xScore(X.id,X.ans),att={at:new Date().toISOString(),score:r.score,total:r.total,per:r.per,answers:X.ans};
+    const m=meta();m.sims=m.sims||{};(m.sims[X.id]=m.sims[X.id]||[]).push(att);save();
+    xResults(X.id,att,false);gainXP(r.score*2,true);return}
+  const c=s.ch[X.ci];
+  xEl().innerHTML='<div class="in"><h1 style="font-size:22px;margin:4px 0 6px">'+(auto?'הזמן לפרק הסתיים':'הפרק הסתיים')+'</h1><p class="hint">הפרק הבא: פרק '+(X.ci+1)+' מתוך '+s.ch.length+' · '+c.h+', '+c.q.length+' שאלות ו-'+c.time+' דקות. הטיימר יתחיל כשתלחץ.</p><button class="pri" id="xgo">התחל פרק '+(X.ci+1)+'</button></div>';
+  $('xgo').onclick=xChapter;$('sim').scrollTop=0;
+}
+function xSummary(id,att){
+  const s=SIMS[id];let t='סיימתי את '+s.title+'. ציון: '+att.score+' מתוך '+att.total+'.\n';
+  s.ch.forEach((c,k)=>{t+='פרק '+(k+1)+' ('+c.h+'): '+att.answers[k].map(a=>a<0?'-':XL[a]).join('')+' (התשובות הנכונות: '+c.q.map(q=>XL[q[2]]).join('')+')\n'});
+  return t+'אנא נתח את הטעויות שלי: דפוסי טעויות, מילים לחיזוק, ניהול זמן, והצע מה לתרגל לפני הסימולציה הבאה.';
+}
+function xResults(id,att,review){
+  const s=SIMS[id];if(!att){return}
+  const pct=Math.round(att.score/att.total*100);
+  xEl().innerHTML='<div class="in"><h1 style="font-size:22px;margin:4px 0 6px">'+(review?'סקירה אחרונה':'התוצאות שלך')+' · '+s.title+'</h1><div class="card" style="min-height:0"><div class="big">'+att.score+' מתוך '+att.total+'</div><div class="hint">'+pct+'% תשובות נכונות. זה אומדן לתרגול ולא ציון אמירנט רשמי.'+(review?'':' קיבלת '+att.score*2+' XP לג׳ינו.')+'</div></div><div class="card" style="min-height:0">'+s.ch.map((c,k)=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span>פרק '+(k+1)+' · '+c.h+'</span><b>'+att.per[k]+' מתוך '+c.q.length+'</b></div>').join('')+'</div><div class="card" style="min-height:0;text-align:right"><b>ניתוח עם Claude</b><p class="hint" style="margin:6px 0">לחץ כדי להעתיק סיכום של התשובות שלך, והדבק אותו בשיחה עם Claude כדי לקבל ניתוח מפורט של הטעויות.</p><button id="xcp" style="width:100%">העתק סיכום לניתוח</button><textarea id="xct" readonly rows="6" dir="auto" class="note" style="display:none;margin-top:8px"></textarea><div class="hint" id="xcm"></div></div><h2 style="font-size:18px">סקירת תשובות</h2>'+
+  s.ch.map((c,k)=>'<h3 class="hint" style="margin:18px 0 6px">פרק '+(k+1)+' · '+c.h+'</h3>'+(c.p?'<div class="card xp" dir="ltr" style="min-height:0">'+c.p.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+c.q.map((x,i)=>{const u=att.answers[k][i];return '<div class="card xq" style="min-height:0;text-align:left"><div class="qn">שאלה '+(i+1)+' · '+(u===x[2]?'נכון':u<0?'לא נענתה':'שגוי')+'</div><p dir="ltr">'+esc(x[0])+'</p><div class="xo" dir="ltr">'+x[1].map((o,j)=>'<label class="'+(j===x[2]?'right':j===u?'wrong':'')+'"><span>('+XL[j]+') '+esc(o)+(j===u?' ← התשובה שלך':'')+'</span></label>').join('')+'</div><div class="exp" dir="rtl" style="text-align:right">'+esc(x[3])+'</div></div>'}).join('')).join('')+
+  '<button class="pri" id="xdone">סגור</button></div>';
+  $('xdone').onclick=xClose;
+  $('xcp').onclick=async()=>{const t=xSummary(id,att);try{await navigator.clipboard.writeText(t);$('xcm').textContent='הועתק ✓ הדבק בשיחה עם Claude'}catch(e){const b=$('xct');b.value=t;b.style.display='block';b.select();$('xcm').textContent='סמן והעתק ידנית'}};
+  $('sim').scrollTop=0;
+}
+build();stats();cards();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+</body>
+</html>
