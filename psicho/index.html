@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14213d">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>פסיכומטרי – מילים בעברית</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Newsreader:ital,wght@0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b6b82;--line:#d3dce8;--ok:#0f766e;--bad:#b45309;--acc:#1d4ed8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1a2b;--card:#17263d;--ink:#eaf0f8;--mute:#9db0c8;--line:#2b3e5a;--ok:#2dd4bf;--bad:#fbbf24;--acc:#7aa2ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1a2b;--card:#17263d;--ink:#eaf0f8;--mute:#9db0c8;--line:#2b3e5a;--ok:#2dd4bf;--bad:#fbbf24;--acc:#7aa2ff;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Heebo,system-ui,sans-serif}
+main{max-width:560px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:4px 0 2px}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.tabs{display:flex;gap:8px;margin-bottom:16px}
+.tabs button{flex:1}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:11px 14px}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin:6px 0 4px}
+.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--mute);font-size:14px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px 22px;min-height:250px;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:10px}
+.w{font:700 40px/1.25 Heebo,system-ui,sans-serif}
+.he{font-size:26px;font-weight:700;color:var(--ok)}
+.ex{font:400 18px/1.5 Heebo,system-ui,sans-serif;color:var(--mute)}
+.hint{color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;margin-top:14px}
+.row button{flex:1;padding:14px}
+.know{background:var(--ok);color:#fff;border-color:var(--ok)}
+.dont{background:var(--bad);color:#fff;border-color:var(--bad)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .know,:root:not([data-theme="light"]) .dont{color:#0f1a2b}}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{text-align:right;font-size:18px}
+.opts .right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opts .wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.speak{align-self:center;padding:6px 12px;font-size:14px;color:var(--mute)}
+.done{font-size:20px;font-weight:700}
+.wrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 4px;border-top:1px solid var(--line)}.wen{font:700 19px Heebo,system-ui,sans-serif}#wl{margin-top:16px}#wl .hint{padding:0 2px 6px}button:disabled{opacity:.5;cursor:default}
+.pbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.pbar select,.pbar input{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pbar input{flex:1;min-width:120px}.pbar .sub{margin:0}
+.tabs{gap:6px}.tabs button{padding:10px 2px;font-size:14px}.dayrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}.dayrow input{width:20px;height:20px}.dayrow .hint{margin-inline-start:auto}.dayrow.off{opacity:.5;cursor:default}
+#pet{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));width:var(--pw,84px);z-index:3;pointer-events:none;text-align:center}
+#pet svg{display:block;width:100%;height:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+.plab{margin-top:2px;font-size:11px;line-height:1.25;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 6px;color:var(--ink)}
+.pbar2{height:5px;background:var(--line);border-radius:5px;overflow:hidden;margin-top:3px}.pbar2 i{display:block;height:100%;background:var(--ok);transition:width .4s}
+#pb{position:absolute;bottom:calc(100% + 4px);right:0;width:max-content;max-width:180px;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 10px;border-radius:12px;opacity:0;transform:scale(.8);transition:.25s}
+#pb.show{opacity:1;transform:scale(1)}
+.ptype{display:block;font-size:10px;color:var(--mute)}.pxp{font-size:10px;color:var(--mute);margin-top:1px}.sil{display:inline-block;width:18px;height:18px;vertical-align:middle}.sil svg{width:100%;height:100%;filter:brightness(0);opacity:.55;animation:none}
+#evo{position:fixed;inset:0;z-index:40;background:rgba(10,15,30,.75);display:flex;align-items:center;justify-content:center;padding:16px}
+.evbox{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:center;max-width:340px;width:100%}
+.evt{font-size:20px;font-weight:700;margin-bottom:6px}.evt2{font-size:17px;color:var(--mute)}
+.evimg{position:relative;width:200px;height:200px;margin:6px auto}.evimg>div{position:absolute;inset:0}.evimg svg{width:100%;height:100%;animation:none}
+.evimg .a{animation:evA 2s ease forwards}.evimg .b{opacity:0;animation:evB 2s ease 1.2s forwards}
+@keyframes evA{0%,45%{opacity:1;filter:brightness(1)}75%{opacity:1;filter:brightness(8)}100%{opacity:0;filter:brightness(8)}}
+@keyframes evB{0%{opacity:0;filter:brightness(8);transform:scale(.7)}60%{opacity:1;filter:brightness(2);transform:scale(1.1)}100%{opacity:1;filter:brightness(1);transform:scale(1)}}
+#evok{margin-top:12px}
+.pgain{position:absolute;top:-4px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;animation:gainUp 1.2s ease forwards}
+@keyframes gainUp{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-28px)}}
+@media (prefers-reduced-motion:reduce){.evimg .a{display:none}.evimg .b{opacity:1;animation:none}}
+#pet.evo svg{animation:evo 1.3s ease}
+@keyframes evo{0%{filter:brightness(1)}40%{filter:brightness(5) drop-shadow(0 0 12px #fff);transform:scale(1.18)}100%{filter:brightness(1)}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@media (min-width:900px){#pet{bottom:auto;top:40%;right:max(24px,calc((100vw - 560px)/2 - 160px))}}
+@media (prefers-reduced-motion:reduce){#pet svg,#pet.evo svg{animation:none}#pb{transition:none}}
+main{padding-bottom:120px}
+button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);width:100%}
+.bk{margin-top:14px;font-size:14px;color:var(--mute)}.bk summary{cursor:pointer}.bk .hint{margin:8px 0}
+#sim{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--ink);overflow:auto;padding:16px;padding-top:max(16px,env(safe-area-inset-top,0px))}
+#sim .in{max-width:640px;margin:0 auto;padding-bottom:40px}
+.xtop{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.xtm{font-variant-numeric:tabular-nums;font-weight:700;font-size:20px}.xtm.warn{color:var(--bad)}
+.xq p{margin:6px 0 10px;font-size:18px;line-height:1.55}.xq .qn{color:var(--mute);font-size:14px}
+.xp p{margin:0 0 12px;font-size:17px;line-height:1.7}.xp p:last-child{margin:0}
+.xo label{display:block;margin:6px 0;cursor:pointer}.xo input{position:absolute;opacity:0}
+.xo span{display:block;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px}
+.xo input:checked+span{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent)}
+.xo input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.xo .right span{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.xo .wrong span{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 20%,transparent)}
+#sim .exp{background:var(--card);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:15px}
+#sim .big{font-size:44px;font-weight:700;line-height:1.1}
+.tip{background:var(--card);border:1px dashed var(--acc);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:16px}
+.tip button{margin-top:8px;font-size:13px;padding:5px 10px}
+.notel{display:block;margin:16px 2px 6px;font-size:14px;color:var(--mute)}
+.note{width:100%;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:16px;resize:vertical}
+.note:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.foot{margin-top:22px;color:var(--mute);font-size:14px;text-align:center}
+.foot button{font-size:13px;padding:6px 10px}
+</style>
+</head>
+<body>
+<main>
+<h1>פסיכומטרי – מילים בעברית</h1>
+<p class="sub" id="sub"></p>
+<div class="pbar"><label for="pf" class="sub">חשבון:</label><select id="pf"><option>ראשי</option></select><input id="pn" placeholder="שם לחשבון חדש" dir="auto"><button id="pc">צור</button></div>
+<div class="tabs"><button id="t1" class="on">כרטיסיות</button><button id="t2">חידון</button><button id="t3">מחסן</button><button id="t4">ימים</button></div>
+<div id="app"></div>
+<div class="foot"><span id="cl">מתחבר לשמירה…</span> <button id="reset">איפוס</button></div>
+<details class="bk"><summary>גיבוי ושחזור (למעבר בין מכשירים וחשבונות)</summary>
+<p class="hint">ייצוא יוצר קוד שמכיל את כל החשבונות, ההערות וההתקדמות. כדי לעבור למכשיר או לחשבון אחר, ייצא כאן, ובמקום החדש הדבק את הקוד בשדה השחזור.</p>
+<div class="row"><button id="bex">ייצוא גיבוי</button><button id="bcp" style="display:none">העתק</button></div>
+<textarea id="bx" readonly rows="4" dir="ltr" class="note" style="display:none"></textarea>
+<textarea id="bi" rows="3" dir="ltr" class="note" placeholder="הדבק כאן קוד גיבוי" style="margin-top:8px"></textarea>
+<div class="row"><button id="bim">שחזר מהקוד</button></div><div class="hint" id="bmsg"></div></details>
+</main>
+<div id="pet" role="img" aria-label="ג׳ינו"></div>
+<script>
+const RAW=`הפרכה|הוכחה שטענה שגויה|הפרכת התאוריה.
+באורח פלא|בדרך לא מוסברת|ניצל באורח פלא.
+נמהר|פזיז|החלטה נמהרת.
+לאלתר|מיד|יש לפנות לאלתר.
+מופת|דוגמה מעולה, פלא|התנהגותו היא מופת לאחרים.
+רציף|ללא הפסקה|שירות רציף.
+יצרי|מונע מדחפים|תגובה יצרית.
+תכליתי|מעשי וממוקד מטרה|דיון תכליתי.
+אהדה|חיבה, תמיכה|המועמד זכה לאהדה רבה.
+ארעי|זמני|זהו פתרון ארעי בלבד.
+נסתר|חבוי|כוח נסתר.
+שנינות|חדות לשון|תשובה מלאת שנינות.
+נחרץ|החלטי|סירב באופן נחרץ.
+למדנות|בקיאות בלימוד|נודע בלמדנותו.
+ייתור|דבר מיותר|יש בזה משום ייתור.
+אדוק|דבוק באמונתו, קנאי|הוא חסיד אדוק של השיטה.
+רפיון|חולשה, חוסר מרץ|ברפיון ידיים.
+אמש|אתמול בערב|אמש ירד גשם.
+דווקא|להפך מהצפוי|דווקא אז צלצל.
+תאב|משתוקק|תאב ידע.
+שאפתן|בעל שאיפות גדולות|מנהל שאפתן.
+בן לוויה|מלווה, שותף לדרך|הכלב היה בן לווייתו.
+בז|מזלזל|הוא בז לפחדנים.
+פיקחות|חריפות|נודע בפיקחותו.
+גרסה|נוסח|שמענו גרסה אחרת.
+סגפנות|הימנעות מהנאות|חי בסגפנות.
+עוולה|מעשה לא צודק|תיקון העוולה.
+כדבעי|כראוי|התנהג כדבעי.
+בחזקת|במעמד של|הוא בחזקת חף מפשע.
+עולל|גרם (רע); תינוק|מה עוללת?
+מרהיב|מרשים ביופיו|נוף מרהיב.
+צלול|בהיר, ברור|מחשבה צלולה.
+סרבן|מסרב|סרבן גט.
+תמים|ישר, נאיבי|שאלה תמימה.
+הרתעה|יצירת פחד שמונע מעשה|כוח הרתעה.
+בלעדי|יחיד, ללא שותף|זכויות בלעדיות.
+טיעון|נימוק|טיעון משכנע.
+זוטה|עניין פעוט|אל תטרידו אותי בזוטות.
+סייג|הגבלה|הסכים ללא סייג.
+טעון|רגיש ומלא מתח|נושא טעון.
+למצער|לפחות|יש למצער להתנצל.
+נסיבות|תנאים שבהם קרה הדבר|בנסיבות אלה.
+אביון|עני מאוד|מתנות לאביונים.
+נבון|חכם|ילד נבון.
+סוגיה|נושא לדיון|סוגיה מורכבת.
+שוני|הבדל|למרות השוני ביניהם.
+לאמיתו של דבר|למעשה|לאמיתו של דבר, טעינו.
+מעש|מעשה, פעולה|יותר מעש ופחות דיבורים.
+פולמוס|ויכוח ציבורי|הספר עורר פולמוס.
+זדון|כוונה רעה|עשה זאת בזדון.
+אסופה|אוסף, קובץ|יצאה אסופה של סיפורים קצרים.
+פועל יוצא|תוצאה|העלייה היא פועל יוצא של הביקוש.
+מנוס|מקום או דרך בריחה|אין מנוס מהחלטה.
+אגב אורחא|תוך כדי כך, בדרך אגב|אגב אורחא הזכיר את החוב.
+קרוב לוודאי|כנראה|קרוב לוודאי שיאחר.
+נעלה|נשגב, מעולה|מטרה נעלה.
+נועז|אמיץ מאוד|מהלך נועז.
+השתאות|פליאה|הביט בהשתאות בנוף.
+מכביר|לאין ספור, בשפע|הרעיפו שבחים למכביר.
+זכאות|זכות לקבל|בדקו את הזכאות למענק.
+צנום|רזה מאוד|בחור צנום.
+סף|מפתן; גבול|על סף ייאוש.
+בוסר|פרי לא בשל, דבר לא בשל|זו יצירת בוסר.
+בעליל|בבירור|הטענה שגויה בעליל.
+על אתר|מיד, במקום|הטיפול ניתן על אתר.
+כלל|בכלל לא (בשלילה)|לא ידעתי כלל.
+טרם|עדיין לא|טרם הגיע.
+מבוכה|בלבול ובושה|השאלה עוררה מבוכה.
+קוממיות|זקיפות קומה, עצמאות|יצאו לקוממיות.
+לזות שפתיים|רכילות, דיבה|הוציאו עליו לזות שפתיים.
+מייגע|מעייף|עבודה מייגעת.
+הגם|אף על פי|הגם שהיה עייף, המשיך.
+כלל אצבע|עיקרון מעשי מקורב|לפי כלל אצבע.
+מיאון|סירוב|מיאונו להשתתף הפתיע.
+מטע|עצים נטועים בשטח|נטע מטע זיתים.
+בדחילו ורחימו|ביראה ובאהבה|ניגש למלאכה בדחילו ורחימו.
+אמתלה|תירוץ, עילה מדומה|הוא עזב באמתלה שהוא עייף.
+ביכורים|ראשית היבול, ראשון מסוגו|זהו ספר הביכורים שלה.
+ותרן|מוותר בקלות|הוא אב ותרן.
+תוחלת|תקווה; ממוצע צפוי|תוחלת החיים עלתה.
+שגרה|סדר קבוע|חזרו לשגרה.
+מתחסד|מעמיד פנים של צדיק|דיבור מתחסד.
+עורמה|תחבולה|השיג זאת בעורמה.
+שלווה|רוגע|ישב בשלווה.
+עקביות|חוסר סתירה לאורך זמן|חוסר עקביות.
+תהודה|הד, השפעה ציבורית|המאמר זכה לתהודה.
+חומרה|קשיחות, רצינות|העניין נבדק בכל החומרה.
+תדיר|לעתים קרובות|הוא נוסע תדיר.
+מקומם|מעורר כעס|עוול מקומם.
+רגזן|כועס בקלות|זקן רגזן.
+הלם|התאים|הלבוש לא הלם את המעמד.
+כמוס|סודי, נסתר|משאלה כמוסה.
+עז|חזק מאוד|רצון עז.
+ליקוי|פגם|נמצאו ליקויים בבניין.
+מדוד|מחושב וזהיר|צעדים מדודים.
+עוינות|יחס של אויב|ניכרה עוינות כלפי הזרים.
+זניח|חסר חשיבות|ההבדל זניח.
+סילוף|עיוות|דבריו הם סילוף.
+גרעון|חוסר בתקציב|הגרעון גדל.
+אטום|סתום, בלתי חדיר|המכל אטום למים.
+נשכר|מרוויח|יצא נשכר.
+עילה|סיבה, אמתלה|אין עילה למעצר.
+מהימן|אמין|זהו מקור מהימן.
+שחצן|יהיר|התנהגות שחצנית.
+זהות|שוויון מוחלט; מי שאדם|זהות מלאה בין הנוסחים.
+צביון|אופי, גוון|לשכונה צביון מיוחד.
+בבואה|השתקפות|הסרט הוא בבואה של החברה.
+פיכח|מציאותי, לא שיכור|מבט פיכח.
+רכיב|חלק מהשלם|רכיב חיוני.
+הנחה|דבר שמקבלים כנכון|הנחת היסוד.
+מזור|תרופה|הזמן הוא מזור לפצעים.
+גדם|שארית של עץ או איבר קטוע|ישב על גדם של עץ.
+הזדהות|תחושת שותפות|הביע הזדהות עם המפגינים.
+זימון|הזמנה רשמית|קיבל זימון לדיון.
+ערמומי|תחבולני|שועל ערמומי.
+מתגרה|מקנטר|טון מתגרה.
+רהוט|שוטף וחלק|הוא דובר רהוט.
+נוכח|לאור, מול|נוכח המצב.
+בדל|שארית קטנה, קצה|מצא בדל של עיפרון.
+מהות|עיקר הדבר|מהות העניין.
+רופף|לא יציב|קשר רופף.
+ניחא|בסדר, אפשר לקבל|אילו איחר דקה, ניחא.
+בקיע|סדק|נבעו בקיעים בקואליציה.
+על כורחו|בניגוד לרצונו|הסכים על כורחו.
+דרבון|תמריץ|המענק שימש דרבון לעובדים.
+פגיע|חשוף לפגיעה|בגיל זה הוא פגיע.
+התנצחות|ויכוח חריף|פרצה התנצחות בין הצדדים.
+לשווא|לחינם, ללא תוצאה|טרח לשווא.
+אכפתיות|דאגה לאחר|אכפתיות לסביבה.
+הדר|פאר, יופי מרשים|הארמון עמד בהדרו.
+מרעין בישין|רעות וצרות|ניצל מכל מרעין בישין.
+קמעה|מעט|המתן קמעה.
+חופשי מפניות|אובייקטיבי|שופט חופשי מפניות.
+גלוי לב|כן וישר|שיחה גלוית לב.
+גבב|ערימה לא מסודרת|דבריו היו גבב שטויות.
+איבה|שנאה, עוינות|בין המשפחות שררה איבה.
+בדיה|המצאה, שקר|הסיפור כולו בדיה.
+היקש|הסקה מדמיון|למד בדרך של היקש.
+היענות|שיתוף פעולה, הסכמה|ההיענות לקריאה הייתה גדולה.
+אזלת יד|חוסר יכולת לפעול, אפסות|התושבים מחו על אזלת ידה של העירייה.
+נתעב|מאוס|פשע נתעב.
+הפוגה|הפסקה זמנית|הוכרזה הפוגה בקרבות.
+אפיק|ערוץ|אפיק חדש להשקעה.
+מחדל|כישלון עקב אי עשייה|ועדה חקרה את המחדל.
+מעורפל|לא ברור|תשובה מעורפלת.
+מרוסן|מאופק|תגובה מרוסנת.
+אומדן|הערכה משוערת|לפי אומדן ראשוני הנזק כבד.
+אכסניה|מקום אירוח; במה לפרסום|העיתון שימש אכסניה למאמר.
+נבצר|לא יכול|נבצר ממני להגיע.
+טפל|לא עיקרי, שולי|הבדל בין עיקר לטפל.
+חפוז|נעשה במהירות|ביקור חפוז.
+ערגה|געגועים|הביט בערגה אל הבית.
+הססן|מתקשה להחליט|מנהיג הססן.
+זיקה|קשר|יש לו זיקה למוזיקה.
+לבטים|היסוסים|אחרי לבטים רבים החליט.
+אפסי|זניח, קטן מאוד|הסיכוי אפסי.
+חמדנות|תאוות בצע|החמדנות הפילה אותו.
+הסכת|הקשב|הסכת ושמע.
+עקב|בגלל|עקב הגשם בוטל הטיול.
+הוקרה|הערכה ותודה|קיבל אות הוקרה.
+דוחק|מצוקה, צפיפות|חיו בדוחק כלכלי.
+מניה וביה|מיד ומתוך הדבר עצמו|הטענה נסתרת מניה וביה.
+ממשמש ובא|מתקרב|החג ממשמש ובא.
+נואל|טיפשי|מעשה נואל.
+נבזה|שפל|מעשה נבזה.
+מגוחך|מעורר צחוק ולעג|רעיון מגוחך.
+מלאכותי|לא טבעי|חיוך מלאכותי.
+דחף|רצון עז ופתאומי|חש דחף לצעוק.
+כלום|האם; שום דבר|כלום לא ידעת?
+תבונה|חוכמה|פעל בתבונה.
+כורח|הכרח, אונס|פעל מתוך כורח.
+ערטילאי|מופשט, לא מוחשי|רעיון ערטילאי.
+מכוון|בכוונה|פגיעה מכוונת.
+כיליון|הרס מוחלט|הציפייה הייתה עד כיליון עיניים.
+מטלטל|מרגש ומזעזע; נייד|סרט מטלטל.
+פליאה|תמיהה|עורר פליאה.
+עריץ|שליט אכזר|העם מרד בעריץ.
+תרעומת|כעס ותלונה|ההחלטה עוררה תרעומת.
+חרף|למרות|חרף הקושי הצליח.
+מסד|יסוד|הניח את המסד.
+המעטה|הצגה כקטן מהאמת|לומר שהיה קשה זו המעטה.
+שיכוך|הרגעה|תרופה לשיכוך כאבים.
+יוקרה|כבוד, מעמד|תואר בעל יוקרה.
+רחום|מלא רחמים|מלך רחום.
+אגרא|שכר|לפום צערא אגרא.
+מזעזע|מחריד|עדות מזעזעת.
+מסתגר|מתבודד|נער מסתגר.
+פתי|תמים שמאמין לכל|פתי מאמין לכל דבר.
+בטלה|חוסר מעש|שקע בבטלה.
+עתיר|עשיר ב|אזור עתיר משאבים.
+כהה|נחלש, עומעם|עיניו כהו מזקנה.
+חסות|הגנה, תמיכה|בחסות העירייה.
+אסיר תודה|מכיר טובה מאוד|אני אסיר תודה.
+מכלול|הכול יחד|מכלול השיקולים.
+כנגד|מול, לעומת|כנגד כל הסיכויים.
+התגוננות|הגנה עצמית|נקט עמדת התגוננות.
+נרגן|מתלונן תמיד|לקוח נרגן.
+להוט|נלהב, משתוקק|להוט לדעת.
+קביל|מתקבל|הראיה אינה קבילה.
+הדרגתי|שלב אחר שלב|שינוי הדרגתי.
+אי לכך|לכן|אי לכך הוחלט לדחות.
+טרוניה|תלונה|באו אליו בטרוניות.
+סתירה|שני דברים שלא מתיישבים|יש סתירה בעדותו.
+אוצר מילים|מלאי המילים של אדם|קריאה מרחיבה את אוצר המילים.
+מאידך|מצד שני|מאידך, יש גם יתרון.
+עגום|עצוב, מדכא|המצב עגום.
+ציות|היענות לפקודה|ציות לחוק.
+כנות|יושר, גילוי לב|אני מעריך את כנותך.
+שנוי|נתון במחלוקת|נושא שנוי במחלוקת.
+תדהמה|הפתעה גדולה|הקהל הוכה בתדהמה.
+שרירותי|ללא נימוק|החלטה שרירותית.
+לפיכך|לכן|לפיכך נדחה הדיון.
+רב גוני|בעל גוונים רבים|תרבות רב גונית.
+עקיף|לא ישיר|רמז עקיף.
+נפקד|נעדר|מקומו נפקד.
+שקדן|חרוץ ומתמיד|תלמיד שקדן.
+בהינף יד|בקלות ובמהירות|ביטל את ההצעה בהינף יד.
+חופזה|מהירות יתרה|בחופזה שכח את המפתח.
+קדחתני|נמרץ מאוד|פעילות קדחתנית.
+אשרור|אישור רשמי סופי|ההסכם ממתין לאשרור הכנסת.
+סנוור|עיוורון מאור|סנוור מהפנסים.
+כובד ראש|רצינות|דנו בכובד ראש.
+אישוש|חיזוק בראיות|הממצא הוא אישוש לטענה.
+כסיל|טיפש|אל תתווכח עם כסיל.
+דלות|עוני|גדל בדלות.
+נלעג|מגוחך|טיעון נלעג.
+תעוזה|אומץ|נדרשה תעוזה.
+להט|התלהבות עזה, חום|נאם בלהט.
+מאלף|מלמד מאוד|הרצאה מאלפת.
+גלמוד|בודד, ערירי|הזקן חי גלמוד.
+דהוי|שצבעו נחלש|תמונה דהויה.
+מגמה|כיוון, נטייה|ניכרת מגמה של עלייה.
+מצוקה|צרה, דוחק|קריאת מצוקה.
+מבוי סתום|מצב ללא מוצא|השיחות הגיעו למבוי סתום.
+חלופה|אפשרות אחרת|אין חלופה לתוכנית.
+מרבץ|מקום הצטברות|התגלה מרבץ של נפט.
+כוללני|כללי מדי|הכללה כוללנית.
+קנטרן|מתגרה ומציק|הערה קנטרנית.
+מורך לב|פחדנות|אחזו אותו מורך לב.
+משולל|חסר לגמרי|טענה משוללת יסוד.
+גורף|כולל ומקיף|הסכמה גורפת.
+נוקשה|קשוח, לא גמיש|עמדה נוקשה.
+דופי|פגם|לא נמצא בו כל דופי.
+אלמלא|לולא|אלמלא עזרתו היינו נכשלים.
+מסקנה|מה שעולה מהדיון|הגיע למסקנה.
+להבדיל|בשונה מ|להבדיל מקודמו, הוא מקשיב.
+ממושך|נמשך זמן רב|לאחר דיון ממושך הוחלט.
+מוטעה|מבוסס על טעות|רושם מוטעה.
+ניכר|בולט, משמעותי|שיפור ניכר.
+שלו|רגוע|אדם שלו.
+אדרבה|להפך; בבקשה|אדרבה, נסה בעצמך.
+אכזב|שאינו נמשך, מכזיב (נחל שמתייבש)|נחל אכזב זורם רק בחורף.
+גמלוני|גדול ומגושם|הוא צעד בצעדים גמלוניים.
+לאות|עייפות|לא ידע לאות.
+מחאה|התנגדות פומבית|צעדו במחאה.
+כביר|עצום, אדיר|עשה מאמץ כביר.
+הסתייגות|אי הסכמה חלקית|יש לי הסתייגות מההצעה.
+תקדים|מקרה קודם המשמש דוגמה|פסק דין תקדימי.
+צבוע|מתנהג בניגוד לדבריו|פוליטיקאי צבוע.
+זעום|מועט מאוד|קיבל שכר זעום.
+הסקה|הגעה למסקנה|הסקה לוגית.
+פלוגתא|מחלוקת|זו שאלה השנויה בפלוגתא.
+ידען|בעל ידע רב|הוא ידען גדול.
+זרז|גורם שמאיץ|המלחמה הייתה זרז לשינוי.
+בר סמכא|מומחה שאפשר לסמוך עליו|הוא בר סמכא בתחום.
+נטול|חסר|נטול דאגות.
+אגמון|צמח מים דק|כפף ראשו כאגמון.
+הלך רוח|מצב נפשי, אווירה|הלך הרוח בציבור.
+ענף|רחב ומגוון|פעילות ענפה.
+כפשוטו|באופן מילולי|אל תבין כפשוטו.
+מקח|מחיר, עסקה|עמדו על המקח.
+אלם|שתיקה, חוסר יכולת לדבר|היא נאלמה באלם.
+תחבולה|תכסיס|ניצח בתחבולה.
+מידתי|בשיעור הראוי|תגובה מידתית.
+דאבון|צער|לדאבוני לא אוכל להגיע.
+באושים|פירות גרועים, תוצאה רעה|קיוו לענבים וקיבלו באושים.
+יוזמה|התחלה עצמית של פעולה|נקט יוזמה.
+חיוניות|מרץ; נחיצות|מלא חיוניות.
+מחסום|מכשול|מחסום השפה.
+טינה|כעס שמור|שמר לו טינה.
+גזענות|אפליה על רקע מוצא|יש להיאבק בגזענות.
+במרוצת|במשך|במרוצת השנים.
+הלכה למעשה|בפועל|החוק בוטל הלכה למעשה.
+עקר|לא פורה, חסר תוצאה|ויכוח עקר.
+עלום|לא ידוע|תורם עלום שם.
+דעך|נחלש וכבה|הלהט דעך עם הזמן.
+מסורבל|כבד ולא נוח|תהליך מסורבל.
+נשגב|מרומם, גדול מאוד|רגע נשגב.
+סגולה|תכונה מיוחדת|אחת מסגולותיו.
+טורדני|מציק, מטריד|זהו רעש טורדני.
+קיפוח|אפליה לרעה|חש תחושת קיפוח.
+פליטת פה|אמירה לא מכוונת|זו הייתה פליטת פה.
+פשרה|ויתור הדדי|הגיעו לפשרה.
+מובהק|ברור וחד|יש הבדל מובהק.
+דממה|שקט מוחלט|בחדר השתררה דממה.
+אשמורת|חלק מהלילה|באשמורת השלישית.
+אנקה|גניחה, זעקת כאב|נשמעה אנקה חלושה.
+עדנה|רעננות, תקופת פריחה|הסגנון הישן זוכה לעדנה.
+רדוד|לא עמוק|דיון רדוד.
+העפיל|עלה בקושי, טיפס|המטפסים העפילו לפסגה.
+צו|פקודה|צו בית משפט.
+נאות|מתאים, ראוי|קיבל פיצוי נאות.
+מוקיר|מעריך|אני מוקיר את תרומתך.
+תמצית|העיקר בקיצור|תמצית הדברים.
+לכאורה|כפי שנראה במבט ראשון|לכאורה הכול תקין.
+צוק העיתים|קשיי התקופה|בצוק העיתים נסגר העסק.
+העדפה|בחירה באחד על פני אחר|יש לו העדפה ברורה.
+משנה זהירות|זהירות כפולה|יש לנהוג במשנה זהירות.
+התפכחות|אובדן אשליות|אחרי ההתלהבות באה ההתפכחות.
+דא עקא|אבל זו הבעיה|רצינו לצאת, דא עקא שירד גשם.
+כפיפות|נתינות למרות|פעל בכפיפות למנהל.
+אתנחתא|הפסקה קלה, הפוגה|נעשה אתנחתא לקפה.
+דוממות|חוסר תנועה וקול|דוממות הלילה.
+אדיש|חסר עניין, שווה נפש|הקהל נותר אדיש לנאום.
+עובדתי|מבוסס על עובדות|תיאור עובדתי.
+רחש|קול חלש|רחש העלים.
+קפדן|מדקדק מאוד|בוחן קפדן.
+אבוקה|לפיד|הדליקו אבוקות.
+מפוקח|נבון ומציאותי|הערכה מפוקחת.
+אורח|דרך, שביל|הלך באורח ישר.
+תושייה|תעוזה וחכמה מעשית|גילה תושייה והציל את הילד.
+בקיאות|ידע מעמיק|בקיאות בתנ"ך.
+אליבא|לפי דעת|אליבא דידי זו טעות.
+נדבך|שורה בבניין, שלב|זהו נדבך נוסף בתהליך.
+ברי|ברור, ודאי|ברי לכול שטעינו.
+כמיהה|געגוע עז|חש כמיהה לבית.
+ויתור|הנחה על זכות|עשה ויתורים.
+הואיל|מכיוון|הואיל וכך, נלך.
+כשל|פגם, כישלון|התגלה כשל במערכת.
+ענווה|צניעות|נהג בענווה.
+חזות|מראה חיצוני|חזות הבניין.
+עזוז|כוח, עוז|בעזוז נעורים.
+קודר|אפל, עגום|שמיים קודרים.
+עכור|לא צלול|אווירה עכורה.
+מלכתחילה|מההתחלה|מלכתחילה זה היה ברור.
+פרי עט|יצירה כתובה|מאמר פרי עטו.
+פרט|חוץ מ|כולם באו פרט לו.
+אגב|תוך כדי, בדרך אקראי|אגב שיחה הוא גילה את הסוד.
+עמית|חבר למקצוע|התייעץ עם עמיתיו.
+קמצוץ|מעט מאוד|קמצוץ של תקווה.
+עולה|עוול, רשע|אין בו עולה.
+פזיזות|מהירות ללא מחשבה|פעל בפזיזות.
+גאות|עליית מי הים, שגשוג|בשעת הגאות המים מכסים את החוף.
+נטל|משא, עול|נטל המסים.
+חשש|פחד קל, ספק|יש חשש להצפות.
+עניו|צנוע|חכם ועניו.
+תקופתי|חוזר מדי פרק זמן|בדיקה תקופתית.
+קטל|הרג|קטל בדרכים.
+אחוז|תפוס, מוחזק|הוא היה אחוז פחד.
+עוגמה|צער|נגרמה לו עוגמת נפש.
+שוויון נפש|אדישות|קיבל את הבשורה בשוויון נפש.
+לעז|שפה זרה; דיבה|הוציא עליו לעז.
+חלוף|מעבר (של זמן)|עם חלוף הזמן.
+מדון|ריב|איש מדון.
+אמינות|מידת הראוי לאמון|אמינות העד.
+שמא|אולי, פן|שמא טעינו?
+מלומד|בעל ידע|חוקר מלומד.
+מאוויים|שאיפות כמוסות|שיתף אותה במאווייו.
+עמום|לא ברור|זיכרון עמום.
+ספקן|מפקפק|הוא ספקן מטבעו.
+ישועה|הצלה|חיכו לישועה.
+ייאוש|אובדן תקווה|נפל לייאוש.
+מיומנות|יכולת שנרכשה|מיומנות טכנית.
+מוגמר|גמור, מושלם|קבעו עובדה מוגמרת.
+אגד|צרור, חבילה קשורה|הוא החזיק אגד של ענפים.
+אבחה|להב החרב, תנועת חיתוך חדה|באבחת חרב אחת נחתך החבל.
+חדלון|אפסות, מוות|חש תחושת חדלון.
+זחוח|מרוצה מעצמו, שחצן|חזר זחוח מהניצחון.
+גאולה|שחרור והצלה|ציפו לגאולה.
+חטטן|מתעניין בענייני אחרים|שכנה חטטנית.
+תמציתי|קצר וממצה|סיכום תמציתי.
+חלקלק|מחניף ולא כן|דיבר בלשון חלקלקה.
+גחמה|קפריזה, רצון פתאומי|זו הייתה גחמה חולפת.
+יהירות|גאווה מופרזת|יהירותו הרחיקה את חבריו.
+שפל|ירידה; נבזי|הכלכלה בשפל.
+כרוך|קשור, מלווה ב|התפקיד כרוך בנסיעות.
+סבר|הבעת פנים; חשב|קיבלו בסבר פנים יפות.
+תמורה|שינוי; תשלום|עברו תמורות רבות.
+מזימה|תוכנית רעה|נחשפה מזימה.
+פרטני|מתייחס לכל פרט|טיפול פרטני.
+אוולת|טיפשות|הייתה זו אוולת לצאת בסערה.
+היבט|נקודת מבט|היבט נוסף.
+סממן|סימן היכר|סממן של עושר.
+היסח הדעת|חוסר תשומת לב|בהיסח הדעת שכח את התיק.
+מנוכר|זר ומרוחק|יחס מנוכר.
+שאון|רעש גדול|שאון הכרך.
+מתון|לא קיצוני|הוא אדם מתון בדעותיו.
+התמדה|המשכיות עקבית|ההצלחה דורשת התמדה.
+רווחה|מצב טוב, נוחות|חיים ברווחה.
+הצטדקות|נתינת תירוצים|נמאס לו מההצטדקויות.
+יגון|צער עמוק|ירד ביגון שאולה.
+בליל|תערובת מבולבלת|נשמע בליל של קולות.
+חרף זאת|למרות זאת|חרף זאת המשיכו.
+מתח|דריכות|שרר מתח רב.
+השלכה|תוצאה|להחלטה השלכות רבות.
+איתן|חזק, יציב|הוא עמד איתן בדעתו.
+מחוות|תנועה או מעשה של כבוד|עשה מחווה יפה.
+יתרה מזו|יתר על כן|יתרה מזו, אין תקציב.
+שלילה|ביטול, אמירת לא|שלילת רישיון.
+מן הסתם|כנראה|מן הסתם שכח.`;
+const D=RAW.split('\n').map(l=>{const[w,h,e]=l.split('|');return{w,h,e}});
+const TRAW=`נמהר|מיהר
+רציף|רצף
+יצרי|יצר
+תכליתי|תכלית
+אהדה|אוהד קבוצה
+ארעי|ההפך מקבוע
+נסתר|סתר
+שנינות|שנון
+נחרץ|חרץ דין
+למדנות|לומד
+ייתור|מיותר
+אדוק|אדוק = הדוק לדרכו
+רפיון|רפוי
+תאב|תאווה
+שאפתן|שאף
+בז|מאותו שורש: בוז
+סגפנות|מסגף את גופו
+עוולה|עוול
+סרבן|סירוב
+הרתעה|רתע
+בלעדי|בלעדיו
+טיעון|טען
+זוטה|זוטר = קטן
+סייג|סיג = גדר
+נסיבות|סביב
+נבון|בינה
+זדון|מזיד
+אסופה|מאותו שורש: איסוף
+מנוס|נס = ברח
+נעלה|עלה
+נועז|תעוזה
+השתאות|משתאה = מתפלא
+מכביר|כביר
+זכאות|זכה
+מבוכה|נבוך
+קוממיות|קום
+מייגע|יגע
+מיאון|מיאן = סירב
+מטע|נטיעה
+ביכורים|בכור = ראשון
+ותרן|ויתור
+תוחלת|יחל = קיווה
+מתחסד|חסיד
+עורמה|ערמומי
+שלווה|שלו
+עקביות|עקב אחר עקב
+תהודה|הד
+חומרה|חמור
+רגזן|רוגז
+הלם|הולם = מתאים
+ליקוי|לקוי
+מדוד|מדד
+עוינות|עוין
+זניח|אפשר להזניח
+סילוף|מסלף
+גרעון|גרע
+אטום|איטום גג
+נשכר|שכר
+מהימן|אמון
+צביון|צבע
+רכיב|מורכב
+הזדהות|מרגיש זהה
+מתגרה|גירוי
+בדל|בדל = נבדל, חתיכה שנותרה
+מהות|מה הוא
+בקיע|בקע
+על כורחו|כורח
+דרבון|דרבן של פרש
+פגיע|פגיעה
+התנצחות|כל אחד רוצה לנצח
+אכפתיות|אכפת
+מרעין בישין|מרע = רע
+גבב|גיבוב = ערימה
+איבה|מאותו שורש: אויב
+בדיה|בדה
+היענות|נענה
+אזלת יד|אזל = נגמר: נגמר הכוח ביד
+נתעב|תועבה
+מחדל|חדל לעשות
+מעורפל|ערפל
+מרוסן|רסן
+אומדן|אמדתי = הערכתי
+ערגה|תערוג
+הססן|היסוס
+אפסי|קרוב לאפס
+חמדנות|חומד
+הוקרה|יקר
+דוחק|דחוק
+נואל|אוולת
+נבזה|בוז
+מגוחך|גיחוך
+מלאכותי|נעשה במלאכה
+דחף|דוחף מבפנים
+תבונה|בינה
+כורח|מוכרח
+ערטילאי|עירום מתוכן
+כיליון|כָּלָה = נגמר
+מטלטל|טלטלה
+פליאה|פלא
+תרעומת|רעם
+המעטה|מעט
+שיכוך|שכך
+יוקרה|יקר
+אגרא|אגרה
+מסתגר|סגר
+בטלה|בטל
+עתיר|עתרת = שפע
+כהה|כהה = לא בהיר
+מכלול|כל
+להוט|להט
+קביל|קיבל
+הדרגתי|דרגה
+עגום|עגמת נפש
+ציות|ציית
+כנות|כן = ישר
+תדהמה|נדהם
+שרירותי|שרירות לב
+עקיף|עוקף
+שקדן|שקד
+חופזה|חיפזון
+קדחתני|קדחת
+אשרור|אשרור = אישור
+דלות|דל = עני
+נלעג|לעג
+תעוזה|עז
+להט|להבה
+מאלף|אלף = לימד
+חלופה|מחליף
+מרבץ|רובץ
+כוללני|כלל
+מורך לב|מורך = רכות
+משולל|שלל = לקח
+גורף|גרף
+נוקשה|קשה
+דופי|"מוציא דיבה ודופי"
+ממושך|משך
+ניכר|הכיר
+אכזב|אכזב = מאכזב, בניגוד לאיתן
+גמלוני|כמו גמל
+לאות|נלאה
+הסתייגות|סייג = גבול
+תקדים|קדם
+פלוגתא|פלג = חלק
+זרז|זירוז
+בר סמכא|סמכא מלשון לסמוך
+אגמון|אגם
+מקח|מקח וממכר
+אלם|אילם = לא מדבר
+מידתי|מידה
+דאבון|דאבה = עצב
+באושים|באוש = ריח רע
+חיוניות|חי
+מחסום|חסם
+במרוצת|ריצה
+עלום|נעלם
+דעך|נר דועך
+נשגב|שגב = גובה
+טורדני|מטריד
+פליטת פה|נפלט
+מובהק|בוהק = ברור
+דממה|דומם
+אשמורת|משמרת
+אנקה|נאנק מכאב
+עדנה|מעודן
+צו|ציווה
+מוקיר|יקר
+תמצית|מיצוי
+צוק העיתים|צוק = מצוקה
+משנה זהירות|משנה = שנית
+התפכחות|פיכח = לא שיכור
+כפיפות|כפוף
+אתנחתא|נח = מנוחה
+דוממות|דומם
+מפוקח|פיקח
+אורח|אורח חיים = דרך חיים
+בקיאות|בקי
+ברי|ברור
+כשל|נכשל
+ענווה|עניו
+חזות|חזה = ראה
+עזוז|עוז
+אגב|"דרך אגב"
+קמצוץ|קמץ
+עולה|עוול
+פזיזות|פז = מיהר
+גאות|ההפך משפל
+נטל|נטל = הרים
+אחוז|מאותו שורש: אחיזה
+מדון|דין ודברים
+אמינות|אמון
+מלומד|למד
+מאוויים|אווה = רצה
+עמום|מעומעם
+ספקן|ספק
+ישועה|מושיע
+מיומנות|אומן
+מוגמר|גמר
+אגד|מאותו שורש: איגוד
+אבחה|חושבים על "אבחנה" חדה כלהב
+חדלון|חדל = נפסק
+חטטן|חיטוט
+תמציתי|תמצית
+חלקלק|חלק מדי
+תמורה|המרה
+מזימה|זמם
+אוולת|מאותו שורש: אוויל
+היבט|הביט
+היסח הדעת|הדעת הוסחה
+מנוכר|נוכרי
+התמדה|תמיד
+רווחה|רווח
+הצטדקות|מנסה לצאת צודק
+בליל|בלל = ערבב`;
+const T={};TRAW.split('\n').forEach(l=>{const i=l.indexOf('|');T[l.slice(0,i)]=l.slice(i+1)});
+const GAP=[0,1,3,7,14];
+const today=Math.floor(Date.now()/864e5);
+var PID='state';
+const lk=()=>PID==='state'?['psy1','psy1n']:['psy1_'+PID,'psy1n_'+PID];
+function loadLocal(){let s={},n={};try{s=JSON.parse(localStorage.getItem(lk()[0])||'{}')}catch(e){}try{n=JSON.parse(localStorage.getItem(lk()[1])||'{}')}catch(e){}return[s,n]}
+let S={},N={};[S,N]=loadLocal();
+const save=()=>{try{localStorage.setItem(lk()[0],JSON.stringify(S))}catch(e){}sync()};
+const saveN=()=>{try{localStorage.setItem(lk()[1],JSON.stringify(N))}catch(e){}sync()};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const $=id=>document.getElementById(id);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let mode='cards',queue=[],total=0,shown=false,src='new',msg='',q={n:0,ok:0,done:false,cur:null,pool:[]};
+const byW=w=>D.find(d=>d.w===w);
+function meta(){if(!S._m)S._m={};const m=S._m;if(!m.batch||!m.batch.length)m.batch=D.filter(d=>!S[d.w]).slice(0,10).map(d=>d.w);return m}
+const warehouse=()=>D.filter(d=>S[d.w]&&S[d.w].b>=1);
+const whDue=()=>warehouse().filter(d=>S[d.w].d<=today);
+function build(all){
+  const m=meta();src='new';
+  let list;
+  if(all)list=m.batch.map(byW);
+  else{const ids=new Set(m.batch);list=D.filter(d=>ids.has(d.w)?(!S[d.w]||S[d.w].b===0):(S[d.w]&&S[d.w].b===0&&S[d.w].d<=today))}
+  queue=shuffle(list);total=queue.length;shown=false;
+}
+const PAL=[['#7fe3d4','#3fb5a5','#e8fff9','#ff6ad5'],['#7fd0f0','#3a9fc9','#e6f7ff','#ffd24a'],['#6aa8f5','#3a6fc4','#e6f0ff','#ff8a4a'],['#7b86f0','#4a50c4','#ecedff','#6bffd8'],['#9b7bf0','#6a45c4','#f1eaff','#ffd24a'],['#c06be0','#8a3fa8','#f8eaff','#6bffd8'],['#f06ba8','#b83a76','#ffeaf4','#7dffea'],['#f0646b','#b83a40','#ffecec','#ffe066'],['#f5894a','#c4561f','#fff0e4','#7dffea'],['#f5b84a','#c48a1f','#fff6dc','#ff6ad5'],['#9be04a','#5fa81f','#f2ffdc','#ff6ad5'],['#4ad88a','#1fa860','#dcffee','#ffd24a'],['#2fc4c4','#1a8a8a','#dcffff','#ff8ad8'],['#3a5fd0','#1f3a94','#e4ebff','#ffe066'],['#6a3fc4','#3f1f94','#e9defc','#6bffd8'],['#2b2f45','#12142a','#d9dcf0','#ffd24a'],['#ffd24a','#c28a00','#fff7d6','#ff6ad5']];
+const NMS=['ג׳ינו','ג׳ינולו','ג׳ינוקס','ג׳ינודרקס','ג׳ינו-מגה'];
+const stg=L=>L>=16?4:Math.floor(L/4);
+const formName=L=>NMS[stg(L)];
+const star=(x,y,r)=>`M${x} ${y-r} L${x+r*.28} ${y-r*.28} L${x+r} ${y} L${x+r*.28} ${y+r*.28} L${x} ${y+r} L${x-r*.28} ${y+r*.28} L${x-r} ${y} L${x-r*.28} ${y-r*.28}Z`;
+function petA(L){
+  L=Math.max(0,Math.min(L,16));
+  const P=PAL[L],K={b:P[0],d:P[1],l:P[2],g:P[3]},hr=26+L*.5;
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`,ey=L>=15?K.l:'#1c2540';
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>';
+  s+=`<radialGradient id="ag"><stop offset="0" stop-color="${K.g}" stop-opacity=".6"/><stop offset="1" stop-color="${K.g}" stop-opacity="0"/></radialGradient>`;
+  if(L>=16)s+='<radialGradient id="rg"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#ff6ad5" stop-opacity=".4"/><stop offset=".85" stop-color="#6bffd8" stop-opacity=".4"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>';
+  s+='</defs>';
+  if(L>=10)s+=`<circle cx="60" cy="62" r="${L>=16?60:50+(L-10)*1.5}" fill="url(#${L>=16?'rg':'ag'})"/>`;
+  if(L>=15)s+=`<circle cx="60" cy="62" r="56" fill="none" stroke="${K.g}" stroke-width="2" stroke-dasharray="4 5" opacity=".8"/>`;
+  if(L>=16)s+='<path d="M30 70 Q60 124 90 70 L100 114 Q60 104 20 114Z" fill="#d0294a" stroke="#7a1028" stroke-width="2"/>';
+  if(L>=4){const w=L>=10?1.5:1;s+=`<path d="M34 70 L${14-8*w} ${44-8*w} L${12-6*w} 70 L${22-4*w} 84Z M86 70 L${106+8*w} ${44-8*w} L${108+6*w} 70 L${98+4*w} 84Z" fill="${K.g}" opacity=".85" stroke="${K.d}" stroke-width="1.5" stroke-linejoin="round"/>`}
+  const tl=Math.min(L,10)*.5,offs=[0,-16,16].slice(0,1+(L>=8?1:0)+(L>=12?1:0));
+  offs.forEach(o=>{s+=`<path d="M78 100 Q${112+tl} ${100+o} ${106+tl} ${64+o/2} Q100 ${82+o/3} 84 88Z" fill="${K.b}" ${st}/><path d="M${106+tl} ${64+o/2} l-5 -11 l11 5Z" fill="${K.g}" ${st}/>`});
+  if(L>=9)s+=`<path d="M24 58 L4 46 L26 74Z M96 58 L116 46 L94 74Z" fill="${K.g}" ${st}/>`;
+  const el=10+Math.min(L,8)*2.4,tx=30-Math.min(L,8)*1.2,ty=36-el;
+  s+=`<path d="M36 42 L${tx} ${ty} L54 32Z M84 42 L${120-tx} ${ty} L66 32Z" fill="${K.b}" ${st}/>`;
+  if(L>=1)s+=`<path d="M${tx} ${ty} l4 11 l-9 -2Z M${120-tx} ${ty} l-4 11 l9 -2Z" fill="${K.g}"/>`;
+  else s+=`<path d="M37 36 L34 22 L46 31Z M83 36 L86 22 L74 31Z" fill="${K.l}"/>`;
+  s+=`<ellipse cx="60" cy="94" rx="${18+L*.7}" ry="${13+L*.45}" fill="${K.b}" ${st}/><ellipse cx="60" cy="98" rx="${11+L*.4}" ry="${8+L*.3}" fill="${K.l}"/>`;
+  s+=`<ellipse cx="46" cy="109" rx="9" ry="5" fill="${K.b}" ${st}/><ellipse cx="74" cy="109" rx="9" ry="5" fill="${K.b}" ${st}/>`;
+  s+=`<ellipse cx="${38-L*.4}" cy="92" rx="5" ry="8" fill="${K.b}" ${st}/><ellipse cx="${82+L*.4}" cy="92" rx="5" ry="8" fill="${K.b}" ${st}/>`;
+  if(L>=3)s+=`<path d="M50 90 l10 6 l10 -6" stroke="${K.d}" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+  if(L>=14)s+='<path d="M46 84 Q60 94 74 84 L70 104 Q60 110 50 104Z" fill="#ffd24a" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="94" r="3.5" fill="#ff4d8d"/>';
+  if(L>=2)s+=`<path d="M34 78 Q60 98 86 78 L80 92 Q60 102 40 92Z" fill="${K.l}" ${st}/>`;
+  if(L>=7)s+=`<path d="M30 80 l-5 -13 l11 7Z M90 80 l5 -13 l-11 7Z" fill="${K.g}" ${st}/>`;
+  s+=`<circle cx="60" cy="58" r="${hr}" fill="${K.b}" ${st}/><ellipse cx="60" cy="68" rx="16" ry="11" fill="${K.l}"/>`;
+  if(L>=3)s+=`<path d="M48 40 L52 48 M72 40 L68 48" stroke="${K.d}" stroke-width="3" stroke-linecap="round"/>`;
+  if(L<12){const ry=L<6?8:7;s+=`<ellipse cx="48" cy="58" rx="6" ry="${ry}" fill="${ey}"/><ellipse cx="72" cy="58" rx="6" ry="${ry}" fill="${ey}"/><circle cx="50" cy="55" r="2.4" fill="#fff"/><circle cx="74" cy="55" r="2.4" fill="#fff"/>`;
+    if(L>=6)s+=`<path d="M40 48 L54 51 M80 48 L66 51" stroke="${ey}" stroke-width="2.5" stroke-linecap="round"/>`}
+  else s+=`<path d="M40 60 Q48 50 56 58 Q48 66 40 60Z M64 58 Q72 50 80 60 Q72 66 64 58Z" fill="${K.g}" stroke="${ey}" stroke-width="1.5"/><ellipse cx="48" cy="58" rx="2.2" ry="5" fill="#111"/><ellipse cx="72" cy="58" rx="2.2" ry="5" fill="#111"/>`;
+  s+=`<circle cx="36" cy="70" r="${L>=12?3:4}" fill="${K.g}" opacity=".8"/><circle cx="84" cy="70" r="${L>=12?3:4}" fill="${K.g}" opacity=".8"/><ellipse cx="60" cy="66" rx="2.5" ry="1.8" fill="${ey}"/>`;
+  s+=L<6?`<path d="M54 72 Q57 76 60 72 Q63 76 66 72" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<path d="M52 72 Q60 80 68 72" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M55 76 l2 4 l2 -4Z M61 76 l2 4 l2 -4Z" fill="#fff"/>`;
+  if(L>=5){const h=14+Math.min(L-5,11)*1.8;s+=`<path d="M54 40 L60 ${38-h} L66 40Z" fill="${K.g}" ${st}/>`}
+  else{const k=1+L*.25;s+=`<path d="M60 ${38-6*k} l${4*k} ${6*k} l${-4*k} ${6*k} l${-4*k} ${-6*k}Z" fill="${K.g}" ${st}/>`}
+  if(L>=11)s+=`<path d="M42 ${58-hr+6} l5 -12 l5 12Z M68 ${58-hr+6} l5 -12 l5 12Z" fill="${K.d}"/>`;
+  if(L>=13)s+=`<path d="M10 40 l4 6 -4 6 -4 -6Z M110 44 l4 6 -4 6 -4 -6Z" fill="${K.g}" ${st}/>`;
+  [[14,24],[106,26],[8,76],[112,84],[24,104]].slice(0,Math.min(Math.floor(L/2),5)).forEach(p=>{s+=`<path d="${star(p[0],p[1],5)}" fill="#fff" stroke="${K.g}"/>`});
+  return s+'</svg>';
+}
+const M=p=>`<g>${p}</g><g transform="translate(120 0) scale(-1 1)">${p}</g>`;
+const PB=[['#5aa0f0','#2f64c0','#e3efff','#ffd24a'],['#4f8ff0','#2a58b8','#e0ecff','#ff8a4a'],['#6a7ff0','#3a44b8','#e6e9ff','#6bffd8'],['#8a6af0','#5238b8','#ece6ff','#ffd24a']];
+const PC=[['#e0507a','#9c2450','#ffe5ee','#7dffea'],['#d9449a','#8f1f66','#ffe5f4','#ffe066'],['#c040c8','#7c1f8c','#f9e5ff','#7dffea'],['#a040e0','#661fa8','#f3e5ff','#ffd24a']];
+const PD=[['#2c4fa0','#16296a','#dbe6ff','#ffd24a'],['#1f6fa8','#0f3d6a','#d8efff','#ffe066'],['#1f8f9f','#0f5560','#d6fbff','#ff8ad8'],['#2a2f45','#10122a','#d9dcf0','#ffd24a']];
+const PE=['#ffd24a','#b87800','#fff7d6','#ff6ad5'];
+const sparkles=(n,K)=>[[12,22],[108,24],[6,78],[114,82],[22,106]].slice(0,n).map(p=>`<path d="${star(p[0],p[1],5)}" fill="#fff" stroke="${K.g}"/>`).join('');
+const claws=(x,y,k,c)=>`<path d="M${x} ${y} l2 6 l3 -6Z M${x+7*k} ${y+1} l2 6 l3 -6Z M${x+14*k} ${y} l2 6 l3 -6Z" fill="${c}"/>`;
+function petB(L){
+  const sub=L-4,P=PB[sub],K={b:P[0],d:P[1],l:P[2],g:P[3]},ey='#1c2540';
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`;
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">';
+  s+=`<path d="M74 98 Q104 104 108 78 Q110 64 100 56 Q104 76 92 86 Q84 92 76 90Z" fill="${K.b}" ${st}/><path d="M101 58 l-6 -16 l14 10Z" fill="${K.g}" ${st}/>`;
+  if(sub>=1)s+=M(sub>=3?`<path d="M46 64 L18 34 L30 52 L24 64 L36 72Z" fill="${K.g}" opacity=".9" ${st}/>`:`<path d="M46 66 L28 46 L34 70Z" fill="${K.g}" opacity=".9" ${st}/>`);
+  s+=M(`<ellipse cx="46" cy="104" rx="10" ry="7" fill="${K.b}" ${st}/><path d="M38 108 l2 7 l3 -6Z M45 110 l2 6 l3 -6Z M52 108 l2 7 l3 -6Z" fill="#fff"/>`);
+  s+=`<ellipse cx="60" cy="82" rx="20" ry="22" fill="${K.b}" ${st}/><ellipse cx="60" cy="86" rx="11" ry="16" fill="${K.l}"/><path d="M50 76 Q60 80 70 76 M49 84 Q60 88 71 84 M50 92 Q60 96 70 92" stroke="${K.d}" stroke-width="1.5" fill="none"/>`;
+  s+=M(`<ellipse cx="37" cy="82" rx="6" ry="13" transform="rotate(18 37 82)" fill="${K.b}" ${st}/><path d="M28 92 l-1 7 l5 -5Z M33 95 l0 7 l5 -6Z" fill="#fff"/>`);
+  if(sub>=2)s+=M(`<path d="M34 68 l-8 -14 l14 6Z" fill="${K.d}"/>`);
+  if(sub>=3)s+=`<path d="M60 74 l5 7 -5 9 -5 -9Z" fill="${K.g}" ${st}/>`;
+  s+=`<ellipse cx="60" cy="46" rx="22" ry="20" fill="${K.b}" ${st}/>`;
+  s+=M(`<path d="M46 34 Q38 22 40 ${sub>=3?4:10} Q48 20 54 30Z" fill="#fff6d6" ${st}/>`);
+  s+=`<ellipse cx="60" cy="56" rx="13" ry="9" fill="${K.l}"/><circle cx="55" cy="55" r="1.4" fill="${K.d}"/><circle cx="65" cy="55" r="1.4" fill="${K.d}"/><path d="M50 61 Q60 67 70 61" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+  if(sub>=1)s+=`<path d="M54 63 l2 4 l2 -4Z M62 63 l2 4 l2 -4Z" fill="#fff"/>`;
+  s+=M(`<ellipse cx="50" cy="45" rx="4.5" ry="5.5" fill="${ey}"/><circle cx="51.5" cy="43" r="1.6" fill="#fff"/><path d="M42 39 L56 43" stroke="${ey}" stroke-width="2.5" stroke-linecap="round"/><circle cx="43" cy="54" r="3" fill="${K.g}" opacity=".7"/>`);
+  s+=`<path d="M60 27 l3 5 -3 5 -3 -5Z" fill="${K.g}" ${st}/>`;
+  return s+sparkles(sub+1,K)+'</svg>';
+}
+function petC(L){
+  const sub=L-8,P=PC[sub],K={b:P[0],d:P[1],l:P[2],g:P[3]},ey='#1c2540';
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`;
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>';
+  s+=`<radialGradient id="ag"><stop offset="0" stop-color="${K.g}" stop-opacity=".55"/><stop offset="1" stop-color="${K.g}" stop-opacity="0"/></radialGradient></defs>`;
+  if(sub>=2)s+=`<circle cx="60" cy="62" r="${54+sub*2}" fill="url(#ag)"/>`;
+  const ws=.8+sub*.08;
+  s+=`<g transform="translate(60 64) scale(${ws}) translate(-60 -64)">`+M(`<path d="M46 60 L4 10 Q2 26 8 40 Q14 36 20 50 Q26 46 32 58 Q40 55 46 60Z" fill="${K.d}" opacity=".92" ${st}/><path d="M46 60 L4 10 M46 60 L8 40 M46 60 L20 50" stroke="${K.g}" stroke-width="2" fill="none" stroke-linecap="round"/>`)+'</g>';
+  s+=`<path d="M76 98 Q108 108 112 80 Q114 62 102 50 Q106 74 92 84 Q84 90 78 90Z" fill="${K.b}" ${st}/><path d="M102 52 l-6 -18 l16 12Z" fill="${K.g}" ${st}/>`;
+  s+=M(`<ellipse cx="44" cy="104" rx="11" ry="8" fill="${K.b}" ${st}/><path d="M35 109 l2 7 l3 -6Z M43 111 l2 6 l3 -6Z M51 109 l2 7 l3 -6Z" fill="#fff"/>`);
+  s+=`<ellipse cx="60" cy="80" rx="24" ry="24" fill="${K.b}" ${st}/><ellipse cx="60" cy="85" rx="14" ry="17" fill="${K.l}"/><path d="M48 78 Q60 83 72 78 M47 86 Q60 91 73 86 M48 94 Q60 99 72 94" stroke="${K.d}" stroke-width="1.5" fill="none"/><path d="M60 70 l6 8 -6 10 -6 -10Z" fill="${K.g}" ${st}/>`;
+  s+=M(`<ellipse cx="34" cy="80" rx="7" ry="14" transform="rotate(16 34 80)" fill="${K.b}" ${st}/><path d="M24 92 l-2 8 l6 -5Z M30 95 l-1 8 l7 -6Z" fill="#fff"/>`);
+  if(sub>=1)s+=M(`<path d="M32 62 l-9 -15 l15 5Z" fill="${K.d}"/>`);
+  s+=`<ellipse cx="60" cy="44" rx="24" ry="21" fill="${K.b}" ${st}/>`;
+  s+=M(`<path d="M44 32 Q30 20 26 2 Q42 10 52 28Z" fill="#fff6d6" ${st}/><path d="M38 44 L20 40 L34 53Z" fill="${K.d}"/>`);
+  s+=`<ellipse cx="60" cy="56" rx="15" ry="10" fill="${K.l}"/><circle cx="54" cy="55" r="1.5" fill="${K.d}"/><circle cx="66" cy="55" r="1.5" fill="${K.d}"/><path d="M48 62 Q60 69 72 62" stroke="${ey}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M52 64 l2 5 l2 -5Z M64 64 l2 5 l2 -5Z" fill="#fff"/>`;
+  s+=M(`<path d="M43 42 Q50 37 57 45 Q50 50 43 42Z" fill="${sub>=2?K.g:'#fff'}" stroke="${ey}" stroke-width="1.5"/><circle cx="50" cy="43.5" r="2.6" fill="${ey}"/><path d="M40 36 L56 41" stroke="${ey}" stroke-width="2.5" stroke-linecap="round"/>`);
+  s+=`<path d="M60 26 l4 7 -4 7 -4 -7Z" fill="${K.g}" ${st}/>`;
+  if(sub>=3)s+=`<path d="M46 25 l4 -15 l4 14Z M56 23 l4 -19 l4 19Z M66 25 l4 -15 l4 14Z" fill="${K.g}" ${st}/>`;
+  return s+sparkles(sub+2,K)+'</svg>';
+}
+function petD(L){
+  const E=L>=16,sub=E?3:L-12,P=E?PE:PD[sub],K={b:P[0],d:P[1],l:P[2],g:P[3]},ey=sub===3&&!E?K_l(P):'#111';
+  const st=`stroke="${K.d}" stroke-width="2" stroke-linejoin="round"`;
+  let s='<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><defs>';
+  s+=E?'<radialGradient id="ag"><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#ff6ad5" stop-opacity=".4"/><stop offset=".85" stop-color="#6bffd8" stop-opacity=".4"/><stop offset="1" stop-color="#ffd24a" stop-opacity="0"/></radialGradient>':`<radialGradient id="ag"><stop offset="0" stop-color="${K.g}" stop-opacity=".5"/><stop offset="1" stop-color="${K.g}" stop-opacity="0"/></radialGradient>`;
+  s+='</defs>';
+  s+=`<circle cx="60" cy="62" r="${E?60:52+sub*2}" fill="url(#ag)"/>`;
+  if(sub>=3||E)s+=`<circle cx="60" cy="62" r="57" fill="none" stroke="${K.g}" stroke-width="2" stroke-dasharray="4 5" opacity=".85"/>`;
+  if(E)s+='<path d="M30 70 Q60 124 90 70 L100 114 Q60 104 20 114Z" fill="#d0294a" stroke="#7a1028" stroke-width="2"/>';
+  s+=M(`<path d="M46 58 L2 2 Q0 22 6 36 Q12 30 18 44 Q24 40 30 52 Q38 50 46 58Z" fill="${K.d}" opacity=".88" ${st}/><path d="M46 70 L4 62 Q4 74 10 80 Q16 76 22 84 Q30 80 36 86 Q42 82 46 82Z" fill="${K.d}" opacity=".78" ${st}/><path d="M46 58 L2 2 M46 58 L6 36 M46 58 L18 44 M46 70 L4 62 M46 70 L10 80" stroke="${K.g}" stroke-width="2" fill="none" stroke-linecap="round"/>`);
+  s+=`<path d="M76 100 Q112 108 114 80 Q116 60 106 44 Q108 70 94 84 Q86 92 78 92Z" fill="${K.b}" ${st}/><path d="M106 46 l-9 -10 l13 -6 l5 12Z" fill="${K.g}" ${st}/>`;
+  s+=M(`<ellipse cx="46" cy="106" rx="10" ry="7" fill="${K.b}" ${st}/><path d="M38 110 l2 7 l3 -6Z M45 112 l2 6 l3 -6Z M52 110 l2 7 l3 -6Z" fill="#fff"/>`);
+  s+=`<ellipse cx="60" cy="82" rx="19" ry="26" fill="${K.b}" ${st}/><ellipse cx="60" cy="86" rx="10" ry="19" fill="${K.l}"/><path d="M52 72 Q60 76 68 72 M51 80 Q60 84 69 80 M51 88 Q60 92 69 88 M52 96 Q60 100 68 96" stroke="${K.d}" stroke-width="1.5" fill="none"/>`;
+  if(sub>=2||E)s+='<path d="M46 72 Q60 82 74 72 L70 98 Q60 104 50 98Z" fill="#ffd24a" stroke="#b8860b" stroke-width="2"/><circle cx="60" cy="84" r="4" fill="#ff4d8d"/>';
+  s+=M(`<ellipse cx="38" cy="78" rx="5" ry="13" transform="rotate(16 38 78)" fill="${K.b}" ${st}/><path d="M30 89 l-1 7 l5 -5Z M35 92 l0 7 l5 -6Z" fill="#fff"/>`);
+  s+=`<path d="M50 64 Q47 50 51 40 L69 40 Q73 50 70 64Z" fill="${K.b}" ${st}/><path d="M60 50 l-4 8 8 0Z M60 60 l-4 8 8 0Z" fill="${K.g}"/>`;
+  s+=`<ellipse cx="60" cy="34" rx="18" ry="15" fill="${K.b}" ${st}/>`;
+  s+=M(`<path d="M48 24 Q40 12 42 0 Q50 8 54 22Z" fill="${K.l}" ${st}/><path d="M44 14 Q34 12 30 6 Q38 6 44 10Z" fill="${K.g}" ${st}/><path d="M42 34 L24 30 L40 42Z" fill="${K.d}"/>`);
+  s+=`<ellipse cx="60" cy="42" rx="11" ry="8" fill="${K.l}"/><circle cx="56" cy="41" r="1.2" fill="${K.d}"/><circle cx="64" cy="41" r="1.2" fill="${K.d}"/><path d="M52 47 Q60 52 68 47" stroke="#1c2540" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M55 49 l2 4 l2 -4Z M61 49 l2 4 l2 -4Z" fill="#fff"/>`;
+  s+=M(`<path d="M46 31 Q52 27 56 33 Q51 37 46 31Z" fill="${K.g}"/><ellipse cx="51" cy="32" rx="1.6" ry="3.4" fill="#111"/>`);
+  s+=`<path d="M60 14 l3 6 -3 6 -3 -6Z" fill="${K.g}" ${st}/>`;
+  if(E)s+='<path d="M46 16 l4 -12 4 10 6 -14 6 14 4 -10 4 12Z" fill="#ffd24a" stroke="#b8860b" stroke-width="1.5"/>';
+  if(sub>=1||E)s+=`<path d="M8 38 l4 6 -4 6 -4 -6Z M112 44 l4 6 -4 6 -4 -6Z" fill="${K.g}" ${st}/>`;
+  return s+sparkles(sub+2,K)+'</svg>';
+}
+const K_l=P=>P[2];
+function petSVG(L){L=Math.max(0,Math.min(L,16));return L<4?petA(L):L<8?petB(L):L<12?petC(L):petD(L)}
+var petSig='',petReady=false,sess={n:0,done:false};
+const CAP=60;
+function flash(t){const p=$('pet');if(!p)return;const d=document.createElement('div');d.className='pgain';d.textContent=t;p.appendChild(d);setTimeout(()=>d.remove(),1300)}
+function gainXP(n,bonus){
+  const m=meta();
+  if(m.rd!==today){m.rd=today;m.rt=0}
+  let g=n;
+  if(!bonus){g=Math.max(0,Math.min(n,CAP-(m.rt||0)));m.rt=(m.rt||0)+g}
+  if(g>0){m.rx=(m.rx||0)+g;save()}
+  updatePet();
+  flash(g>0?'+'+g+' XP':'מקסימום חזרות להיום');
+}
+function ready(){petReady=true;petSig='';updatePet()}
+function evoScene(oldL,L,kind){
+  const nm=formName(L),ov=document.createElement('div');
+  ov.id='evo';ov.setAttribute('role','dialog');ov.setAttribute('aria-modal','true');ov.setAttribute('aria-label','התפתחות');
+  const title=kind===3?(L===0?'הכירו את ג׳ינו!':'ג׳ינו קיבל עיצוב חדש!'):(stg(L)>stg(oldL)?'מה? '+formName(oldL)+' מתפתח!':'שדרוג! '+nm+' התחזק');
+  ov.innerHTML='<div class="evbox"><div class="evt">'+title+'</div><div class="evimg"><div class="a">'+petSVG(kind===3?L:oldL)+'</div><div class="b">'+petSVG(L)+'</div></div><div class="evt2">'+nm+' · Lv.'+L+'</div><button id="evok" class="pri">מעולה!</button></div>';
+  document.body.appendChild(ov);
+  const esc=e=>{if(e.key==='Escape')close()},close=()=>{ov.remove();document.removeEventListener('keydown',esc)};
+  document.addEventListener('keydown',esc);
+  $('evok').onclick=close;$('evok').focus();
+}
+function updatePet(){
+  const m=meta(),k=warehouse().length;
+  if(k>(m.hi||0)){m.hi=k;save()}
+  const hi=m.hi||0,tx=hi*10+(m.rx||0),L=Math.floor(tx/100),rem=tx%100,pet=$('pet');
+  let up=0,old=L;
+  if(petReady){
+    if(m.pv!==3){m.pv=3;m.lv=L;save();up=3}
+    else if(m.lv===undefined){m.lv=L;save()}
+    else if(L>m.lv){old=m.lv;m.lv=L;save();up=1}
+  }
+  const sig=PID+'|'+L+'|'+rem;
+  if(sig!==petSig){
+    petSig=sig;
+    const nm=formName(L);
+    pet.style.setProperty('--pw',(78+stg(L)*10+(L%4)*2)+'px');
+    pet.setAttribute('aria-label',nm+', רמה '+L+', '+rem+' מתוך 100 נקודות ניסיון לרמה הבאה');
+    pet.innerHTML=petSVG(L)+'<div class="plab">'+nm+' · Lv.'+L+'<span class="ptype">💎 קריסטל</span></div><div class="pbar2"><i style="width:'+rem+'%"></i></div><div class="pxp">XP '+rem+'/100'+(L<16?'<br>הבא: <span class="sil">'+petSVG(L+1)+'</span>':'')+'</div>';
+  }
+  if(up)evoScene(old,L,up);
+}
+function stats(){$('sub').textContent=`${D.length} מילים · ${warehouse().length} במחסן שלך`;updatePet()}
+function say(w){try{const u=new SpeechSynthesisUtterance(w);u.lang='he-IL';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function startWh(){queue=shuffle(whDue());total=queue.length;src='wh';shown=false;sess={n:0,done:false};setMode('cards')}
+function cards(){
+  const m=meta(),el=$('app');
+  if(src==='pr'&&!queue.length){
+    const bn=!sess.done&&sess.n>=5;sess.done=true;if(bn)gainXP(10,true);
+    el.innerHTML=`<div class="card"><div class="done">סיימת את החזרה 🎉</div><div class="hint">אפשר לבחור ימים נוספים או לחזור על אותם ימים שוב.${bn?'<br>בונוס סיום: +10 XP לג׳ינו 🎉':''}</div></div><div class="row"><button id="prb">לבחירת ימים</button><button class="know" id="pra">שוב על אותם ימים</button></div>`;
+    $('prb').onclick=()=>setMode('days');$('pra').onclick=()=>{if(startPr())cards()};return}
+  if(src==='wh'&&!queue.length){const bn=!sess.done&&sess.n>=5;sess.done=true;if(bn)gainXP(10,true);m.wd=today;save();src='new';msg='סיימת את חזרת המחסן ✓ '+(bn?'בונוס 10 XP לג׳ינו! ':'')+'ממשיכים למילים של היום';build()}
+  if(src==='new'&&m.wd!==today&&whDue().length){
+    el.innerHTML=`<div class="card"><div class="done">לפני שמתחילים: חזרה על המחסן</div><div class="hint">${whDue().length} מילים שזכרת מחכות לחזרה היום</div></div><div class="row"><button id="wsk">דלג להיום</button><button class="know" id="wgo">התחל חזרה</button></div>`;
+    $('wgo').onclick=startWh;$('wsk').onclick=()=>{m.wd=today;save();cards()};return}
+  if(!queue.length){
+    if(!m.batch.length){el.innerHTML=`<div class="card"><div class="done">עברת על כל המילים ברשימה 🎉</div><div class="hint">אפשר להמשיך לחזור עליהן דרך המחסן והחידון.</div></div>`;return}
+    if(!m.cd){m.cd=true;save()}
+    el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="card"><div class="done">סיימת את הכרטיסיות של ${m.batch.length} המילים 🎉</div><div class="hint">עכשיו אפשר לעשות חידון על אותן מילים.</div></div><div class="row"><button class="know" id="gq">לחידון</button></div>`;
+    msg='';$('gq').onclick=()=>setMode('quiz');return}
+  const d=queue[0],pct=total?Math.round((total-queue.length)/total*100):0,wh=src==='wh'||src==='pr';
+  const lab=src==='pr'?'חזרה על ימים קודמים':wh?'חזרה מהמחסן':(S[d.w]?'חזרה':'מילה חדשה');
+  el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>נותרו ${queue.length}</span><span>${lab}</span></div>
+  <div class="card"><div class="w">${d.w}</div><button class="speak" id="sp">השמע הגייה</button>
+  ${shown?`<div class="he">${d.h}</div><div class="ex">${d.e}</div>`:`<div class="hint">נסה להיזכר במשמעות, ואז הפוך את הכרטיס</div>`}</div>
+  <div class="row">${shown?`<button class="dont" id="no">${wh?'שכחתי':'לא ידעתי'}</button><button class="know" id="yes">${wh?'עדיין זוכר':'ידעתי'}</button>`:`<button id="flip">הצג משמעות</button>`}</div>
+  ${shown&&T[d.w]?`<div class="tip">💡 <b>טיפ לזכירה:</b> ${T[d.w]}<br><button id="ct">הוסף להערה שלי</button></div>`:''}
+  <label class="notel" for="nt">הערה אישית: איך אזכור את המילה?</label><textarea id="nt" class="note" rows="3" dir="auto" placeholder="אסוציאציה, משפט משלך, מילה נרדפת...">${esc(N[d.w]||'')}</textarea>`;
+  msg='';
+  $('sp').onclick=()=>say(d.w);
+  $('nt').oninput=e=>{const v=e.target.value;if(v.trim())N[d.w]=v;else delete N[d.w];saveN()};
+  if($('ct'))$('ct').onclick=()=>{const t=$('nt'),v=t.value.trim();if(v.indexOf(T[d.w])<0){t.value=(v?v+'\n':'')+T[d.w];N[d.w]=t.value;saveN()}};
+  if(shown){$('yes').onclick=()=>grade(true);$('no').onclick=()=>grade(false)}
+  else $('flip').onclick=()=>{shown=true;cards()};
+}
+function grade(ok){
+  if(src==='pr'){const x=queue.shift();if(!ok)queue.push(x);shown=false;sess.n++;gainXP(ok?2:1);cards();return}
+  const d=queue.shift(),s=S[d.w]||{b:0,d:today};
+  if(ok){s.b=Math.min(s.b+1,4);s.d=today+GAP[s.b]}else{s.b=0;s.d=today;if(src!=='wh')queue.push(d)}
+  S[d.w]=s;save();shown=false;stats();if(src==='wh'){sess.n++;gainXP(ok?2:1)}cards();
+}
+function quiz(){
+  const m=meta(),el=$('app');
+  if(!m.batch.length&&!q.custom){el.innerHTML=`<div class="card"><div class="hint">אין כרגע מילים לחידון.</div></div>`;return}
+  if(!q.pool.length)q.pool=shuffle(m.batch.map(byW));
+  const tot=q.pool.length;
+  if(q.done&&q.custom){
+    el.innerHTML=`<div class="card"><div class="done">${q.ok} מתוך ${q.n}</div><div class="hint">אפשר לבחור ימים נוספים או לעשות עוד חידון על אותם ימים.</div></div><div class="row"><button id="qb">לבחירת ימים</button><button class="know" id="qa">חידון נוסף</button></div>`;
+    $('qb').onclick=()=>{q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('days')};
+    $('qa').onclick=()=>{if(startQuizDays())quiz()};return}
+  if(q.done){
+    el.innerHTML=`<div class="card"><div class="done">${q.ok} מתוך ${q.n}</div><div class="hint">${m.cd?'להתקדם ל-10 המילים הבאות, או להמשיך לשנן את אותן מילים?':'כדאי לסיים קודם את הכרטיסיות של המילים הנוכחיות.'}</div></div>`+(m.cd?`<div class="row"><button id="keep">להמשיך לשנן את אותן מילים</button><button class="know" id="next">להתקדם למילים הבאות</button></div>`:`<div class="row"><button id="again">עוד סבב חידון</button></div>`);
+    const reset=()=>{q={n:0,ok:0,done:false,cur:null,pool:[]}};
+    if(m.cd){
+      $('keep').onclick=()=>{reset();build(true);setMode('cards')};
+      $('next').onclick=()=>{const nb=D.filter(d=>!S[d.w]&&m.batch.indexOf(d.w)<0).slice(0,10).map(d=>d.w);
+        if(!nb.length){msg='אין עוד מילים חדשות ברשימה, אפשר להמשיך לשנן';reset();build(true);setMode('cards');return}
+        m.batch=nb;m.cd=false;save();reset();build();setMode('cards')};
+    }else $('again').onclick=()=>{reset();quiz()};
+    return}
+  if(!q.cur){const d=q.pool[q.n];q.cur={d,o:shuffle([d].concat(shuffle(D.filter(x=>x!==d)).slice(0,3)))}}
+  const{d,o}=q.cur;
+  el.innerHTML=`<div class="meta"><span>שאלה ${q.n+1} מתוך ${tot}</span><span>נכון: ${q.ok}</span></div><div class="card"><div class="w">${d.w}</div><div class="hint">מה המשמעות?</div></div><div class="opts">${o.map((x,i)=>`<button data-i="${i}">${x.h}</button>`).join('')}</div><div class="row" id="nx"></div>`;
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{
+    const pick=o[b.dataset.i];
+    document.querySelectorAll('.opts button').forEach((x,i)=>{x.disabled=true;if(o[i]===d)x.classList.add('right')});
+    if(pick===d)q.ok++;else b.classList.add('wrong');gainXP(pick===d?2:1);
+    if(T[d.w])$('nx').insertAdjacentHTML('beforebegin','<div class="tip">💡 '+T[d.w]+'</div>');if(N[d.w])$('nx').insertAdjacentHTML('beforebegin','<div class="hint">📝 '+esc(N[d.w])+'</div>');q.n++;$('nx').innerHTML=`<button id="go">${q.n>=tot?'לתוצאה':'הבאה'}</button>`;
+    $('go').onclick=()=>{q.cur=null;if(q.n>=tot)q.done=true;quiz()};
+  });
+}
+function wh(){
+  const list=warehouse(),due=whDue().length,el=$('app');
+  el.innerHTML=`<div class="card"><div class="w" style="font-size:40px">${list.length}</div><div class="hint">מילים במחסן שלך</div><div>${due?due+' מחכות לחזרה היום':'אין מילים לחזרה היום'}</div><div class="hint">כל חזרה מוסיפה XP לג׳ינו</div></div><div class="row"><button class="know" id="wgo"${due?'':' disabled'}>חזרה על המחסן</button></div><div id="wl">${list.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>${N[d.w]?'<div class="hint">📝 '+esc(N[d.w])+'</div>':''}`).join('')}</div>`;
+  if(due)$('wgo').onclick=startWh;
+}
+var selDays=[];
+const DAYN=Math.ceil(D.length/10);
+const dayWords=n=>D.slice((n-1)*10,n*10);
+const daySeen=n=>dayWords(n).filter(d=>S[d.w]);
+const pickedWords=()=>[].concat.apply([],selDays.map(daySeen));
+function startPr(){const w=pickedWords();if(!w.length)return false;queue=shuffle(w);total=queue.length;src='pr';shown=false;sess={n:0,done:false};return true}
+function startQuizDays(){const w=pickedWords();if(!w.length)return false;q={n:0,ok:0,done:false,cur:null,pool:shuffle(w).slice(0,15),custom:true};return true}
+function days(){
+  const el=$('app');
+  let h=`<div class="card" style="min-height:0"><div class="done">חזרה לפי יום</div><div class="hint">יום הוא חבילת 10 המילים לפי סדר הלימוד שלך. בחר יום אחד או יותר ותרגל אותם מתי שתרצה. התרגול כאן לא משנה את לוח החזרות הרגיל. כל חזרה מוסיפה XP לג׳ינו (עד 60 ביום).</div></div><div>`;
+  for(let n=1;n<=DAYN;n++){
+    const sn=daySeen(n).length,tt=dayWords(n).length,on=sn&&selDays.indexOf(n)>=0;
+    h+=`<label class="dayrow${sn?'':' off'}"><input type="checkbox" data-n="${n}"${sn?'':' disabled'}${on?' checked':''}><span>יום ${n}</span><span class="hint">${sn} מתוך ${tt} מילים</span></label>`;
+  }
+  h+=`</div><div class="row"><button id="dall">בחר הכול</button><button id="dnone">נקה בחירה</button></div><div class="row"><button class="know" id="dcards">כרטיסיות</button><button class="know" id="dquiz">חידון</button></div><div class="hint" id="dmsg" style="text-align:center;margin-top:8px"></div>`;
+  el.innerHTML=h;
+  const boxes=()=>Array.prototype.slice.call(document.querySelectorAll('.dayrow input'));
+  const read=()=>{selDays=boxes().filter(b=>b.checked).map(b=>+b.dataset.n)};
+  boxes().forEach(b=>b.onchange=read);
+  $('dall').onclick=()=>{boxes().forEach(b=>{if(!b.disabled)b.checked=true});read()};
+  $('dnone').onclick=()=>{boxes().forEach(b=>b.checked=false);read()};
+  $('dcards').onclick=()=>{read();if(startPr())setMode('cards');else $('dmsg').textContent='בחר לפחות יום אחד'};
+  $('dquiz').onclick=()=>{read();if(startQuizDays())setMode('quiz');else $('dmsg').textContent='בחר לפחות יום אחד'};
+}
+function setMode(m){mode=m;['t1','t2','t3','t4'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():wh()}
+$('t1').onclick=()=>{if(src==='pr')build();setMode('cards')};
+$('t2').onclick=()=>{if(q.custom)q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('quiz')};
+$('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');
+$('reset').onclick=()=>{if($('reset').dataset.s){S={};save();build();stats();setMode('cards');$('reset').textContent='איפוס';delete $('reset').dataset.s}else{$('reset').dataset.s=1;$('reset').textContent='לחץ שוב לאישור'}};
+var ref=null,tm=null,DB=null,UID=null,pref=null,PROF={list:[{id:'state',name:'ראשי'}],cur:'state'};
+function setCloud(t){$('cl').textContent=t}
+const pname=()=>(PROF.list.find(p=>p.id===PID)||{}).name||'';
+function sync(){
+  if(!ref)return;clearTimeout(tm);const r=ref;
+  tm=setTimeout(()=>{r.set({s:JSON.stringify(S),n:JSON.stringify(N)}).then(()=>setCloud('נשמר בחשבון “'+pname()+'” ✓ ('+Object.keys(N).length+' הערות)')).catch(()=>setCloud('השמירה בחשבון נכשלה, נשמר רק במכשיר'))},700)}
+function drawP(){$('pf').innerHTML=PROF.list.map(p=>`<option value="${esc(p.id)}"${p.id===PID?' selected':''}>${esc(p.name)}</option>`).join('')}
+function savePROF(){
+  try{localStorage.setItem('psyProf',JSON.stringify({list:PROF.list,cur:PID}))}catch(e){}
+  if(pref)pref.set({list:JSON.stringify(PROF.list),cur:PID}).catch(()=>{})}
+async function openProfile(id,first){
+  try{
+    if(DB&&!first&&ref){clearTimeout(tm);await ref.set({s:JSON.stringify(S),n:JSON.stringify(N)})}
+    PID=id;[S,N]=loadLocal();
+    if(DB){
+      ref=DB.doc('data/users/'+UID+'/'+(id==='state'?'state':'prof_'+id));
+      const snap=await ref.get();
+      if(snap.exists){
+        const d=snap.data()||{};
+        try{S=Object.assign({},S,JSON.parse(d.s||'{}'));N=Object.assign({},N,JSON.parse(d.n||'{}'))}catch(e){}
+        try{localStorage.setItem(lk()[0],JSON.stringify(S));localStorage.setItem(lk()[1],JSON.stringify(N))}catch(e){}
+      }
+    }
+    q={n:0,ok:0,done:false,cur:null,pool:[]};
+    build();stats();setMode(mode);drawP();savePROF();
+    setCloud(DB?'חשבון “'+pname()+'”: נטענו '+Object.keys(N).length+' הערות ✓ (נשמר בחשבון Claude)':'חשבון “'+pname()+'”: נשמר במכשיר הזה ✓ ('+Object.keys(N).length+' הערות)');
+    if(DB)sync();
+    ready();
+  }catch(e){setCloud('שגיאה בטעינת החשבון, נשמר רק במכשיר');ready()}
+}
+(async()=>{
+  try{
+    if(typeof claude!=='undefined'){
+      const[db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+      if(db&&user){
+        DB=db;UID=await user.id();
+        pref=DB.doc('data/users/'+UID+'/profiles');
+        const ps=await pref.get();
+        if(ps.exists){const d=ps.data()||{};try{PROF.list=JSON.parse(d.list)}catch(e){}PROF.cur=d.cur||'state'}
+      }
+    }
+  }catch(e){DB=null;pref=null}
+  if(!DB){try{const lp=JSON.parse(localStorage.getItem('psyProf')||'null');if(lp&&lp.list&&lp.list.length){PROF.list=lp.list;PROF.cur=lp.cur||lp.list[0].id}}catch(e){}}
+  if(!PROF.list.some(p=>p.id===PROF.cur))PROF.cur=PROF.list[0].id;
+  drawP();
+  await openProfile(PROF.cur,true);
+})();
+$('pf').onchange=e=>openProfile(e.target.value);
+$('pc').onclick=async()=>{
+  const name=$('pn').value.trim();
+  if(!name)return;
+  if(PROF.list.some(p=>p.name===name)){setCloud('כבר יש חשבון בשם הזה');return}
+  const id='p'+Date.now();PROF.list.push({id,name});$('pn').value='';
+  await openProfile(id);
+};
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s)};
+const dec=t=>{const s=atob(t.replace(/\s+/g,''));return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0))))};
+const lkOf=id=>id==='state'?['psy1','psy1n']:['psy1_'+id,'psy1n_'+id];
+async function collectAll(){
+  const out={v:'he1',cur:PID,profiles:PROF.list,data:{}};
+  for(const p of PROF.list){
+    if(p.id===PID){out.data[p.id]={s:S,n:N};continue}
+    let s={},n={};
+    try{s=JSON.parse(localStorage.getItem(lkOf(p.id)[0])||'{}');n=JSON.parse(localStorage.getItem(lkOf(p.id)[1])||'{}')}catch(e){}
+    if(DB){try{const sn=await DB.doc('data/users/'+UID+'/'+(p.id==='state'?'state':'prof_'+p.id)).get();if(sn.exists){const d=sn.data()||{};s=Object.assign({},s,JSON.parse(d.s||'{}'));n=Object.assign({},n,JSON.parse(d.n||'{}'))}}catch(e){}}
+    out.data[p.id]={s,n};
+  }
+  return out;
+}
+$('bex').onclick=async()=>{
+  $('bx').value=enc(await collectAll());$('bx').style.display='block';$('bcp').style.display='inline-block';
+  $('bmsg').textContent='הקוד כולל את כל החשבונות, ההערות וההתקדמות. שמור אותו במקום בטוח, למשל בהערות בטלפון או במייל לעצמך.';
+};
+$('bcp').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('bx').value);$('bmsg').textContent='הועתק ✓'}catch(e){$('bx').select();$('bmsg').textContent='סמן את הקוד והעתק ידנית'}
+};
+$('bim').onclick=async()=>{
+  const b=$('bim');
+  if(!b.dataset.s){b.dataset.s=1;b.textContent='לחץ שוב לאישור: הנתונים בקוד ידרסו חשבונות עם אותו מזהה';return}
+  delete b.dataset.s;b.textContent='שחזר מהקוד';
+  try{
+    const o=dec($('bi').value);
+    if(!o||o.v!=='he1'||!o.data||!Array.isArray(o.profiles))throw new Error('bad');
+    for(const p of o.profiles){
+      const d=o.data[p.id]||{s:{},n:{}};
+      const ex=PROF.list.find(x=>x.id===p.id);
+      if(ex)ex.name=p.name;else PROF.list.push({id:p.id,name:p.name});
+      try{localStorage.setItem(lkOf(p.id)[0],JSON.stringify(d.s||{}));localStorage.setItem(lkOf(p.id)[1],JSON.stringify(d.n||{}))}catch(e){}
+      if(DB)await DB.doc('data/users/'+UID+'/'+(p.id==='state'?'state':'prof_'+p.id)).set({s:JSON.stringify(d.s||{}),n:JSON.stringify(d.n||{})});
+    }
+    const target=PROF.list.some(p=>p.id===o.cur)?o.cur:PID;
+    await openProfile(target,true);
+    $('bi').value='';$('bmsg').textContent='השחזור הושלם ✓ ('+o.profiles.length+' חשבונות)';
+  }catch(e){$('bmsg').textContent='הקוד לא תקין. ודא שהעתקת אותו במלואו.'}
+};
+const SIMS={};
+const XL='ABCD';
+var X={id:null,ci:0,ans:[],left:0,tm:null,exit:false};
+const xfmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+function xEl(){let e=$('sim');if(!e){e=document.createElement('div');e.id='sim';e.setAttribute('role','dialog');e.setAttribute('aria-modal','true');e.setAttribute('aria-label','סימולציה');document.body.appendChild(e);document.body.style.overflow='hidden'}return e}
+function xClose(){clearInterval(X.tm);const e=$('sim');if(e)e.remove();document.body.style.overflow='';if(mode==='sims')sims()}
+const xScore=(id,ans)=>{let t=0,n=0;const per=SIMS[id].ch.map((c,k)=>{const s=c.q.filter((x,i)=>ans[k][i]===x[2]).length;t+=s;n+=c.q.length;return s});return{score:t,total:n,per}};
+function sims(){
+  const H=meta().sims||{};
+  $('app').innerHTML='<div class="card" style="min-height:0"><div class="done">סימולציות אמירנט</div><div class="hint">כל סימולציה פועלת בתנאי מבחן עם טיימר לכל פרק. בסיום מתקבלים ציון, סקירה עם הסברים ו-XP לג׳ינו.</div></div>'+
+  Object.keys(SIMS).map(id=>{
+    const s=SIMS[id],h=H[id]||[];
+    const rows=h.slice(-5).map((a,i)=>'<div class="row" style="padding:3px 0"><span>ניסיון '+(h.length-Math.min(h.length,5)+i+1)+' · '+new Date(a.at).toLocaleDateString('he-IL')+'</span><b>'+a.score+' מתוך '+a.total+' ('+Math.round(a.score/a.total*100)+'%)</b></div>').join('');
+    return '<div class="card" style="min-height:0;text-align:right"><b>'+s.title+'</b><div class="hint">'+s.desc+'</div>'+(rows?'<div style="margin-top:8px">'+rows+'</div>':'')+'<div class="row"><button class="know" data-a="go" data-s="'+id+'">'+(h.length?'פתור שוב':'התחל')+'</button>'+(h.length?'<button data-a="rev" data-s="'+id+'">סקירה אחרונה</button>':'')+'</div></div>'}).join('');
+  document.querySelectorAll('#app [data-a]').forEach(b=>b.onclick=()=>{b.dataset.a==='go'?xIntro(b.dataset.s):xResults(b.dataset.s,(H[b.dataset.s]||[]).slice(-1)[0],true)});
+}
+function xIntro(id){
+  const s=SIMS[id];X={id,ci:0,ans:s.ch.map(c=>c.q.map(()=>-1)),left:0,tm:null,exit:false};
+  xEl().innerHTML='<div class="in"><h1 style="font-size:22px;margin:4px 0 6px">'+s.title+'</h1><p class="hint">'+s.desc+'. אי אפשר לחזור לפרק שהסתיים. הטיימר של כל פרק מתחיל כשתלחץ.</p><div class="card" style="min-height:0;text-align:right"><b>קצב ואסטרטגיה</b><p class="hint" style="margin:6px 0 0">השלמת משפטים: כדקה לשאלה. סמן מילת רמז, נסח לעצמך מה המילה החסרה צריכה להביע, ובדוק אחרי הבחירה שכיוון המשמעות תואם. ניסוח מחדש: הפוך unless ו-only למשפט פשוט ובדוק שהתשובה לא מוסיפה עובדה. הבנת הנקרא: קרא קודם את השאלות, ופסול תשובות קיצוניות שלא נאמרו בטקסט.</p></div><button class="pri" id="xgo">התחל פרק 1</button><button id="xq" style="width:100%;margin-top:8px">חזרה</button></div>';
+  $('xgo').onclick=xChapter;$('xq').onclick=xClose;
+}
+function xChapter(){
+  const s=SIMS[X.id],c=s.ch[X.ci];X.left=c.time*60;clearInterval(X.tm);X.exit=false;
+  const q=c.q.map((x,i)=>'<div class="card xq" style="min-height:0;text-align:left"><div class="qn">שאלה '+(i+1)+'</div><p dir="ltr">'+esc(x[0])+'</p><div class="xo" dir="ltr">'+x[1].map((o,j)=>'<label><input type="radio" name="q'+i+'" value="'+j+'"><span>('+XL[j]+') '+esc(o)+'</span></label>').join('')+'</div></div>').join('');
+  xEl().innerHTML='<div class="in"><div class="xtop"><div><b>פרק '+(X.ci+1)+' מתוך '+s.ch.length+'</b> · '+c.h+'</div><div class="xtm" id="xtm">'+xfmt(X.left)+'</div></div><p class="hint">'+c.q.length+' שאלות · '+c.time+' דקות</p><p class="hint" dir="ltr" style="text-align:left">'+c.d+'</p>'+(c.p?'<div class="card xp" dir="ltr" style="min-height:0">'+c.p.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+q+'<button class="pri" id="xfin">סיום פרק '+(X.ci+1)+'</button><button id="xex" style="width:100%;margin-top:8px">יציאה בלי לשמור</button></div>';
+  $('xfin').onclick=()=>xFinish(false);
+  $('xex').onclick=()=>{if(!X.exit){X.exit=true;$('xex').textContent='לחץ שוב לאישור: הניסיון לא יישמר'}else xClose()};
+  X.tm=setInterval(()=>{X.left--;const t=$('xtm');if(t){t.textContent=xfmt(Math.max(X.left,0));if(X.left<=60)t.classList.add('warn')}if(X.left<=0)xFinish(true)},1000);
+  $('sim').scrollTop=0;
+}
+function xFinish(auto){
+  clearInterval(X.tm);const s=SIMS[X.id];
+  s.ch[X.ci].q.forEach((x,i)=>{const r=document.querySelector('#sim input[name="q'+i+'"]:checked');X.ans[X.ci][i]=r?+r.value:-1});
+  X.ci++;
+  if(X.ci>=s.ch.length){
+    const r=xScore(X.id,X.ans),att={at:new Date().toISOString(),score:r.score,total:r.total,per:r.per,answers:X.ans};
+    const m=meta();m.sims=m.sims||{};(m.sims[X.id]=m.sims[X.id]||[]).push(att);save();
+    xResults(X.id,att,false);gainXP(r.score*2,true);return}
+  const c=s.ch[X.ci];
+  xEl().innerHTML='<div class="in"><h1 style="font-size:22px;margin:4px 0 6px">'+(auto?'הזמן לפרק הסתיים':'הפרק הסתיים')+'</h1><p class="hint">הפרק הבא: פרק '+(X.ci+1)+' מתוך '+s.ch.length+' · '+c.h+', '+c.q.length+' שאלות ו-'+c.time+' דקות. הטיימר יתחיל כשתלחץ.</p><button class="pri" id="xgo">התחל פרק '+(X.ci+1)+'</button></div>';
+  $('xgo').onclick=xChapter;$('sim').scrollTop=0;
+}
+function xSummary(id,att){
+  const s=SIMS[id];let t='סיימתי את '+s.title+'. ציון: '+att.score+' מתוך '+att.total+'.\n';
+  s.ch.forEach((c,k)=>{t+='פרק '+(k+1)+' ('+c.h+'): '+att.answers[k].map(a=>a<0?'-':XL[a]).join('')+' (התשובות הנכונות: '+c.q.map(q=>XL[q[2]]).join('')+')\n'});
+  return t+'אנא נתח את הטעויות שלי: דפוסי טעויות, מילים לחיזוק, ניהול זמן, והצע מה לתרגל לפני הסימולציה הבאה.';
+}
+function xResults(id,att,review){
+  const s=SIMS[id];if(!att){return}
+  const pct=Math.round(att.score/att.total*100);
+  xEl().innerHTML='<div class="in"><h1 style="font-size:22px;margin:4px 0 6px">'+(review?'סקירה אחרונה':'התוצאות שלך')+' · '+s.title+'</h1><div class="card" style="min-height:0"><div class="big">'+att.score+' מתוך '+att.total+'</div><div class="hint">'+pct+'% תשובות נכונות. זה אומדן לתרגול ולא ציון אמירנט רשמי.'+(review?'':' קיבלת '+att.score*2+' XP לג׳ינו.')+'</div></div><div class="card" style="min-height:0">'+s.ch.map((c,k)=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span>פרק '+(k+1)+' · '+c.h+'</span><b>'+att.per[k]+' מתוך '+c.q.length+'</b></div>').join('')+'</div><div class="card" style="min-height:0;text-align:right"><b>ניתוח עם Claude</b><p class="hint" style="margin:6px 0">לחץ כדי להעתיק סיכום של התשובות שלך, והדבק אותו בשיחה עם Claude כדי לקבל ניתוח מפורט של הטעויות.</p><button id="xcp" style="width:100%">העתק סיכום לניתוח</button><textarea id="xct" readonly rows="6" dir="auto" class="note" style="display:none;margin-top:8px"></textarea><div class="hint" id="xcm"></div></div><h2 style="font-size:18px">סקירת תשובות</h2>'+
+  s.ch.map((c,k)=>'<h3 class="hint" style="margin:18px 0 6px">פרק '+(k+1)+' · '+c.h+'</h3>'+(c.p?'<div class="card xp" dir="ltr" style="min-height:0">'+c.p.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':'')+c.q.map((x,i)=>{const u=att.answers[k][i];return '<div class="card xq" style="min-height:0;text-align:left"><div class="qn">שאלה '+(i+1)+' · '+(u===x[2]?'נכון':u<0?'לא נענתה':'שגוי')+'</div><p dir="ltr">'+esc(x[0])+'</p><div class="xo" dir="ltr">'+x[1].map((o,j)=>'<label class="'+(j===x[2]?'right':j===u?'wrong':'')+'"><span>('+XL[j]+') '+esc(o)+(j===u?' ← התשובה שלך':'')+'</span></label>').join('')+'</div><div class="exp" dir="rtl" style="text-align:right">'+esc(x[3])+'</div></div>'}).join('')).join('')+
+  '<button class="pri" id="xdone">סגור</button></div>';
+  $('xdone').onclick=xClose;
+  $('xcp').onclick=async()=>{const t=xSummary(id,att);try{await navigator.clipboard.writeText(t);$('xcm').textContent='הועתק ✓ הדבק בשיחה עם Claude'}catch(e){const b=$('xct');b.value=t;b.style.display='block';b.select();$('xcm').textContent='סמן והעתק ידנית'}};
+  $('sim').scrollTop=0;
+}
+build();stats();cards();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.indexOf("http")===0){navigator.serviceWorker.register("sw.js").catch(function(){})}</script>
+</body>
+</html>
