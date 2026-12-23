@@ -1117,8 +1117,8 @@ function cards(){
   if(!queue.length){
     if(!m.batch.length){el.innerHTML=`<div class="card"><div class="done">עברת על כל המילים ברשימה 🎉</div><div class="hint">אפשר להמשיך לחזור עליהן דרך המחסן והחידון.</div></div>`;return}
     if(!m.cd){m.cd=true;save()}
-    el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="card"><div class="done">סיימת את הכרטיסיות של ${m.batch.length} המילים 🎉</div><div class="hint">עכשיו אפשר לעשות חידון על אותן מילים.</div></div><div class="row"><button class="know" id="gq">לחידון</button></div>`;
-    msg='';$('gq').onclick=()=>setMode('quiz');return}
+    el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="card"><div class="done">סיימת את הכרטיסיות של ${m.batch.length} המילים 🎉</div><div class="hint">עכשיו אפשר לעשות חידון על אותן מילים.</div></div><div class="row"><button id="sq">דלג על החידון</button><button class="know" id="gq">לחידון</button></div>`;
+    msg='';$('gq').onclick=()=>setMode('quiz');$('sq').onclick=skipQuiz;return}
   const d=queue[0],pct=total?Math.round((total-queue.length)/total*100):0,wh=src==='wh'||src==='pr';
   const lab=src==='pr'?'חזרה על ימים קודמים':wh?'חזרה מהמחסן':(S[d.w]?'חזרה':'מילה חדשה');
   el.innerHTML=(msg?`<div class="hint" style="margin-bottom:8px">${msg}</div>`:'')+`<div class="bar"><i style="width:${pct}%"></i></div><div class="meta"><span>נותרו ${queue.length}</span><span>${lab}</span></div>
@@ -1134,6 +1134,11 @@ function cards(){
   if(shown){$('yes').onclick=()=>grade(true);$('no').onclick=()=>grade(false)}
   else $('flip').onclick=()=>{shown=true;cards()};
 }
+function skipQuiz(){
+  const m=meta(),nb=D.filter(d=>!S[d.w]&&m.batch.indexOf(d.w)<0).slice(0,10).map(d=>d.w);
+  q={n:0,ok:0,done:false,cur:null,pool:[]};
+  if(!nb.length){msg='אין עוד מילים חדשות ברשימה, אפשר להמשיך לשנן';build(true);setMode('cards');return}
+  m.batch=nb;m.cd=false;save();build();setMode('cards')}
 function grade(ok){
   if(src==='pr'){const x=queue.shift();if(!ok)queue.push(x);shown=false;sess.n++;gainXP(ok?2:1);cards();return}
   const d=queue.shift(),s=S[d.w]||{b:0,d:today};
