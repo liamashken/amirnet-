@@ -1243,45 +1243,53 @@ async function board(){
   }catch(e){draw(cached,'אין חיבור לטבלה כרגע. '+(cached.length?'מוצגת הגרסה האחרונה שנשמרה.':'נסו שוב כשיש אינטרנט.'))}
 }
 const DUEL_SEC=30;
-var DU={tm:null,how:'self'};
+var DU={tm:null};
 function duel(){
-  $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">תחרות לשני שחקנים ⚔️</div><div class="hint">כל משתתף מקבל ${DUEL_SEC} שניות, בתורו, על אותו מכשיר. מי שצובר יותר תשובות נכונות מנצח. בתיקו מנצח מי שטעה פחות.</div></div>
-  <div class="row"><button id="dm1" class="${DU.how==='self'?'on':''}">ידעתי / לא ידעתי</button><button id="dm2" class="${DU.how==='mc'?'on':''}">4 תשובות (נבדק)</button></div>
-  <div class="hint" style="margin-top:8px">${DU.how==='self'?'כל משתתף מסמן בעצמו. כדאי שהשני יסתכל, ואפשר לבקש ממנו להגיד את התרגום.':'בוחרים את התרגום הנכון, והאפליקציה בודקת.'}</div>
+  $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">תחרות לשני שחקנים ⚔️</div><div class="hint">כל משתתף מקבל ${DUEL_SEC} שניות, בתורו. כותבים את התרגום בעברית ולוחצים Enter או "בדיקה". תרגום נכון מעביר למילה הבאה, ואם נתקעתם אפשר לדלג.</div><div class="hint">מנצח מי שתרגם יותר מילים. בתיקו: מי שדילג וטעה פחות.</div></div>
   <div class="row"><button class="know" id="dgo">התחלה</button></div>`;
-  $('dm1').onclick=()=>{DU.how='self';duel()};$('dm2').onclick=()=>{DU.how='mc';duel()};
-  $('dgo').onclick=()=>{DU.deck=shuffle(D);DU.pos=0;DU.p=0;DU.res=[{ok:0,bad:[]},{ok:0,bad:[]}];duelReady()};
+  $('dgo').onclick=duelStart;
+}
+function duelStart(){DU.deck=shuffle(D);DU.pos=0;DU.p=0;DU.res=[{ok:0,miss:0,skip:[]},{ok:0,miss:0,skip:[]}];duelReady()}
+// השוואה סלחנית: בלי ניקוד, פיסוק, סוגריים וכפל ו/י; כל אחד מהפירושים שמופרדים בפסיק מתקבל
+function duelNorm(t){return t.replace(/[\u0591-\u05C7]/g,'').replace(/[-\u05BE]/g,' ').replace(/[^\u05D0-\u05EAa-z0-9 ]/gi,'').replace(/וו/g,'ו').replace(/יי/g,'י').replace(/\s+/g,' ').trim()}
+function duelMatch(typed,he){
+  const t=duelNorm(typed);if(!t)return false;
+  const parts=[he,he.replace(/\([^)]*\)/g,'')].flatMap(x=>[x,...x.split(/[,;\/()]| או /)]).map(duelNorm).filter(Boolean);
+  return parts.some(p=>p===t||'ה'+p===t||p==='ה'+t);
 }
 function duelReady(){
   $('app').innerHTML=`<div class="card"><div class="done">תור משתתף ${DU.p+1}</div><div class="hint">העבירו את המכשיר למשתתף ${DU.p+1}. הטיימר מתחיל בלחיצה.</div></div><div class="row"><button class="know" id="dst">אני מוכן</button></div>`;
   $('dst').onclick=()=>{
-    DU.end=Date.now()+DUEL_SEC*1000;duelWord();
+    DU.end=Date.now()+DUEL_SEC*1000;duelPlay();
     DU.tm=setInterval(()=>{
       const left=Math.ceil((DU.end-Date.now())/1000);
-      if(left<=0){clearInterval(DU.tm);if(DU.p===0){DU.p=1;duelReady()}else duelEnd();return}
+      if(left<=0){clearInterval(DU.tm);if($('din'))$('din').blur();if(DU.p===0){DU.p=1;duelReady()}else duelEnd();return}
       const t=$('dt');if(t){t.textContent=left;t.style.color=left<=5?'var(--bad)':''}},200)};
 }
-function duelWord(){
-  const d=DU.deck[DU.pos++%DU.deck.length],r=DU.res[DU.p],mc=DU.how==='mc';
-  const o=mc?shuffle([d].concat(shuffle(D.filter(x=>x.h!==d.h)).slice(0,3))):[];
-  $('app').innerHTML=`<div class="meta"><span>משתתף ${DU.p+1} · נכון: ${r.ok}</span><span>⏱ <b id="dt">${Math.max(1,Math.ceil((DU.end-Date.now())/1000))}</b></span></div><div class="card" style="min-height:180px"><div class="w">${d.w}</div></div>`+
-    (mc?`<div class="opts">${o.map((x,i)=>`<button data-i="${i}">${x.h}</button>`).join('')}</div>`:`<div class="row"><button class="dont" id="dno">לא ידעתי</button><button class="know" id="dyes">ידעתי</button></div>`);
-  let done=false;const shownAt=Date.now();
-  const answer=ok=>{
-    if(done||Date.now()>=DU.end||Date.now()-shownAt<250)return;done=true;
-    if(ok)r.ok++;else r.bad.push(d);duelWord()};
-  if(mc)document.querySelectorAll('#app .opts button').forEach(b=>b.onclick=()=>answer(o[b.dataset.i]===d));
-  else{$('dyes').onclick=()=>answer(true);$('dno').onclick=()=>answer(false)}
+function duelPlay(){
+  const r=DU.res[DU.p];
+  $('app').innerHTML=`<div class="meta" id="dmeta"><span>משתתף ${DU.p+1} · נכון: <b id="dok">0</b></span><span>⏱ <b id="dt">${DUEL_SEC}</b></span></div><div class="card" style="min-height:0"><div class="w" id="dw"></div></div>
+  <form id="df" autocomplete="off"><input id="din" class="note" dir="rtl" lang="he" placeholder="התרגום בעברית" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="go" style="font-size:20px;text-align:center"><div class="hint" id="dfb" style="min-height:24px"></div><div class="row"><button type="button" id="dsk">דלג ⏭</button><button type="submit" class="know" id="dck">בדיקה</button></div></form>`;
+  const inp=$('din');let d;
+  const next=()=>{d=DU.deck[DU.pos++%DU.deck.length];$('dw').textContent=d.w;inp.value='';$('dok').textContent=r.ok};
+  // שלא תיסגר המקלדת בלחיצה על כפתור
+  ['dsk','dck'].forEach(id=>$(id).onmousedown=e=>e.preventDefault());
+  $('df').onsubmit=e=>{
+    e.preventDefault();if(Date.now()>=DU.end||!inp.value.trim())return;
+    if(duelMatch(inp.value,d.h)){r.ok++;$('dfb').textContent='✅ נכון!';next()}
+    else{r.miss++;$('dfb').textContent='❌ לא מדויק, נסו שוב או דלגו';inp.select()}
+    inp.focus()};
+  $('dsk').onclick=()=>{if(Date.now()>=DU.end)return;r.skip.push(d);$('dfb').textContent=d.w+' = '+d.h;next();inp.focus()};
+  next();inp.focus();$('dmeta').scrollIntoView();
 }
 function duelEnd(){
-  const[a,b]=DU.res,diff=a.ok-b.ok||b.bad.length-a.bad.length;
+  const[a,b]=DU.res,pen=r=>r.skip.length+r.miss,diff=a.ok-b.ok||pen(b)-pen(a);
   const title=diff>0?'🏆 משתתף 1 ניצח!':diff<0?'🏆 משתתף 2 ניצח!':'🤝 תיקו!';
   $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">${title}</div>
-  ${DU.res.map((r,i)=>`<div class="wrow"><b>משתתף ${i+1}</b><span>✅ נכון: <b>${r.ok}</b> · ❌ טעה: <b>${r.bad.length}</b></span></div>`).join('')}</div>
+  ${DU.res.map((r,i)=>`<div class="wrow"><b>משתתף ${i+1}</b><span>✅ נכון: <b>${r.ok}</b> · ❌ טעויות: <b>${r.miss}</b> · ⏭ דילוגים: <b>${r.skip.length}</b></span></div>`).join('')}</div>
   <div class="row"><button id="dback">למסך התחרות</button><button class="know" id="dre">משחק חוזר</button></div>
-  <div id="wl">${DU.res.map((r,i)=>r.bad.length?`<div class="hint" style="margin-top:12px">מילים שמשתתף ${i+1} טעה בהן:</div>${r.bad.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>`).join('')}`:'').join('')}</div>`;
-  $('dback').onclick=duel;
-  $('dre').onclick=()=>{DU.deck=shuffle(D);DU.pos=0;DU.p=0;DU.res=[{ok:0,bad:[]},{ok:0,bad:[]}];duelReady()};
+  <div id="wl">${DU.res.map((r,i)=>r.skip.length?`<div class="hint" style="margin-top:12px">מילים שמשתתף ${i+1} דילג עליהן:</div>${r.skip.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>`).join('')}`:'').join('')}</div>`;
+  $('dback').onclick=duel;$('dre').onclick=duelStart;scrollTo(0,0);
 }
 var selDays=[];
 const DAYN=Math.ceil(D.length/10);
@@ -1307,7 +1315,7 @@ function days(){
   $('dcards').onclick=()=>{read();if(startPr())setMode('cards');else $('dmsg').textContent='בחר לפחות יום אחד'};
   $('dquiz').onclick=()=>{read();if(startQuizDays())setMode('quiz');else $('dmsg').textContent='בחר לפחות יום אחד'};
 }
-function setMode(m){mode=m;clearInterval(DU.tm);DU={tm:null,how:DU.how};$('pet').style.display=m=='duel'?'none':'';['t1','t2','t3','t4','t5','t6','t7'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims','duel','lb'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():m=='duel'?duel():m=='lb'?board():wh()}
+function setMode(m){mode=m;clearInterval(DU.tm);DU={tm:null};$('pet').style.display=m=='duel'?'none':'';['t1','t2','t3','t4','t5','t6','t7'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims','duel','lb'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():m=='duel'?duel():m=='lb'?board():wh()}
 $('t1').onclick=()=>{if(src==='pr')build();setMode('cards')};
 $('t2').onclick=()=>{if(q.custom)q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('quiz')};
 $('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');$('t5').onclick=()=>setMode('sims');$('t6').onclick=()=>setMode('duel');$('t7').onclick=()=>setMode('lb');$('t7').hidden=!(LB.key&&LB.url);
