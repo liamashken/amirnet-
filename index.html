@@ -101,7 +101,7 @@ button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);width:1
 <h1>אמירנט – שינון מילים</h1>
 <p class="sub" id="sub"></p>
 <div class="pbar"><label for="pf" class="sub">חשבון:</label><select id="pf"><option>ראשי</option></select><input id="pn" placeholder="שם לחשבון חדש" dir="auto"><button id="pc">צור</button></div>
-<div class="tabs"><button id="t1" class="on">כרטיסיות</button><button id="t2">חידון</button><button id="t3">מחסן</button><button id="t4">ימים</button><button id="t5">סימולציות</button><button id="t6">תחרות</button></div>
+<div class="tabs"><button id="t1" class="on">כרטיסיות</button><button id="t2">חידון</button><button id="t3">מחסן</button><button id="t4">ימים</button><button id="t5">סימולציות</button><button id="t6">תחרות</button><button id="t7" hidden>טבלת ג׳ינו</button></div>
 <div id="app"></div>
 <div class="foot"><span id="cl">מתחבר לשמירה…</span> <button id="reset">איפוס</button></div>
 <details class="bk"><summary>גיבוי ושחזור (למעבר בין מכשירים וחשבונות)</summary>
@@ -1085,6 +1085,7 @@ function updatePet(){
   const m=meta(),k=warehouse().length;
   if(k>(m.hi||0)){m.hi=k;save()}
   const hi=m.hi||0,tx=hi*10+(m.rx||0),L=Math.floor(tx/100),rem=tx%100,pet=$('pet');
+  if(petReady)lbSync();
   let up=0,old=L;
   if(petReady){
     if(m.pv!==3){m.pv=3;m.lv=L;save();up=3}
@@ -1180,6 +1181,67 @@ function wh(){
   el.innerHTML=`<div class="card"><div class="w" style="font-size:40px">${list.length}</div><div class="hint">מילים במחסן שלך</div><div>${due?due+' מחכות לחזרה היום':'אין מילים לחזרה היום'}</div><div class="hint">כל חזרה מוסיפה XP לג׳ינו</div></div><div class="row"><button class="know" id="wgo"${due?'':' disabled'}>חזרה על המחסן</button></div><div id="wl">${list.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>${N[d.w]?'<div class="hint">📝 '+esc(N[d.w])+'</div>':''}`).join('')}</div>`;
   if(due)$('wgo').onclick=startWh;
 }
+// טבלת ג׳ינו: ערכים מפרויקט Firebase (מפתח Web API וכתובת Realtime Database)
+const LB={key:'',url:''};
+var lbAuthP=null,lbTm=null,lbSent='';
+const lbOn=()=>!!(LB.key&&LB.url);
+const lbGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
+const lbPut=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+async function lbFetch(u,o){const r=await fetch(u,Object.assign({cache:'no-store'},o));if(!r.ok)throw new Error(r.status);return r.json()}
+function lbAuth(){
+  if(lbAuthP)return lbAuthP;
+  lbAuthP=(async()=>{
+    const a=lbGet('amirLBauth');
+    if(a&&a.exp>Date.now())return a;
+    let n;
+    if(a&&a.rt){
+      const d=await lbFetch('https://securetoken.googleapis.com/v1/token?key='+LB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(a.rt)});
+      n={id:d.id_token,rt:d.refresh_token,uid:d.user_id};
+    }else{
+      const d=await lbFetch('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+LB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});
+      n={id:d.idToken,rt:d.refreshToken,uid:d.localId};
+    }
+    n.exp=Date.now()+50*60*1000;lbPut('amirLBauth',n);return n;
+  })().finally(()=>{lbAuthP=null});
+  return lbAuthP;
+}
+const lbBase=()=>LB.url.replace(/\/+$/,'')+'/leaderboard';
+const lbScore=()=>{const m=meta(),tx=(m.hi||0)*10+(m.rx||0);return{lv:Math.floor(tx/100),xp:tx}};
+async function lbSend(){
+  const m=meta();if(!lbOn()||!m.lb)return;
+  const pid=PID,row=Object.assign({n:m.lb},lbScore()),a=await lbAuth(),sig=a.uid+pid+JSON.stringify(row);
+  if(sig===lbSent)return;
+  await lbFetch(lbBase()+'/'+a.uid+'/'+pid+'.json?auth='+a.id,{method:'PUT',body:JSON.stringify(Object.assign(row,{t:Date.now()}))});
+  lbSent=sig;
+}
+function lbSync(){if(!lbOn()||!meta().lb)return;clearTimeout(lbTm);lbTm=setTimeout(()=>lbSend().catch(()=>{}),1500)}
+addEventListener('online',()=>lbSync());
+async function board(){
+  const pid=PID,m=meta();
+  const draw=(rows,note)=>{
+    if(mode!=='lb'||PID!==pid)return;
+    const me=(lbGet('amirLBauth')||{}).uid,old=$('lbn'),typed=old?old.value:'';
+    $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">טבלת רמות ג׳ינו 🏆</div><div class="hint">${note}</div></div>`+
+      (m.lb?`<div class="row"><button id="lbx">להסיר אותי מהטבלה</button><button class="know" id="lbr">רענון</button></div>`
+        :`<div class="card" style="min-height:0;margin-top:10px"><div class="hint">כדי להופיע בטבלה בחרו כינוי. הכינוי, הרמה וה-XP יהיו גלויים לכולם, אז עדיף לא לכתוב שם מלא.</div><input id="lbn" class="note" maxlength="16" placeholder="כינוי" dir="auto"><button class="pri" id="lbj">הצטרפות לטבלה</button></div>`)+
+      `<div id="wl">${rows.map((r,i)=>`<div class="wrow"${r.u===me&&r.p===pid?' style="font-weight:700;color:var(--acc)"':''}><span>${['🥇','🥈','🥉'][i]||i+1+'.'} <bdi>${esc(r.n)}</bdi></span><span>Lv.${Number(r.lv)||0} · <bdi>${Number(r.xp)||0} XP</bdi></span></div>`).join('')}</div>`;
+    if($('lbn'))$('lbn').value=typed;
+    if($('lbj'))$('lbj').onclick=()=>{const v=$('lbn').value.trim().slice(0,16);if(!v)return;m.lb=v;save();board()};
+    if($('lbr'))$('lbr').onclick=board;
+    if($('lbx'))$('lbx').onclick=async()=>{
+      try{clearTimeout(lbTm);const a=await lbAuth();await lbFetch(lbBase()+'/'+a.uid+'/'+pid+'.json?auth='+a.id,{method:'DELETE'});delete m.lb;lbSent='';save();board()}
+      catch(e){draw(rows,'ההסרה נכשלה. בדקו את החיבור לאינטרנט.')}};
+  };
+  const cached=lbGet('amirLBrows')||[];
+  draw(cached,'טוען…');
+  try{
+    await lbSend().catch(()=>{});
+    const all=await lbFetch(lbBase()+'.json')||{};
+    const rows=Object.entries(all).flatMap(([u,ps])=>Object.entries(ps||{}).map(([p,r])=>Object.assign({u,p},r))).sort((a,b)=>b.lv-a.lv||b.xp-a.xp);
+    lbPut('amirLBrows',rows);
+    draw(rows,rows.length?'ככל שהג׳ינו ברמה גבוהה יותר, המקום גבוה יותר.':'עדיין אין משתתפים בטבלה.');
+  }catch(e){draw(cached,'אין חיבור לטבלה כרגע. '+(cached.length?'מוצגת הגרסה האחרונה שנשמרה.':'נסו שוב כשיש אינטרנט.'))}
+}
 const DUEL_SEC=30;
 var DU={tm:null,how:'self'};
 function duel(){
@@ -1245,10 +1307,10 @@ function days(){
   $('dcards').onclick=()=>{read();if(startPr())setMode('cards');else $('dmsg').textContent='בחר לפחות יום אחד'};
   $('dquiz').onclick=()=>{read();if(startQuizDays())setMode('quiz');else $('dmsg').textContent='בחר לפחות יום אחד'};
 }
-function setMode(m){mode=m;clearInterval(DU.tm);DU={tm:null,how:DU.how};$('pet').style.display=m=='duel'?'none':'';['t1','t2','t3','t4','t5','t6'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims','duel'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():m=='duel'?duel():wh()}
+function setMode(m){mode=m;clearInterval(DU.tm);DU={tm:null,how:DU.how};$('pet').style.display=m=='duel'?'none':'';['t1','t2','t3','t4','t5','t6','t7'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims','duel','lb'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():m=='duel'?duel():m=='lb'?board():wh()}
 $('t1').onclick=()=>{if(src==='pr')build();setMode('cards')};
 $('t2').onclick=()=>{if(q.custom)q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('quiz')};
-$('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');$('t5').onclick=()=>setMode('sims');$('t6').onclick=()=>setMode('duel');
+$('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');$('t5').onclick=()=>setMode('sims');$('t6').onclick=()=>setMode('duel');$('t7').onclick=()=>setMode('lb');$('t7').hidden=!(LB.key&&LB.url);
 $('reset').onclick=()=>{if($('reset').dataset.s){S={};save();build();stats();setMode('cards');$('reset').textContent='איפוס';delete $('reset').dataset.s}else{$('reset').dataset.s=1;$('reset').textContent='לחץ שוב לאישור'}};
 var ref=null,tm=null,DB=null,UID=null,pref=null,PROF={list:[{id:'state',name:'ראשי'}],cur:'state'};
 function setCloud(t){$('cl').textContent=t}
