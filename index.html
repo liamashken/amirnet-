@@ -46,7 +46,7 @@ button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .done{font-size:20px;font-weight:700}
 .wrow{display:flex;justify-content:space-between;gap:10px;padding:10px 2px 4px;border-top:1px solid var(--line)}.wen{direction:ltr;font:500 20px Newsreader,Georgia,serif}#wl{margin-top:16px}#wl .hint{padding:0 2px 6px}button:disabled{opacity:.5;cursor:default}
 .pbar{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}.pbar select,.pbar input{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:8px 10px}.pbar input{flex:1;min-width:120px}.pbar .sub{margin:0}
-.tabs{gap:6px}.tabs button{padding:10px 2px;font-size:14px}.dayrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}.dayrow input{width:20px;height:20px}.dayrow .hint{margin-inline-start:auto}.dayrow.off{opacity:.5;cursor:default}
+.tabs{gap:6px}.tabs{flex-wrap:wrap}.tabs button{flex:1 0 30%;padding:10px 2px;font-size:14px}.dayrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin:8px 0;cursor:pointer}.dayrow input{width:20px;height:20px}.dayrow .hint{margin-inline-start:auto}.dayrow.off{opacity:.5;cursor:default}
 #pet{position:fixed;right:max(8px,env(safe-area-inset-right,0px));bottom:max(10px,env(safe-area-inset-bottom,0px));width:var(--pw,84px);z-index:3;pointer-events:none;text-align:center}
 #pet svg{display:block;width:100%;height:auto;animation:bob 3.2s ease-in-out infinite;filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
 .plab{margin-top:2px;font-size:11px;line-height:1.25;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:2px 6px;color:var(--ink)}
@@ -101,7 +101,7 @@ button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);width:1
 <h1>אמירנט – שינון מילים</h1>
 <p class="sub" id="sub"></p>
 <div class="pbar"><label for="pf" class="sub">חשבון:</label><select id="pf"><option>ראשי</option></select><input id="pn" placeholder="שם לחשבון חדש" dir="auto"><button id="pc">צור</button></div>
-<div class="tabs"><button id="t1" class="on">כרטיסיות</button><button id="t2">חידון</button><button id="t3">מחסן</button><button id="t4">ימים</button><button id="t5">סימולציות</button></div>
+<div class="tabs"><button id="t1" class="on">כרטיסיות</button><button id="t2">חידון</button><button id="t3">מחסן</button><button id="t4">ימים</button><button id="t5">סימולציות</button><button id="t6">תחרות</button></div>
 <div id="app"></div>
 <div class="foot"><span id="cl">מתחבר לשמירה…</span> <button id="reset">איפוס</button></div>
 <details class="bk"><summary>גיבוי ושחזור (למעבר בין מכשירים וחשבונות)</summary>
@@ -1180,6 +1180,47 @@ function wh(){
   el.innerHTML=`<div class="card"><div class="w" style="font-size:40px">${list.length}</div><div class="hint">מילים במחסן שלך</div><div>${due?due+' מחכות לחזרה היום':'אין מילים לחזרה היום'}</div><div class="hint">כל חזרה מוסיפה XP לג׳ינו</div></div><div class="row"><button class="know" id="wgo"${due?'':' disabled'}>חזרה על המחסן</button></div><div id="wl">${list.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>${N[d.w]?'<div class="hint">📝 '+esc(N[d.w])+'</div>':''}`).join('')}</div>`;
   if(due)$('wgo').onclick=startWh;
 }
+const DUEL_SEC=30;
+var DU={tm:null,how:'self'};
+function duel(){
+  $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">תחרות לשני שחקנים ⚔️</div><div class="hint">כל משתתף מקבל ${DUEL_SEC} שניות, בתורו, על אותו מכשיר. מי שצובר יותר תשובות נכונות מנצח. בתיקו מנצח מי שטעה פחות.</div></div>
+  <div class="row"><button id="dm1" class="${DU.how==='self'?'on':''}">ידעתי / לא ידעתי</button><button id="dm2" class="${DU.how==='mc'?'on':''}">4 תשובות (נבדק)</button></div>
+  <div class="hint" style="margin-top:8px">${DU.how==='self'?'כל משתתף מסמן בעצמו. כדאי שהשני יסתכל, ואפשר לבקש ממנו להגיד את התרגום.':'בוחרים את התרגום הנכון, והאפליקציה בודקת.'}</div>
+  <div class="row"><button class="know" id="dgo">התחלה</button></div>`;
+  $('dm1').onclick=()=>{DU.how='self';duel()};$('dm2').onclick=()=>{DU.how='mc';duel()};
+  $('dgo').onclick=()=>{DU.deck=shuffle(D);DU.pos=0;DU.p=0;DU.res=[{ok:0,bad:[]},{ok:0,bad:[]}];duelReady()};
+}
+function duelReady(){
+  $('app').innerHTML=`<div class="card"><div class="done">תור משתתף ${DU.p+1}</div><div class="hint">העבירו את המכשיר למשתתף ${DU.p+1}. הטיימר מתחיל בלחיצה.</div></div><div class="row"><button class="know" id="dst">אני מוכן</button></div>`;
+  $('dst').onclick=()=>{
+    DU.end=Date.now()+DUEL_SEC*1000;duelWord();
+    DU.tm=setInterval(()=>{
+      const left=Math.ceil((DU.end-Date.now())/1000);
+      if(left<=0){clearInterval(DU.tm);if(DU.p===0){DU.p=1;duelReady()}else duelEnd();return}
+      const t=$('dt');if(t){t.textContent=left;t.style.color=left<=5?'var(--bad)':''}},200)};
+}
+function duelWord(){
+  const d=DU.deck[DU.pos++%DU.deck.length],r=DU.res[DU.p],mc=DU.how==='mc';
+  const o=mc?shuffle([d].concat(shuffle(D.filter(x=>x.h!==d.h)).slice(0,3))):[];
+  $('app').innerHTML=`<div class="meta"><span>משתתף ${DU.p+1} · נכון: ${r.ok}</span><span>⏱ <b id="dt">${Math.max(1,Math.ceil((DU.end-Date.now())/1000))}</b></span></div><div class="card" style="min-height:180px"><div class="w">${d.w}</div></div>`+
+    (mc?`<div class="opts">${o.map((x,i)=>`<button data-i="${i}">${x.h}</button>`).join('')}</div>`:`<div class="row"><button class="dont" id="dno">לא ידעתי</button><button class="know" id="dyes">ידעתי</button></div>`);
+  let done=false;const shownAt=Date.now();
+  const answer=ok=>{
+    if(done||Date.now()>=DU.end||Date.now()-shownAt<250)return;done=true;
+    if(ok)r.ok++;else r.bad.push(d);duelWord()};
+  if(mc)document.querySelectorAll('#app .opts button').forEach(b=>b.onclick=()=>answer(o[b.dataset.i]===d));
+  else{$('dyes').onclick=()=>answer(true);$('dno').onclick=()=>answer(false)}
+}
+function duelEnd(){
+  const[a,b]=DU.res,diff=a.ok-b.ok||b.bad.length-a.bad.length;
+  const title=diff>0?'🏆 משתתף 1 ניצח!':diff<0?'🏆 משתתף 2 ניצח!':'🤝 תיקו!';
+  $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">${title}</div>
+  ${DU.res.map((r,i)=>`<div class="wrow"><b>משתתף ${i+1}</b><span>✅ נכון: <b>${r.ok}</b> · ❌ טעה: <b>${r.bad.length}</b></span></div>`).join('')}</div>
+  <div class="row"><button id="dback">למסך התחרות</button><button class="know" id="dre">משחק חוזר</button></div>
+  <div id="wl">${DU.res.map((r,i)=>r.bad.length?`<div class="hint" style="margin-top:12px">מילים שמשתתף ${i+1} טעה בהן:</div>${r.bad.map(d=>`<div class="wrow"><span class="wen">${d.w}</span><span>${d.h}</span></div>`).join('')}`:'').join('')}</div>`;
+  $('dback').onclick=duel;
+  $('dre').onclick=()=>{DU.deck=shuffle(D);DU.pos=0;DU.p=0;DU.res=[{ok:0,bad:[]},{ok:0,bad:[]}];duelReady()};
+}
 var selDays=[];
 const DAYN=Math.ceil(D.length/10);
 const dayWords=n=>D.slice((n-1)*10,n*10);
@@ -1204,10 +1245,10 @@ function days(){
   $('dcards').onclick=()=>{read();if(startPr())setMode('cards');else $('dmsg').textContent='בחר לפחות יום אחד'};
   $('dquiz').onclick=()=>{read();if(startQuizDays())setMode('quiz');else $('dmsg').textContent='בחר לפחות יום אחד'};
 }
-function setMode(m){mode=m;['t1','t2','t3','t4','t5'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():wh()}
+function setMode(m){mode=m;clearInterval(DU.tm);DU={tm:null,how:DU.how};$('pet').style.display=m=='duel'?'none':'';['t1','t2','t3','t4','t5','t6'].forEach((id,i)=>{$(id).className=m==['cards','quiz','wh','days','sims','duel'][i]?'on':''});m=='cards'?cards():m=='quiz'?quiz():m=='days'?days():m=='sims'?sims():m=='duel'?duel():wh()}
 $('t1').onclick=()=>{if(src==='pr')build();setMode('cards')};
 $('t2').onclick=()=>{if(q.custom)q={n:0,ok:0,done:false,cur:null,pool:[]};setMode('quiz')};
-$('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');$('t5').onclick=()=>setMode('sims');
+$('t3').onclick=()=>setMode('wh');$('t4').onclick=()=>setMode('days');$('t5').onclick=()=>setMode('sims');$('t6').onclick=()=>setMode('duel');
 $('reset').onclick=()=>{if($('reset').dataset.s){S={};save();build();stats();setMode('cards');$('reset').textContent='איפוס';delete $('reset').dataset.s}else{$('reset').dataset.s=1;$('reset').textContent='לחץ שוב לאישור'}};
 var ref=null,tm=null,DB=null,UID=null,pref=null,PROF={list:[{id:'state',name:'ראשי'}],cur:'state'};
 function setCloud(t){$('cl').textContent=t}
