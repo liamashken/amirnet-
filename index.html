@@ -1242,7 +1242,7 @@ async function board(){
     draw(rows,rows.length?'ככל שהג׳ינו ברמה גבוהה יותר, המקום גבוה יותר.':'עדיין אין משתתפים בטבלה.');
   }catch(e){draw(cached,'אין חיבור לטבלה כרגע. '+(cached.length?'מוצגת הגרסה האחרונה שנשמרה.':'נסו שוב כשיש אינטרנט.'))}
 }
-const DUEL_SEC=30;
+const DUEL_SEC=60;
 var DU={tm:null};
 function duel(){
   $('app').innerHTML=`<div class="card" style="min-height:0"><div class="done">תחרות לשני שחקנים ⚔️</div><div class="hint">כל משתתף מקבל ${DUEL_SEC} שניות, בתורו. כותבים את התרגום בעברית ולוחצים Enter או "בדיקה". תרגום נכון מעביר למילה הבאה, ואם נתקעתם אפשר לדלג.</div><div class="hint">מנצח מי שתרגם יותר מילים. בתיקו: מי שדילג וטעה פחות.</div></div>
